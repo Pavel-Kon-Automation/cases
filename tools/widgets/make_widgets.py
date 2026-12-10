@@ -48,10 +48,14 @@ async def render(kind,lang,out,checks=()):
     keys=[fr[0],fr[len(fr)//2],fr[-len(fr)//6]]
     comp=Image.new("RGB",(720*3,k['H'])); [comp.paste(x,(i*720,0)) for i,x in enumerate(keys)]
     pal=comp.quantize(colors=255,method=Image.Quantize.MEDIANCUT)
-    pl=pal.getpalette()[:765]; pl+= [0]*(765-len(pl))+[25,25,25]; pal.putpalette(pl)
+    # index 255 is reserved for transparency: during quantizing it duplicates colour 0 and is remapped to 0,
+    # so no real pixel ever lands on the transparent index
+    pl=pal.getpalette()[:765]; pl+=[0]*(765-len(pl)); pal.putpalette(pl+pl[:3])
+    lut=list(range(255))+[0]; outpal=pl+[25,25,25]
     q=[]
     for x in fr:
-        y=x.quantize(palette=pal,dither=Image.Dither.NONE); y.paste(255,(0,0),hole); y.info['transparency']=255; q.append(y)
+        y=x.quantize(palette=pal,dither=Image.Dither.NONE).point(lut); y.putpalette(outpal)
+        y.paste(255,(0,0),hole); y.info['transparency']=255; q.append(y)
     q[0].save(out,save_all=True,append_images=q[1:],duration=du,loop=0,disposal=1,transparency=255)
     shots=[flat(x) for x in shots]
     for i,x in enumerate(shots): x.save(out.replace('.gif',f'_c{i}.png'))

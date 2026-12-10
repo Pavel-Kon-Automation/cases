@@ -9,23 +9,23 @@ html,body{width:720px;height:720px;background:#07090d;overflow:hidden}
 #c{position:absolute;inset:0;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.10);
  background:radial-gradient(520px 380px at 92% -6%,rgba(255,46,126,.30),transparent 70%),radial-gradient(460px 360px at -8% 108%,rgba(34,195,230,.22),transparent 70%),#08090e;font-family:M,monospace;color:#eef1f5}
 #c::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
-.kick{position:absolute;left:44px;top:50px;font-size:13px;letter-spacing:.22em;color:#8c94a3;font-weight:700}
-.h{position:absolute;left:44px;top:80px;font:700 30px/1 U,sans-serif}
+.kick{position:absolute;left:44px;top:46px;font-size:15px;letter-spacing:.22em;color:#8c94a3;font-weight:700}
+.h{position:absolute;left:44px;top:76px;font:700 34px/1 U,sans-serif}
 .h .b{color:#ff2e7e}.h .ar{color:#a678c9}.h .s{background:linear-gradient(90deg,#8f7ad6,#22c3e6);-webkit-background-clip:text;color:transparent}
 .tg{position:absolute;right:44px;top:72px;width:150px;height:38px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
 .tg .k{position:absolute;top:3px;left:3px;width:72px;height:30px;border-radius:16px;border:1.5px solid}
-.tg span{position:absolute;top:0;height:38px;width:75px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.12em}
+.tg span{position:absolute;top:0;height:38px;width:75px;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;letter-spacing:.12em}
 .row{position:absolute;left:42px;right:42px;height:86px;border-radius:18px;border:1px solid;display:flex;align-items:center}
 .ic{position:absolute;left:16px;top:21px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
 .ic svg{width:24px;height:24px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tx{position:absolute;left:78px;top:15px;width:390px}
-.tt{font-size:15.5px;font-weight:700;color:#f3f5f8;white-space:nowrap}
-.sb{font-size:12.5px;color:#8f97a6;margin-top:3px;white-space:nowrap}
-.bar{position:absolute;left:78px;top:63px;width:384px;height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.tx{position:absolute;left:76px;top:11px;width:430px}
+.tt{font-size:19px;line-height:24px;font-weight:700;color:#f3f5f8;white-space:nowrap}
+.sb{font-size:15.5px;line-height:20px;color:#b3bac6;margin-top:2px;white-space:nowrap}
+.bar{position:absolute;left:76px;top:66px;width:384px;height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
-.v{position:absolute;right:20px;top:0;height:86px;display:flex;align-items:center;justify-content:flex-end;width:170px;font:700 29px/1 U,sans-serif;white-space:nowrap}
+.v{position:absolute;right:20px;top:0;height:86px;display:flex;align-items:center;justify-content:flex-end;width:170px;font:700 34px/1 U,sans-serif;white-space:nowrap}
 .v span{position:absolute;right:0}
-.ft{position:absolute;left:44px;bottom:30px;font-size:13px;color:#7d8594;letter-spacing:.04em}
+.ft{position:absolute;left:44px;bottom:28px;font-size:15px;color:#7d8594;letter-spacing:.04em}
 </style></head><body><div id="c"></div>
 <script>
 const ICONS={
@@ -43,7 +43,7 @@ function build(d){D=d;const c=document.getElementById('c');
  c.innerHTML=`<div class="kick">${d.kick}</div><div class="h"><span class="b">${d.b}</span> <span class="ar">→</span> <span class="s">${d.s}</span></div>
  <div class="tg"><div class="k" id="k"></div><span id="t0" style="left:0">${d.tb}</span><span id="t1" style="left:75px">${d.ts}</span></div>`+
  d.rows.map((r,i)=>`<div class="row" id="r${i}" style="top:${146+i*102}px"><div class="ic" style="background:${ICC[i]}1f"><svg viewBox="0 0 24 24" style="stroke:${ICC[i]}">${ICONS[r.ic]}</svg></div>
- <div class="tx"><div class="tt">${r.t}</div><div class="sb" style="position:relative;height:16px">${Array.isArray(r.sb)?`<span id="sa${i}" style="position:absolute;left:0">${r.sb[0]}</span><span id="sz${i}" style="position:absolute;left:0;opacity:0">${r.sb[1]}</span>`:r.sb}</div></div><div class="bar"><i id="b${i}"></i></div><div class="v"><span id="vb${i}"></span><span id="vs${i}"></span></div></div>`).join('')+
+ <div class="tx"><div class="tt">${r.t}</div><div class="sb" style="position:relative;height:20px">${Array.isArray(r.sb)?`<span id="sa${i}" style="position:absolute;left:0">${r.sb[0]}</span><span id="sz${i}" style="position:absolute;left:0;opacity:0">${r.sb[1]}</span>`:r.sb}</div></div><div class="bar"><i id="b${i}"></i></div><div class="v"><span id="vb${i}"></span><span id="vs${i}"></span></div></div>`).join('')+
  `<div class="ft">${d.ft}</div>`;}
 // p[i] in 0..1 : state of row i (0 = було, 1 = стало); tog 0..1
 function draw(p,tog,pulse){
@@ -62,7 +62,7 @@ function draw(p,tog,pulse){
   const vb=document.getElementById('vb'+i),vs=document.getElementById('vs'+i);
   if(r.num){ // counting number
    const n=Math.round(lerp(r.num[0],r.num[1],q));const txt=(q>=1?r.v[1]:(q<=0?r.v[0]:(r.pre&&q>.5?r.pre:'')+n+'%'));
-   vb.innerHTML=r.pre&&txt.startsWith(r.pre)?`<small style="font-size:17px;margin-right:6px">${r.pre.trim()}</small>`+txt.slice(r.pre.length):txt;vb.style.opacity=1;vs.textContent='';
+   vb.innerHTML=r.pre&&txt.startsWith(r.pre)?`<small style="font-size:20px;margin-right:6px">${r.pre.trim()}</small>`+txt.slice(r.pre.length):txt;vb.style.opacity=1;vs.textContent='';
    vb.style.color=q<.5?'#ff2e7e':'';vb.style.background=q<.5?'none':'linear-gradient(90deg,#22c3e6,#2ee59d)';vb.style.webkitBackgroundClip=q<.5?'':'text';vb.style.webkitTextFillColor=q<.5?'#ff2e7e':'transparent';
   } else { // crossfade text
    vb.textContent=r.v[0];vs.textContent=r.v[1];
@@ -70,6 +70,6 @@ function draw(p,tog,pulse){
    vb.style.opacity=1-a;vb.style.transform=`translateY(${-14*a}px)`;vb.style.color='#ff2e7e';vb.style.webkitTextFillColor='#ff2e7e';
    vs.style.opacity=a;vs.style.transform=`translateY(${14*(1-a)}px)`;vs.style.background='linear-gradient(90deg,#22c3e6,#2ee59d)';vs.style.webkitBackgroundClip='text';vs.style.webkitTextFillColor='transparent';
   }
-  [vb,vs].forEach(e=>{e.style.fontSize='';let f=29;while(e.textContent&&e.getBoundingClientRect().left<520&&f>18){f--;e.style.fontSize=f+'px'}});
+  [vb,vs].forEach(e=>{e.style.fontSize='';let f=34;while(e.textContent&&e.getBoundingClientRect().left<520&&f>18){f--;e.style.fontSize=f+'px'}});
  });}
 </script></body></html>

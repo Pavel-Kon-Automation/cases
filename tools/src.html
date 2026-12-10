@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automator Portfolio</title>
+<meta name="claude:search" content="A dark, animated portfolio website for an AI automation engineer, Pavlo Konotopets, working with n8n, voice AI agents and CRM integrations. Visitors browse six case studies, open a full page for each case with the problem, solution, workflow steps, before-and-after results and roadmap, switch between Ukrainian and English, and contact the author on Telegram. Glowing pink, cyan and green gradients over a near-black background, with an animated workflow diagram in the hero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* VOICE: confident builder, short claims backed by numbers
+   IDEA: the page behaves like a live n8n canvas, data flowing between nodes
+   PICTURE: animated workflow in the hero, lead -> AI agent -> CRM / call / Telegram; each case page has its own animated step flow
+   COLOUR and TYPE: near-black ground, pink + cyan + green glow; Unbounded titles, Manrope text
+   LAYOUT: hero with flow, case grid, stack, process, contact; case pages via #hash */
+:root{color-scheme:dark;--bg:#07090d;--ink:#eef1f5;--mut:#8f97a6;--pink:#ff2e7e;--cyan:#22c3e6;--green:#2ee59d;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px);position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.grad{background:linear-gradient(90deg,var(--pink),var(--cyan) 55%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid rgba(255,46,126,.35);border-radius:99px;color:var(--pink);font-weight:700;font-size:13px;line-height:1.3;background:rgba(255,46,126,.07)}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;text-decoration:none;border:1px solid var(--line);cursor:pointer;font:700 16px Manrope,sans-serif;color:var(--ink);background:transparent;transition:transform .2s,box-shadow .2s}
+.btn.p{background:linear-gradient(90deg,#ff2e7e,#e0115f);border:0;box-shadow:0 10px 40px -10px rgba(255,46,126,.7)}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.glow b{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:drift 22s ease-in-out infinite alternate}
+.glow b:nth-child(1){width:55vw;height:55vw;background:#e0115f;top:-20vw;right:-15vw}
+.glow b:nth-child(2){width:45vw;height:45vw;background:#0e8fb0;top:30vh;left:-20vw;animation-duration:28s}
+.glow b:nth-child(3){width:40vw;height:40vw;background:#12b872;bottom:-20vw;right:10vw;animation-duration:34s;opacity:.35}
+.glow::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
+@keyframes drift{to{transform:translate(-8vw,10vh) scale(1.15)}}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);background:rgba(7,9,13,.6);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:700 20px Unbounded,sans-serif;text-decoration:none}.logo span{color:var(--green)}
+.nl{display:flex;gap:22px;align-items:center}.nl a{text-decoration:none;color:var(--mut);font-weight:600}.nl a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{min-height:38px;min-width:46px;border:0;border-radius:99px;background:none;color:var(--mut);font:700 13px Manrope,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:rgba(255,255,255,.1);color:var(--ink)}
+@media(max-width:720px){.nl a{display:none}}
+</style>
+<div class="glow" aria-hidden="true"><b></b><b></b><b></b></div>
+<nav>
+  <a class="logo" href="#top">AI<span>.</span>Automator</a>
+  <div class="nl">
+    <a href="#cases" data-en="Cases">Кейси</a>
+    <a href="#process" data-en="How I work">Як працюю</a>
+    <a href="#contact" data-en="Contact">Контакт</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lu" aria-pressed="true">UA</button><button id="le" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div id="home">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.8vw,56px);margin:0 0 20px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 22px}
+.nm{font:600 clamp(20px,2.2vw,26px)/1.2 Unbounded,sans-serif;margin:0;padding-bottom:2px}
+.lead{color:#b9c0cc;font-size:17px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 34px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st{padding:16px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:center}
+.st b{display:block;font:700 clamp(20px,2.4vw,28px) Unbounded,sans-serif}
+.st span{color:var(--mut);font-size:13px;line-height:1.3;display:block;margin-top:4px}
+.st:nth-child(1) b{color:var(--pink)}.st:nth-child(2) b{color:var(--green)}.st:nth-child(3) b{color:var(--cyan)}
+.flow{position:relative;aspect-ratio:520/400;border:1px solid var(--line);border-radius:28px;background:rgba(10,13,19,.7);overflow:hidden}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.flow .nd rect{fill:#0f141c;stroke-width:1.5}
+.flow .nd text{fill:var(--ink);font:700 13px Manrope,sans-serif}
+.flow .nd .s{fill:var(--mut);font:600 11px Manrope,sans-serif}
+.flow path.w{fill:none;stroke:rgba(255,255,255,.13);stroke-width:2;stroke-dasharray:5 7;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.pulse{animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="who">
+        <span class="kick"><i></i><span data-en="AI Automator · n8n & AI Agents">AI Automator · n8n & AI-агенти</span></span>
+        <p class="nm grad">Pavlo Konotopets</p>
+      </div>
+      <h1><span data-en="I build">Будую</span> <span class="grad" data-en="AI agents">AI-агентів</span><span data-en=" that take manual work off your team">, які забирають ручну роботу з вашої команди</span></h1>
+      <p class="lead" data-en="AI agents and automations that cut manual work in a business and run on their own: voice agents, lead qualification, support triage, call QA and analytics — built on n8n.">AI-агенти та автоматизації, які скорочують ручну роботу в бізнесі й працюють самостійно: голосові агенти, кваліфікація лідів, обробка звернень, контроль якості дзвінків та аналітика — на n8n.</p>
+      <div class="cta">
+        <a class="btn p" href="#cases" data-en="View cases ↓">Дивитись кейси ↓</a>
+        <a class="btn" href="https://t.me/GangAlbani" data-en="Message on Telegram">Написати в Telegram</a>
+      </div>
+      <div class="stats">
+        <div class="st"><b>6</b><span data-en="case studies">кейсів</span></div>
+        <div class="st"><b>GoIT</b><span data-en="based on real projects">на базі реальних проєктів</span></div>
+        <div class="st"><b>n8n</b><span data-en="self-hosted, Docker">self-hosted, Docker</span></div>
+        <div class="st"><b>24/7</b><span data-en="works without a manager">працює без менеджера</span></div>
+      </div>
+    </div>
+    <div class="flow" role="img" aria-label="n8n workflow: lead, AI agent, CRM, call, Telegram">
+      <svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#ff2e7e"/><stop offset="1" stop-color="#22c3e6"/></linearGradient>
+          <filter id="gl"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <path id="p1" class="w" d="M150 92 C 200 92, 190 200, 236 200"/>
+        <path id="p2" class="w" d="M376 200 C 420 200, 400 92, 432 92"/>
+        <path id="p3" class="w" d="M376 200 C 410 200, 410 200, 432 200"/>
+        <path id="p4" class="w" d="M376 200 C 420 200, 400 312, 432 312"/>
+        <path id="p5" class="w" d="M300 240 C 300 300, 250 320, 212 320"/>
+        <g class="nd"><rect x="26" y="62" width="124" height="60" rx="14" stroke="#ff2e7e"/><text x="44" y="88" data-en="New lead">Нова заявка</text><text class="s" x="44" y="106" data-en="landing · ads">лендинг · реклама</text></g>
+        <g class="nd"><rect x="236" y="160" width="140" height="80" rx="18" stroke="url(#gp)" stroke-width="2"/><circle class="pulse" cx="358" cy="178" r="5" fill="#2ee59d"/><text x="254" y="190" data-en="AI agent">AI-агент</text><text class="s" x="254" y="210" data-en="BANT scoring">BANT-оцінка</text><text class="s" x="254" y="226">Hot / Warm / Cold</text></g>
+        <g class="nd"><rect x="432" y="66" width="80" height="52" rx="14" stroke="#22c3e6"/><text x="446" y="90">CRM</text><text class="s" x="446" y="106">Zoho</text></g>
+        <g class="nd"><rect x="432" y="174" width="80" height="52" rx="14" stroke="#2ee59d"/><text x="446" y="198" data-en="Call">Дзвінок</text><text class="s" x="446" y="214" data-en="in 30 s">за 30 с</text></g>
+        <g class="nd"><rect x="432" y="286" width="80" height="52" rx="14" stroke="#ff2e7e"/><text x="446" y="310">Telegram</text><text class="s" x="446" y="326" data-en="manager">менеджер</text></g>
+        <g class="nd"><rect x="26" y="290" width="186" height="60" rx="14" stroke="rgba(255,255,255,.2)"/><text x="44" y="316" data-en="Weekly CEO report">Звіт CEO щотижня</text><text class="s" x="44" y="334" data-en="AI analyst in chat">AI-аналітик у чаті</text></g>
+        <g id="dots"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.sh h2{font-size:clamp(28px,3.6vw,42px)}.sh p{color:var(--mut);max-width:30em;margin:0}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.cd{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));text-decoration:none;transition:border-color .3s,transform .3s,box-shadow .3s}
+.cd:hover{border-color:rgba(255,46,126,.5);transform:translateY(-4px);box-shadow:0 20px 60px -30px rgba(255,46,126,.6)}
+.tg{display:flex;flex-wrap:wrap;gap:6px}.tg span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(34,195,230,.1);color:var(--cyan)}
+.tg .v{background:rgba(46,229,157,.12);color:var(--green)}
+.cd h3{font-size:18px;line-height:1.3}
+.cd p{margin:0;color:#aab2bf;font-size:15px}
+.mt{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mt div b{display:block;font:700 22px Unbounded,sans-serif;white-space:nowrap}.mt div span{font-size:13px;color:var(--mut)}
+.mt div:nth-child(1) b{color:var(--pink)}.mt div:nth-child(2) b{color:var(--green)}
+.stk{font-size:13px;color:var(--mut)}
+.go{margin-top:auto;font-weight:700;color:var(--ink)}
+.note{margin-top:26px;padding:16px 20px;border-radius:18px;border:1px dashed rgba(46,229,157,.35);color:#b9c0cc;font-size:14.5px;background:rgba(46,229,157,.04)}
+</style>
+<section class="band" id="cases">
+  <div class="wrap">
+    <div class="sh"><h2 data-en="Case studies">Кейси</h2><p data-en="Each case: the problem, the solution, how the n8n workflow runs and the results — click a card to open it.">Кожен кейс: проблема, рішення, як працює воркфлоу n8n і результати — натисніть на картку, щоб відкрити.</p></div>
+    <div class="cg" id="cg"></div>
+    <p class="note" data-en="The cases are based on real projects GoIT delivered for clients; the figures are results of the original implementations. I rebuilt each solution end to end during training and can reproduce and adapt it for your business. GoIT certificate available on request.">Кейси побудовані на основі реальних проєктів, які GoIT виконувала для клієнтів; цифри — результати оригінальних впроваджень. Я повністю відтворив кожне рішення під час навчання і можу повторити та адаптувати його під ваш бізнес. Сертифікат GoIT — за запитом.</p>
+  </div>
+</section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.tl div{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.tl b{display:block;font-size:16px}.tl span{color:var(--mut);font-size:13px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><h2 data-en="Tech stack">Стек</h2><p data-en="Tools I use across projects — I pick the platform to fit your budget and task.">Інструменти, з якими працюю — підбираю платформу під ваш бюджет і задачу.</p></div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<style>
+.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ps div{padding:26px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.ps h3{font-size:18px;margin:14px 0 8px;line-height:1.3}.ps p{margin:0;color:#aab2bf;font-size:15px}
+.ps i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font:700 16px Unbounded,sans-serif;font-style:normal;background:rgba(255,46,126,.12);color:var(--pink)}
+.ps div:nth-child(2) i{background:rgba(34,195,230,.12);color:var(--cyan)}.ps div:nth-child(3) i{background:rgba(46,229,157,.12);color:var(--green)}
+@media(max-width:760px){.ps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sh"><h2 data-en="How I work">Як я працюю</h2></div>
+    <div class="ps">
+      <div class="rv"><i>1</i><h3 data-en="Free 15-minute process review">Безкоштовний розбір процесу, 15 хв</h3><p data-en="You show where the team loses time or leads; I suggest what to automate first and estimate the effect.">Ви показуєте, де команда втрачає час чи ліди; я пропоную, що автоматизувати першим, і оцінюю ефект.</p></div>
+      <div class="rv"><i>2</i><h3 data-en="Working prototype">Робочий прототип</h3><p data-en="A first version on your data within days: workflow in n8n, AI agent, integrations with your CRM and messengers.">Перша версія на ваших даних за кілька днів: воркфлоу в n8n, AI-агент, інтеграції з вашою CRM і месенджерами.</p></div>
+      <div class="rv"><i>3</i><h3 data-en="Launch and support">Запуск і підтримка</h3><p data-en="Testing on real requests, error alerts, documentation for your team — and I stay in touch after launch.">Тестування на реальних зверненнях, алерти про помилки, інструкція для команди — і я на зв’язку після запуску.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.cv{padding-top:clamp(28px,4vw,48px)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:700}.back:hover{color:var(--ink)}
+.chd{margin:18px 0 34px;max-width:900px}
+.chd h1{font-size:clamp(30px,4.6vw,54px);margin:16px 0 16px}
+.chd p{color:#b9c0cc;font-size:clamp(17px,1.6vw,20px);margin:0;max-width:40em}
+.cms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cms div{padding:20px 18px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.cms b{display:block;font:700 clamp(22px,2.6vw,32px)/1.1 Unbounded,sans-serif;overflow-wrap:anywhere}
+.cms span{display:block;margin-top:8px;color:var(--mut);font-size:14px;line-height:1.35}
+.cms div:nth-child(4n+1) b{color:var(--pink)}.cms div:nth-child(4n+2) b{color:var(--green)}.cms div:nth-child(4n+3) b{color:var(--cyan)}
+.blk{margin-top:clamp(40px,6vw,72px)}
+.blk>h2{font-size:clamp(24px,3vw,34px);margin-bottom:22px}
+.sf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.sf div{position:relative;padding:20px 16px 18px;border:1px solid var(--line);border-radius:20px;background:rgba(10,13,19,.78)}
+.sf div:not(:last-child)::after{content:"";position:absolute;top:38px;right:-15px;width:16px;height:2px;background:repeating-linear-gradient(90deg,var(--cyan) 0 4px,transparent 4px 8px);background-size:16px 2px;animation:sl 1s linear infinite}
+@keyframes sl{to{background-position:16px 0}}
+.sf i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;font:700 14px Unbounded,sans-serif;font-style:normal;background:rgba(255,46,126,.14);color:var(--pink);box-shadow:0 0 18px -4px rgba(255,46,126,.7)}
+.sf div:nth-child(2) i{background:rgba(34,195,230,.14);color:var(--cyan);box-shadow:0 0 18px -4px rgba(34,195,230,.7)}
+.sf div:nth-child(3) i{background:rgba(46,229,157,.14);color:var(--green);box-shadow:0 0 18px -4px rgba(46,229,157,.7)}
+.sf b{display:block;margin-top:14px;font-size:16px;line-height:1.3}.sf span{display:block;margin-top:6px;color:var(--mut);font-size:14px;line-height:1.4}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pn{padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.pn h3{font-size:18px;margin-bottom:14px}
+.ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ul li{position:relative;padding-left:22px;color:#c3c9d3}
+.ul li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.pb{display:grid;gap:12px}
+.pb div{padding:14px 16px;border-radius:16px;background:rgba(255,46,126,.06);border:1px solid rgba(255,46,126,.2)}
+.pb b{display:block;color:#ffd0e1}.pb span{color:#b9c0cc;font-size:15px}
+.sol{color:#c3c9d3;font-size:17px;max-width:46em;margin:0 0 18px}
+.wfl{display:grid;gap:10px;counter-reset:w}
+.wfl div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(10,13,19,.6);color:#c3c9d3}
+.wfl div::before{counter-increment:w;content:counter(w);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;font:700 12px Unbounded,sans-serif;background:rgba(46,229,157,.14);color:var(--green)}
+.ba{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(10,13,19,.6)}
+.ba .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:16px;padding:14px 20px;border-top:1px solid var(--line)}
+.ba .r:first-child{border-top:0;color:var(--mut);font-size:13px;font-weight:700}
+.ba .r>span:first-child{font-weight:700}.ba .r>span:nth-child(2){color:#9aa2b1}.ba .r>span:nth-child(3){color:var(--green);font-weight:600}
+.main{margin-top:16px;padding:18px 22px;border-radius:20px;background:linear-gradient(90deg,rgba(255,46,126,.14),rgba(34,195,230,.08));border:1px solid rgba(255,46,126,.3);font-size:17px}
+.main b{color:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.ul.g li::before{background:var(--green);box-shadow:0 0 8px var(--green)}.ul.p li::before{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.end{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.end .pn p{color:#b9c0cc;margin:0 0 18px}
+.nx{display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-decoration:none}
+.nx small{color:var(--mut);font-weight:700}.nx strong{font:700 18px/1.3 Unbounded,sans-serif}.nx em{font-style:normal;color:var(--cyan);font-weight:700}
+.nx:hover{border-color:rgba(34,195,230,.5)}
+@media(max-width:900px){.sf{grid-template-columns:minmax(0,1fr)}.sf div:not(:last-child)::after{top:auto;bottom:-14px;right:auto;left:34px;width:2px;height:14px;background:repeating-linear-gradient(180deg,var(--cyan) 0 4px,transparent 4px 8px);background-size:2px 16px;animation:none}.cms{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.end{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ba .r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:14px 16px}.ba .r>span:first-child{grid-column:1/-1}.ba .r:first-child>span:first-child{display:none}}
+</style>
+<section class="band cv" id="cv" hidden>
+  <div class="wrap" id="cvw"></div>
+</section>
+
+<style>
+.ct{text-align:center;padding:clamp(36px,6vw,72px) 20px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(120% 140% at 50% 0%,rgba(255,46,126,.18),transparent 60%),rgba(10,13,19,.75)}
+.ct h2{font-size:clamp(28px,4vw,46px);margin-bottom:14px}.ct p{color:#b9c0cc;max-width:32em;margin:0 auto 26px}
+.cl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{padding:28px max(5vw,16px);color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="contact">
+  <div class="wrap ct rv">
+    <h2 data-en="Let’s automate your process">Автоматизуймо ваш процес</h2>
+    <p data-en="Tell me where your team does repetitive work — I’ll reply within a day with what can be automated.">Напишіть, де ваша команда робить рутину — протягом дня відповім, що можна автоматизувати.</p>
+    <div class="cl"><a class="btn p" href="https://t.me/GangAlbani">Telegram @gangalbani</a></div>
+  </div>
+</section>
+<footer>AI Automator · n8n & AI Agents · 2026</footer>
+
+<script>
+{
+const C=/*CASES*/;
+const T=[['n8n','Оркестрація','Orchestration'],['OpenAI · Claude','LLM','LLM'],['Happ.tools','Голосові агенти','Voice agents'],['Zoho CRM','CRM','CRM'],['Deepgram · AssemblyAI','Розпізнавання мови','Speech-to-text'],['Telegram','Алерти','Alerts'],['Google Workspace','Gmail · Sheets · Drive','Gmail · Sheets · Drive'],['Wix · Klaviyo','Сайт і розсилки','Site and email'],['Docker','Self-hosted','Self-hosted']];
+const UI={ua:{soon:'Відео-демо скоро',open:'Відкрити кейс →',back:'← Усі кейси',how:'Як працює',ctx:'Контекст',prob:'Що не працювало',sol:'Рішення',res:'Результати',ba:['Показник','Було','Стало'],stack:'Стек',imp:'Що можна покращити',road:'Roadmap',full:'Скріншоти воркфлоу n8n і технічна документація',fullp:'Повна версія кейсу з усіма скріншотами, промптами й деталями тестів — у Notion.',fullb:'Відкрити в Notion ↗',next:'Наступний кейс',tg:'Обговорити схожу автоматизацію'},
+ en:{soon:'Video demo soon',open:'Open case →',back:'← All cases',how:'How it works',ctx:'Context',prob:'What wasn’t working',sol:'Solution',res:'Results',ba:['Metric','Before','After'],stack:'Stack',imp:'What can be improved',road:'Roadmap',full:'n8n workflow screenshots and technical docs',fullp:'The full case with every screenshot, prompt and test detail lives in Notion.',fullb:'Open in Notion ↗',next:'Next case',tg:'Discuss a similar automation'}};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='ua';
+const cg=document.getElementById('cg'),tl=document.getElementById('tl'),home=document.getElementById('home'),cv=document.getElementById('cv'),cvw=document.getElementById('cvw');
+function cards(){
+  const u=UI[L];
+  cg.innerHTML=C.map(c=>{const d=c[L];return `<a class="cd" href="#${c.k}">
+   <div class="tg">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}${c.v?`<span class="v">${u.soon}</span>`:''}</div>
+   <h3>${esc(d.head)}</h3><p>${esc(cap(d.tail))}</p>
+   <div class="mt">${d.card.map(m=>`<div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')}</div>
+   <div class="stk">${esc(c.s)}</div><span class="go">${u.open}</span></a>`}).join('');
+  tl.innerHTML=T.map(t=>`<div><b>${esc(t[0])}</b><span>${esc(L==='en'?t[2]:t[1])}</span></div>`).join('');
+}
+const li=(a,cls='')=>`<ul class="ul ${cls}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function casePage(c){
+  const d=c[L],u=UI[L],i=C.indexOf(c),n=C[(i+1)%C.length];
+  cvw.innerHTML=`<a class="back" href="#cases">${u.back}</a>
+  <div class="chd"><div class="tg">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+   <h1><span class="grad">${esc(d.head)}</span></h1><p>${esc(cap(d.tail))}</p></div>
+  <div class="cms">${d.mets.map(m=>`<div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')}</div>
+  <div class="blk"><h2>${u.how}</h2><div class="sf">${d.steps.map((s,j)=>`<div><i>${j+1}</i><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></div>
+  <div class="blk two"><div class="pn"><h3>${u.ctx}</h3>${li(d.ctx)}</div>
+   <div class="pn"><h3>${u.prob}</h3><div class="pb">${d.prob.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div></div></div>
+  <div class="blk"><h2>${u.sol}</h2><p class="sol">${esc(d.sol)}</p><div class="wfl">${d.wf.map(w=>`<div>${esc(w)}</div>`).join('')}</div></div>
+  <div class="blk"><h2>${u.res}</h2>
+   <div class="ba"><div class="r">${u.ba.map(h=>`<span>${h}</span>`).join('')}</div>${d.rows.map(r=>`<div class="r"><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span></div>`).join('')}</div>
+   <p class="main">${esc(d.main)}</p>
+   <div class="pn" style="margin-top:16px">${li(d.res,'g')}</div></div>
+  <div class="blk"><h2>${u.stack}</h2><div class="chips">${d.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>
+  <div class="blk two"><div class="pn"><h3>${u.imp}</h3>${li(d.imp,'p')}</div><div class="pn"><h3>${u.road}</h3>${li(d.road)}</div></div>
+  <div class="blk end"><div class="pn"><h3>${u.full}</h3><p>${u.fullp}</p><div class="cl" style="justify-content:flex-start"><a class="btn p" href="https://app.notion.com/p/${L==='en'?c.ue:c.u}" target="_blank" rel="noopener">${u.fullb}</a><a class="btn" href="https://t.me/GangAlbani">${u.tg}</a></div></div>
+   <a class="pn nx" href="#${n.k}"><small>${u.next}</small><strong>${esc(n[L].head)}</strong><em>→</em></a></div>`;
+}
+function route(){
+  const h=location.hash.slice(1),c=C.find(x=>x.k===h);
+  if(c){casePage(c);home.hidden=true;cv.hidden=false;document.title=c[L].head+' · AI Automator';window.scrollTo(0,0);return}
+  const was=home.hidden;home.hidden=false;cv.hidden=true;document.title='AI Automator Portfolio';
+  if(was){const t=h&&document.getElementById(h);requestAnimationFrame(()=>t?t.scrollIntoView():window.scrollTo(0,0))}
+}
+const tx=[...document.querySelectorAll('[data-en]')];
+tx.forEach(e=>e.dataset.ua=e.textContent);
+function setL(l){
+  L=l;document.documentElement.lang=l==='en'?'en':'uk';
+  tx.forEach(e=>e.textContent=l==='en'?e.dataset.en:e.dataset.ua);
+  document.getElementById('lu').setAttribute('aria-pressed',l==='ua');
+  document.getElementById('le').setAttribute('aria-pressed',l==='en');
+  cards();
+  const c=C.find(x=>x.k===location.hash.slice(1));if(c){casePage(c);document.title=c[L].head+' · AI Automator'}
+  try{localStorage.setItem('pl',l)}catch(e){}
+}
+document.getElementById('lu').onclick=()=>setL('ua');
+document.getElementById('le').onclick=()=>setL('en');
+let saved='ua';try{saved=localStorage.getItem('pl')||'ua'}catch(e){}
+setL(saved==='en'?'en':'ua');
+addEventListener('hashchange',route);route();
+
+const dots=document.getElementById('dots'),cols=['#ff2e7e','#22c3e6','#2ee59d','#ff2e7e','#22c3e6'];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  dots.innerHTML=['p1','p2','p3','p4','p5'].map((p,i)=>[0,1].map(k=>{const a=`dur="${2.2+i*.3}s" begin="${k*1.1+i*.25}s" repeatCount="indefinite"`;return `<circle r="4.5" fill="${cols[i]}" filter="url(#gl)"><animateMotion ${a}><mpath href="#${p}"/></animateMotion></circle><circle r="2.2" fill="#fff"><animateMotion ${a}><mpath href="#${p}"/></animateMotion></circle>`}).join('')).join('');
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+}
+</script>
+</body>
+</html>

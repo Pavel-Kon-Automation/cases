@@ -37,3 +37,10 @@ Rendering uses Chrome at `/usr/bin/google-chrome` (Playwright).
 Upload PNG to Google Drive folder `1RvFL98GLRWS8NLghi7UmT161dx7o4Jn7` (anyone-with-link), then embed
 `https://lh3.googleusercontent.com/d/<ID>=w1600` (covers `=w1800`). To swap an image, replace `d/<OLD>=` with `d/<NEW>=`.
 After swapping an image that had a link (contacts), re-add the link in the Notion UI: "Add link to image".
+
+## Main page: «Як я працюю» + «Ключова експертиза» (10.12.2026)
+
+`main_blocks/build.py` renders UA/EN: section headers (1100×210), 5 step cards and 5 expertise cards (1000 wide, equal height per pair).
+Run from `/home/claude/notion-art` after setup: `python3 exp/build.py ua en` (copy the script to `exp/`). Drive IDs: `main_blocks/drive_ids.json`.
+Notion layout: header in 60/40 columns; cards in 50/50 pairs (1+2, 3+4); card 5 centred in 25/50/25 (later: card 5 left + animation square right).
+Website: sections `#process` and `#expertise` are rendered by `wkR(lang)` from the `WX` data object in `index.html`.

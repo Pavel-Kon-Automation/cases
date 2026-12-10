@@ -176,6 +176,48 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 .go{margin-top:auto;font-weight:700;color:var(--ink)}
 .note{margin-top:26px;padding:16px 20px;border-radius:18px;border:1px dashed rgba(46,229,157,.35);color:#b9c0cc;font-size:14.5px;background:rgba(46,229,157,.04)}
 </style>
+<style>
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wk>article{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 26px 22px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(10,13,19,.85));overflow:hidden}
+.wk>article::before{content:"";position:absolute;inset:-40% -30% auto auto;width:60%;aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.16;filter:blur(60px);pointer-events:none}
+.wk>article.solo{grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}
+.wk .top{display:flex;align-items:center;gap:16px}
+.wk .num{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--c);color:var(--c);font:700 22px Unbounded,sans-serif;box-shadow:0 0 22px -6px var(--c)}
+.wk .ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;border:2px solid var(--c);font-size:24px;box-shadow:0 0 22px -6px var(--c);background:#0b0f15}
+.wk .lb{font:700 12px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.wk .dots{display:flex;gap:6px;margin-top:9px}.wk .dots i{width:9px;height:9px;border-radius:5px;background:rgba(255,255,255,.14)}.wk .dots i.f{background:var(--c)}.wk .dots i.cur{width:22px}
+.wk h3{font-size:clamp(18px,1.9vw,22px);line-height:1.2;color:var(--c)}
+.wk p{margin:0;color:#c9d0da;font-size:15.5px;line-height:1.55}
+.wk .nx{margin-top:auto;align-self:flex-end;padding:7px 15px;border-radius:99px;border:1.5px solid var(--n);color:var(--n);font-size:13px;font-weight:700;text-decoration:none}
+.wk .ba{padding:14px 16px;border-radius:16px;border:1px solid rgba(255,122,168,.32);background:rgba(255,46,126,.06)}
+.wk .ba.af{border-color:rgba(46,229,157,.38);background:rgba(46,229,157,.07);flex:1}
+.wk .ba em{display:block;font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;font-style:normal;color:#ff7aa8;margin-bottom:7px}
+.wk .ba.af em{color:var(--green)}.wk .ba p{font-size:15px}.wk .ba b{color:#6ff0b6}
+.wk .ba:not(.af) p{color:#aab2bf}
+@media(max-width:760px){.wk{grid-template-columns:minmax(0,1fr)}.wk>article.solo{width:auto;justify-self:stretch}}
+</style>
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sh"><h2 id="wkh"></h2><p id="wks"></p></div>
+    <div class="wk" id="wk"></div>
+  </div>
+</section>
+<section class="band" id="expertise" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2 id="exh"></h2><p id="exs"></p></div>
+    <div class="wk" id="exg"></div>
+  </div>
+</section>
+<script>
+const WX={"ua": {"how": ["Як я працюю", "Від розбору до результату в цифрах"], "exp": ["Ключова експертиза", "Що я автоматизую і що це дає бізнесу"], "sl": "Крок", "nx": "далі → крок", "dn": "✓ результат", "bf": "БУЛО", "af": "СТАЛО", "steps": [["Розбираю, як усе працює зараз", "Безкоштовна розмова на 15 хвилин. Дивлюся на цифри: скільки звернень чи заявок, про що питають найчастіше, на якому етапі клієнти губляться, скільки часу команда витрачає на одне й те саме."], ["Шукаю справжню причину, а не наслідок", "«Треба більше людей» чи «треба відповідати швидше» — зазвичай лише наслідок. Ставлю питання «чому?», поки не дійду до причини, яку можна прибрати один раз. Часто виявляється, що половина звернень однакові, і людей наймати не потрібно."], ["Рахую вигоду і показую план", "Скільки проблема коштує зараз (зарплати, втрачені клієнти, погані відгуки), скільки коштуватиме рішення і за скільки воно окупиться. Власник отримує короткий план: проблема → причина → рішення → вигода → етапи. Інструменти підбираю під розмір і бюджет бізнесу, а не найдорожчі."], ["Запускаю поетапно і без ризику", "Спершу автоматизую 1–2 найпростіші типи звернень. Система працює паралельно з командою, і клієнт завжди може перейти на живу людину. Коли все працює стабільно, розширюю на інші звернення й канали."], ["Підтримую і показую результат у цифрах", "Сповіщення, якщо щось зламалось, проста інструкція для команди, доналаштування за реальними даними і підсумок «було → стало»: як швидко відповідають клієнтам, скільки звернень закривається без менеджера, скільки годин звільнилось у команди."]], "ex": [["⚙️", "Автоматизація бізнес-процесів", "Розбираю процеси й цифри бізнесу, знаходжу справжню причину проблеми, рахую вигоду і автоматизую те, що окупиться найшвидше.", "власник бачить завал і наймає ще людей, а причина лишається.", "рутина працює сама <b>цілодобово</b>, <b>жодне звернення не губиться</b>, команда звільняє години щодня на складні задачі, а бізнес росте без зайвих зарплат."], ["🎙️", "Голосові AI-агенти", "AI-агент сам телефонує новим клієнтам, з'ясовує, що їм потрібно, який бюджет і коли планують купувати, і записує все в CRM.", "менеджер передзвонює через кілька годин, клієнт уже купив у конкурента.", "кожен новий клієнт отримує дзвінок через <b>30 секунд</b> після того, як залишив заявку, навіть якщо це було вночі чи у вихідні. Менеджер одразу бачить, кому дзвонити першим, а покупки роблять <b>12% заявок замість 5%</b>."], ["📥", "Обробка заявок і CRM", "Заявки з сайту й реклами самі потрапляють у CRM, AI визначає, хто готовий купити зараз, а хто пізніше, менеджер одразу отримує сповіщення, а клієнти — листи-нагадування.", "заявки губляться в пошті й месенджерах, частину забувають.", "<b>100% заявок у CRM за хвилину</b>, жодна не втрачається, менеджер не вносить нічого вручну."], ["💬", "Автоматизація підтримки клієнтів", "AI сортує звернення за терміновістю, сам відповідає на типові питання, призначає відповідального й термін відповіді, а ті, що зависли, передає старшим фахівцям.", "термінові листи чекали до 11 годин, усі звернення розбирали вручну.", "<b>до 80% звернень</b> закриваються без менеджера, на термінові — відповідь за <b>30 хвилин</b>, жодне звернення не лишається без відповідального."], ["📞", "Аналітика й контроль якості дзвінків", "AI розшифровує всі дзвінки, оцінює якість розмови й настрій клієнта, одразу повідомляє керівнику про незадоволених і відповідає на питання про статистику прямо в чаті.", "вибірково слухали 20% дзвінків, а про незадоволених клієнтів дізнавались уже з поганих відгуків.", "перевіряються <b>100% дзвінків</b>. <b>Через хвилину</b> після проблемної розмови керівник отримує сповіщення і сформований AI‑агентом лист клієнту з рішенням проблеми, який надсилається одним кліком, і встигає все владнати, поки клієнт не залишив поганий відгук чи не пішов до конкурента. Звіт — за секунди, а на контролі економія <b>$700 на місяць</b>."]]}, "en": {"how": ["How I work", "From audit to results in numbers"], "exp": ["Key expertise", "What I automate and how it helps business"], "sl": "Step", "nx": "next → step", "dn": "✓ result", "bf": "BEFORE", "af": "AFTER", "steps": [["I look at how everything works now", "A free 15-minute call. I look at the numbers: how many requests or leads come in, what people ask most often, at which stage clients drop off, how much time the team spends on the same tasks."], ["I find the real cause, not the symptom", "“We need more people” or “we need to reply faster” is usually just a symptom. I keep asking “why?” until I reach a cause that can be removed once. Often half of all requests turn out to be the same, and there is no need to hire."], ["I calculate the benefit and show the plan", "What the problem costs now (salaries, lost clients, bad reviews), what the solution will cost and how fast it pays off. The owner gets a short plan: problem → cause → solution → benefit → stages. I pick tools to fit the size and budget of the business, not the most expensive ones."], ["I launch step by step, without risk", "First I automate 1–2 of the simplest request types. The system runs alongside the team, and a client can always switch to a real person. Once everything runs smoothly, I expand to other requests and channels."], ["I support it and show results in numbers", "Alerts if something breaks, a simple guide for the team, fine-tuning on real data and a before → after summary: how fast clients get answers, how many requests are closed without a manager, how many hours the team got back."]], "ex": [["⚙️", "Business Process Automation", "I analyse the processes and numbers of a business, find the real cause of the problem, calculate the benefit and automate what pays off fastest.", "the owner sees the overload and hires more people, but the cause stays.", "routine runs on its own <b>24/7</b>, <b>no request gets lost</b>, the team frees up hours every day for complex tasks, and the business grows without extra salaries."], ["🎙️", "Voice AI Agents", "An AI agent calls new clients itself, finds out what they need, their budget and when they plan to buy, and logs everything in the CRM.", "a manager calls back hours later, and the client has already bought from a competitor.", "every new client gets a call <b>30 seconds</b> after leaving a request, even at night or on weekends. The manager instantly sees who to call first, and <b>12% of leads instead of 5%</b> turn into sales."], ["📥", "Lead Processing & CRM", "Leads from the website and ads go into the CRM automatically, AI identifies who is ready to buy now and who later, the manager gets an instant alert, and clients get reminder emails.", "leads get lost in email and messengers, some are forgotten.", "<b>100% of leads in the CRM within a minute</b>, none get lost, the manager enters nothing by hand."], ["💬", "Customer Support Automation", "AI sorts requests by urgency, answers typical questions itself, assigns an owner and a reply deadline, and passes stuck requests to senior specialists.", "urgent emails waited up to 11 hours, every request was sorted by hand.", "<b>up to 80% of requests</b> are closed without a manager, urgent ones get a reply <b>within 30 minutes</b>, no request is left without an owner."], ["📞", "Call Analytics & Quality Control", "AI transcribes every call, rates the conversation quality and the client's mood, instantly alerts the manager about unhappy clients and answers statistics questions right in the chat.", "only 20% of calls were spot-checked, and unhappy clients were discovered through bad reviews.", "<b>100% of calls</b> are checked. <b>A minute after</b> a problem call, the manager gets an alert and an email to the client with a solution to the problem, drafted by the AI agent and sent in one click, and has time to fix things before the client leaves a bad review or goes to a competitor. Reports in seconds, and <b>$700 a month</b> saved on quality control."]]}};
+const WC=['#ff2e7e','#c45aa8','#22c3e6','#2ec7b3','#2ee59d'];
+function wkR(l){const d=WX[l==='en'?'en':'ua'];
+ document.getElementById('wkh').textContent=d.how[0];document.getElementById('wks').textContent=d.how[1];
+ document.getElementById('exh').textContent=d.exp[0];document.getElementById('exs').textContent=d.exp[1];
+ document.getElementById('wk').innerHTML=d.steps.map((s,i)=>`<article class="rv${i===4?' solo':''}" style="--c:${WC[i]};--n:${WC[Math.min(i+1,4)]}"><div class="top"><span class="num">${i+1}</span><div><div class="lb">${d.sl} ${i+1} / 5</div><div class="dots">${[0,1,2,3,4].map(k=>`<i class="${k<=i?'f':''}${k===i?' cur':''}" style="${k<=i?'background:'+WC[k]:''}"></i>`).join('')}</div></div></div><h3>${s[0]}</h3><p>${s[1]}</p>${i<4?`<span class="nx">${d.nx} ${i+2}</span>`:`<span class="nx">${d.dn}</span>`}</article>`).join('');
+ document.getElementById('exg').innerHTML=d.ex.map((e,i)=>`<article class="rv${i===4?' solo':''}" style="--c:${WC[i]}"><div class="top"><span class="ico">${e[0]}</span><h3>${e[1]}</h3></div><p>${e[2]}</p><div class="ba"><em>${d.bf}</em><p>${e[3]}</p></div><div class="ba af"><em>${d.af}</em><p>${e[4]}</p></div></article>`).join('');
+}
+</script>
 <section class="band" id="cases">
   <div class="wrap">
     <div class="sh"><h2 data-en="Case studies">Кейси</h2><p data-en="Each case: the problem, the solution, how the n8n workflow runs and the results — click a card to open it.">Кожен кейс: проблема, рішення, як працює воркфлоу n8n і результати — натисніть на картку, щоб відкрити.</p></div>
@@ -204,16 +246,7 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 .ps div:nth-child(2) i{background:rgba(34,195,230,.12);color:var(--cyan)}.ps div:nth-child(3) i{background:rgba(46,229,157,.12);color:var(--green)}
 @media(max-width:760px){.ps{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="process">
-  <div class="wrap">
-    <div class="sh"><h2 data-en="How I work">Як я працюю</h2></div>
-    <div class="ps">
-      <div class="rv"><i>1</i><h3 data-en="Free 15-minute process review">Безкоштовний розбір процесу, 15 хв</h3><p data-en="You show where the team loses time or leads; I suggest what to automate first and estimate the effect.">Ви показуєте, де команда втрачає час чи ліди; я пропоную, що автоматизувати першим, і оцінюю ефект.</p></div>
-      <div class="rv"><i>2</i><h3 data-en="Working prototype">Робочий прототип</h3><p data-en="A first version on your data within days: workflow in n8n, AI agent, integrations with your CRM and messengers.">Перша версія на ваших даних за кілька днів: воркфлоу в n8n, AI-агент, інтеграції з вашою CRM і месенджерами.</p></div>
-      <div class="rv"><i>3</i><h3 data-en="Launch and support">Запуск і підтримка</h3><p data-en="Testing on real requests, error alerts, documentation for your team — and I stay in touch after launch.">Тестування на реальних зверненнях, алерти про помилки, інструкція для команди — і я на зв’язку після запуску.</p></div>
-    </div>
-  </div>
-</section>
+
 </div>
 
 <style>
@@ -338,7 +371,7 @@ function setL(l){
   tx.forEach(e=>e.textContent=l==='en'?e.dataset.en:e.dataset.ua);
   document.getElementById('lu').setAttribute('aria-pressed',l==='ua');
   document.getElementById('le').setAttribute('aria-pressed',l==='en');
-  cards();
+  cards();wkR(L);
   const c=C.find(x=>x.k===location.hash.slice(1));if(c){casePage(c);document.title=c[L].head+' · AI Automator'}
   try{localStorage.setItem('pl',l)}catch(e){}
 }

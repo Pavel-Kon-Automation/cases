@@ -215,8 +215,8 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 .bs-v{position:absolute;right:20px;top:0;height:86px;width:170px;font:700 34px/86px Unbounded,sans-serif;white-space:nowrap}.bs-v span{position:absolute;right:0;top:0}
 .stage .ft{position:absolute;left:44px;bottom:28px;font-size:15px;color:#7d8594;letter-spacing:.04em}
 .cy-svg{position:absolute;inset:0}
-.cy-c{position:absolute;left:160px;top:330px;width:400px;text-align:center}
-.cy-n{font:700 64px/1 Unbounded,sans-serif}.cy-t{font:700 23px/1.2 Unbounded,sans-serif;margin-top:16px}.cy-s{font-size:15px;color:#8f97a6;margin-top:12px}
+.cy-c{position:absolute;left:150px;top:316px;width:420px;text-align:center}
+.cy-n{font:700 76px/1 Unbounded,sans-serif}.cy-t{font:700 29px/1.18 Unbounded,sans-serif;margin-top:14px}.cy-s{font-size:18.5px;color:#b3bac6;margin-top:12px}
 @media(max-width:760px){.wk .anim{width:100%}}
 @media(max-width:760px){.wk{grid-template-columns:minmax(0,1fr)}.wk>article.solo{width:auto;justify-self:stretch}}
 </style>
@@ -284,8 +284,8 @@ function cyBuild(st,d){let defs='',segs='',nodes='';
  for(let k=0;k<5;k++){const [x1,y1]=pt(k),[x2,y2]=pt(k+1),a1=ang(k),a2=ang(k+1);
   defs+=`<linearGradient id="cg${k}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${CC[k]}"/><stop offset="1" stop-color="${CC[(k+1)%5]}"/></linearGradient>`;
   segs+=`<path class="sg" d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" fill="none" stroke="url(#cg${k})" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${SEG}" stroke-dashoffset="${SEG}"/>`;}
- const lpos=[[0,-46,'middle'],[44,6,'start'],[44,6,'start'],[-44,6,'end'],[-44,6,'end']];
- for(let k=0;k<5;k++){const [x,y]=pt(k);nodes+=`<g class="nd"><circle class="ring" cx="${x}" cy="${y}" r="24" fill="none" stroke="${CC[k]}" stroke-width="2" opacity="0"/><circle class="cc" cx="${x}" cy="${y}" r="24" fill="#0b0f15" stroke-width="2.5"/><text x="${x}" y="${y+8}" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="22">${k+1}</text><text class="lb" style="text-transform:none;letter-spacing:0" x="${x+lpos[k][0]}" y="${y+lpos[k][1]}" text-anchor="${lpos[k][2]}" font-family="IBM Plex Mono,monospace" font-size="15">${d.lb[k]}</text></g>`}
+ const lpos=[[0,-50,'middle'],[41,7,'start'],[41,7,'start'],[-41,7,'end'],[-41,7,'end']];
+ for(let k=0;k<5;k++){const [x,y]=pt(k);nodes+=`<g class="nd"><circle class="ring" cx="${x}" cy="${y}" r="28" fill="none" stroke="${CC[k]}" stroke-width="2" opacity="0"/><circle class="cc" cx="${x}" cy="${y}" r="28" fill="#0b0f15" stroke-width="2.5"/><text x="${x}" y="${y+9}" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="25">${k+1}</text><text class="lb" style="text-transform:none;letter-spacing:0" x="${x+lpos[k][0]}" y="${y+lpos[k][1]}" text-anchor="${lpos[k][2]}" font-family="IBM Plex Mono,monospace" font-size="19.5" font-weight="700">${d.lb[k]}</text></g>`}
  st.innerHTML=`<div class="bg"></div><div class="kk">${d.kick}</div><div class="hh"><span class="b">${d.h[0]}</span> <span class="ar">·</span> <span class="s">${d.h[1]}</span></div>
  <svg class="cy-svg" viewBox="0 0 720 720"><defs>${defs}</defs><circle cx="${CX}" cy="${CYY}" r="${R}" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="2"/>${segs}${nodes}</svg>
  <div class="cy-c"><div class="cy-n"></div><div class="cy-t"></div><div class="cy-s"></div></div>`;st._d=d;st._seg=[...st.querySelectorAll('.sg')];st._nd=[...st.querySelectorAll('.nd')];st._cur=-2}
@@ -294,12 +294,12 @@ function cyDraw(st,t){const d=st._d;t=Math.max(0,t);const step=t<5*CS?Math.floor
  const fade=t>=5*CS+CF?1-cl((t-5*CS-CF)/CR):1;st.querySelector('.cy-svg').style.opacity=.15+.85*fade;st.querySelector('.cy-c').style.opacity=fade;
  st._seg.forEach((s,k)=>{const q=k<step?1:(k===step?ez(cl(lt/.8)):0);s.setAttribute('stroke-dashoffset',SEG*(1-q))});
  st._nd.forEach((g,k)=>{const on=k<=step,cur=k===step;const c=g.querySelector('.cc');c.setAttribute('stroke',on?CC[k]:'rgba(255,255,255,.18)');
-  g.querySelectorAll('text')[0].setAttribute('fill',on?CC[k]:'rgba(255,255,255,.28)');g.querySelector('.lb').setAttribute('fill',on?'#eef1f5':'#6f7684');
+  g.querySelectorAll('text')[0].setAttribute('fill',on?CC[k]:'rgba(255,255,255,.28)');g.querySelector('.lb').setAttribute('fill',on?'#eef1f5':'#8a92a1');
   c.style.filter=cur?`drop-shadow(0 0 10px ${CC[k]})`:(on?`drop-shadow(0 0 5px ${CC[k]}88)`:'none');
-  const rg=g.querySelector('.ring');if(cur){const ph=(lt%1.2)/1.2;rg.setAttribute('r',24+14*ph);rg.setAttribute('opacity',.6*(1-ph))}else rg.setAttribute('opacity',0)});
+  const rg=g.querySelector('.ring');if(cur){const ph=(lt%1.2)/1.2;rg.setAttribute('r',28+14*ph);rg.setAttribute('opacity',.6*(1-ph))}else rg.setAttribute('opacity',0)});
  if(st._cur!==step){st._cur=step;const n=st.querySelector('.cy-n'),tt=st.querySelector('.cy-t'),ss=st.querySelector('.cy-s');
   if(step<5){const [a,b]=d.st[step];const sp=a.indexOf(' ');n.textContent='0'+(step+1);n.style.color=CC[step];tt.innerHTML=a.slice(0,sp)+'<br>'+a.slice(sp+1);ss.textContent=b}
-  else{n.innerHTML='<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2ee59d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>';n.style.color='';tt.innerHTML=d.fin[0]+'<br><span style="background:linear-gradient(90deg,#22c3e6,#2ee59d);-webkit-background-clip:text;background-clip:text;color:transparent">'+d.fin[1]+'</span>';ss.textContent=d.fin[2]}}
+  else{n.innerHTML='<svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#2ee59d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>';n.style.color='';tt.innerHTML=d.fin[0]+'<br><span style="background:linear-gradient(90deg,#22c3e6,#2ee59d);-webkit-background-clip:text;background-clip:text;color:transparent">'+d.fin[1]+'</span>';ss.textContent=d.fin[2]}}
  const ca=lt<.35?lt/.35:1;st.querySelector('.cy-c').style.transform=`translateY(${8*(1-ca)}px)`;st.querySelector('.cy-c').style.opacity=fade*ca;}
 /* ---------- runner ---------- */
 let AN=[],AT0=performance.now();

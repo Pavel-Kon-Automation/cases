@@ -1,0 +1,75 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:U;src:url(file:///root/.fonts/Unbounded.ttf)}
+@font-face{font-family:M;font-weight:400;src:url(file:///root/.fonts/mono/ibm-plex-mono-cyrillic-400-normal.woff2)}
+@font-face{font-family:M;font-weight:400;src:url(file:///root/.fonts/mono/ibm-plex-mono-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:M;font-weight:700;src:url(file:///root/.fonts/mono/ibm-plex-mono-cyrillic-700-normal.woff2)}
+@font-face{font-family:M;font-weight:700;src:url(file:///root/.fonts/mono/ibm-plex-mono-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+*{box-sizing:border-box;margin:0}
+html,body{width:720px;height:720px;background:#07090d;overflow:hidden}
+#c{position:absolute;inset:0;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.10);
+ background:radial-gradient(520px 380px at 92% -6%,rgba(255,46,126,.30),transparent 70%),radial-gradient(460px 360px at -8% 108%,rgba(34,195,230,.22),transparent 70%),#08090e;font-family:M,monospace;color:#eef1f5}
+#c::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.kick{position:absolute;left:44px;top:50px;font-size:13px;letter-spacing:.22em;color:#8c94a3;font-weight:700}
+.h{position:absolute;left:44px;top:80px;font:700 30px/1 U,sans-serif}
+.h .b{color:#ff2e7e}.h .ar{color:#a678c9}.h .s{background:linear-gradient(90deg,#8f7ad6,#22c3e6);-webkit-background-clip:text;color:transparent}
+.tg{position:absolute;right:44px;top:72px;width:150px;height:38px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.tg .k{position:absolute;top:3px;left:3px;width:72px;height:30px;border-radius:16px;border:1.5px solid}
+.tg span{position:absolute;top:0;height:38px;width:75px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.12em}
+.row{position:absolute;left:42px;right:42px;height:86px;border-radius:18px;border:1px solid;display:flex;align-items:center}
+.ic{position:absolute;left:16px;top:21px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:24px;height:24px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tx{position:absolute;left:78px;top:15px;width:390px}
+.tt{font-size:15.5px;font-weight:700;color:#f3f5f8;white-space:nowrap}
+.sb{font-size:12.5px;color:#8f97a6;margin-top:3px;white-space:nowrap}
+.bar{position:absolute;left:78px;top:63px;width:384px;height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.v{position:absolute;right:20px;top:0;height:86px;display:flex;align-items:center;justify-content:flex-end;width:170px;font:700 29px/1 U,sans-serif;white-space:nowrap}
+.v span{position:absolute;right:0}
+.ft{position:absolute;left:44px;bottom:30px;font-size:13px;color:#7d8594;letter-spacing:.04em}
+</style></head><body><div id="c"></div>
+<script>
+const ICONS={
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+mic:'<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>',
+inbox:'<path d="M12 3v9m0 0-3.5-3.5M12 12l3.5-3.5"/><path d="M3.5 13.5h4.5l1.5 2.5h5l1.5-2.5h4.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/>',
+chat:'<path d="M4 5.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke-width="2.6"/>',
+phone:'<path d="M21 16.4v2.9a1.9 1.9 0 0 1-2.1 1.9 18.9 18.9 0 0 1-8.2-2.9 18.6 18.6 0 0 1-5.7-5.7A18.9 18.9 0 0 1 2.1 4.3 1.9 1.9 0 0 1 4 2.2h2.9a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L7.8 9.7a15.2 15.2 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 1.9z"/>'};
+const ICC=['#ff2e7e','#d877b0','#22c3e6','#2ec7b3','#2ee59d'];
+let D=null;
+function lerp(a,b,k){return a+(b-a)*k}
+function mix(c1,c2,k){const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const a=p(c1),b=p(c2);return 'rgb('+a.map((x,i)=>Math.round(lerp(x,b[i],k))).join(',')+')'}
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function build(d){D=d;const c=document.getElementById('c');
+ c.innerHTML=`<div class="kick">${d.kick}</div><div class="h"><span class="b">${d.b}</span> <span class="ar">→</span> <span class="s">${d.s}</span></div>
+ <div class="tg"><div class="k" id="k"></div><span id="t0" style="left:0">${d.tb}</span><span id="t1" style="left:75px">${d.ts}</span></div>`+
+ d.rows.map((r,i)=>`<div class="row" id="r${i}" style="top:${146+i*102}px"><div class="ic" style="background:${ICC[i]}1f"><svg viewBox="0 0 24 24" style="stroke:${ICC[i]}">${ICONS[r.ic]}</svg></div>
+ <div class="tx"><div class="tt">${r.t}</div><div class="sb" style="position:relative;height:16px">${Array.isArray(r.sb)?`<span id="sa${i}" style="position:absolute;left:0">${r.sb[0]}</span><span id="sz${i}" style="position:absolute;left:0;opacity:0">${r.sb[1]}</span>`:r.sb}</div></div><div class="bar"><i id="b${i}"></i></div><div class="v"><span id="vb${i}"></span><span id="vs${i}"></span></div></div>`).join('')+
+ `<div class="ft">${d.ft}</div>`;}
+// p[i] in 0..1 : state of row i (0 = було, 1 = стало); tog 0..1
+function draw(p,tog,pulse){
+ const k=document.getElementById('k');k.style.left=(3+72*tog)+'px';
+ k.style.borderColor=mix('#ff2e7e','#2ee59d',tog);k.style.background=tog<.5?'rgba(255,46,126,.14)':'rgba(46,229,157,.13)';
+ document.getElementById('t0').style.color=mix('#ff5a96','#8c94a3',tog);document.getElementById('t1').style.color=mix('#8c94a3','#4df0ab',tog);
+ D.rows.forEach((r,i)=>{const q=ease(Math.max(0,Math.min(1,p[i])));
+  const row=document.getElementById('r'+i);const g=pulse[i]||0;
+  row.style.borderColor=q<1&&q>0||g>0?`rgba(${Math.round(lerp(255,46,q))},${Math.round(lerp(46,229,q))},${Math.round(lerp(126,157,q))},${.30+.45*g})`:(q>=1?'rgba(46,229,157,.26)':'rgba(255,46,126,.20)');
+  row.style.background=`linear-gradient(90deg,rgba(${q>=.5?'46,229,157':'255,46,126'},${.05+.05*g}),rgba(255,255,255,.015))`;
+  row.style.boxShadow=g>0?`0 0 ${30*g}px -6px rgba(46,229,157,${.55*g})`:'none';
+  const b=document.getElementById('b'+i);b.style.width=lerp(r.bw[0],r.bw[1],q)+'%';
+  b.style.background=q<.5?'#ff2e7e':`linear-gradient(90deg,#22c3e6,#2ee59d)`;b.style.opacity=q<.5?1:1;
+  if(q>0&&q<1){b.style.background=`linear-gradient(90deg,${mix('#ff2e7e','#22c3e6',q)},${mix('#ff2e7e','#2ee59d',q)})`}
+  if(Array.isArray(r.sb)){const a2=Math.max(0,Math.min(1,(q-.25)/.5));const A=document.getElementById('sa'+i),Z=document.getElementById('sz'+i);A.style.opacity=1-a2;Z.style.opacity=a2;Z.style.color=a2>.5?'#7fe9c0':''}
+  const vb=document.getElementById('vb'+i),vs=document.getElementById('vs'+i);
+  if(r.num){ // counting number
+   const n=Math.round(lerp(r.num[0],r.num[1],q));const txt=(q>=1?r.v[1]:(q<=0?r.v[0]:(r.pre&&q>.5?r.pre:'')+n+'%'));
+   vb.innerHTML=r.pre&&txt.startsWith(r.pre)?`<small style="font-size:17px;margin-right:6px">${r.pre.trim()}</small>`+txt.slice(r.pre.length):txt;vb.style.opacity=1;vs.textContent='';
+   vb.style.color=q<.5?'#ff2e7e':'';vb.style.background=q<.5?'none':'linear-gradient(90deg,#22c3e6,#2ee59d)';vb.style.webkitBackgroundClip=q<.5?'':'text';vb.style.webkitTextFillColor=q<.5?'#ff2e7e':'transparent';
+  } else { // crossfade text
+   vb.textContent=r.v[0];vs.textContent=r.v[1];
+   const a=Math.max(0,Math.min(1,(q-.25)/.5));
+   vb.style.opacity=1-a;vb.style.transform=`translateY(${-14*a}px)`;vb.style.color='#ff2e7e';vb.style.webkitTextFillColor='#ff2e7e';
+   vs.style.opacity=a;vs.style.transform=`translateY(${14*(1-a)}px)`;vs.style.background='linear-gradient(90deg,#22c3e6,#2ee59d)';vs.style.webkitBackgroundClip='text';vs.style.webkitTextFillColor='transparent';
+  }
+  [vb,vs].forEach(e=>{e.style.fontSize='';let f=29;while(e.textContent&&e.getBoundingClientRect().left<520&&f>18){f--;e.style.fontSize=f+'px'}});
+ });}
+</script></body></html>

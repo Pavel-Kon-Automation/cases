@@ -99,7 +99,8 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 .hero-avatar-frame::before{content:"";position:absolute;z-index:0;left:12%;right:12%;bottom:-34px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);animation:hovs 7s ease-in-out infinite;pointer-events:none}
 .hero-tilt{position:relative;z-index:1;border-radius:28px;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .hero-tilt.on{transition:transform .12s linear}
-.hero-tilt::after{content:"";position:absolute;z-index:2;inset:0;border-radius:28px;pointer-events:none;background:radial-gradient(circle at var(--gx,20%) var(--gy,10%),rgba(255,255,255,.10),transparent 45%);transition:opacity .4s}
+.hero-tilt::after{content:"";position:absolute;z-index:2;inset:0;border-radius:28px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.06),transparent 45%);opacity:0;transition:opacity .35s ease}
+.hero-tilt.on::after{opacity:1}
 @keyframes hov{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes hovs{0%,100%{transform:translateY(0) scale(1);opacity:1}50%{transform:translateY(8px) scale(.9);opacity:.7}}
 @media(prefers-reduced-motion:reduce){.hero-avatar-frame,.hero-avatar-frame::before{animation:none}}
@@ -504,7 +505,7 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 (()=>{const t=document.querySelector('.hero-tilt');if(!t||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const M=4;let r=0;
 t.addEventListener('pointermove',e=>{const b=t.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;cancelAnimationFrame(r);r=requestAnimationFrame(()=>{t.classList.add('on');t.style.setProperty('--ry',((x-.5)*2*M).toFixed(2)+'deg');t.style.setProperty('--rx',((.5-y)*2*M).toFixed(2)+'deg');t.style.setProperty('--gx',(x*100).toFixed(1)+'%');t.style.setProperty('--gy',(y*100).toFixed(1)+'%')})});
-t.addEventListener('pointerleave',()=>{cancelAnimationFrame(r);t.classList.remove('on');['--rx','--ry','--gx','--gy'].forEach(p=>t.style.removeProperty(p))});})();
+t.addEventListener('pointerleave',()=>{cancelAnimationFrame(r);t.classList.remove('on');['--rx','--ry'].forEach(p=>t.style.removeProperty(p))});})();
 </script>
 </body>
 </html>

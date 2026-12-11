@@ -515,10 +515,12 @@ const place=(k,i)=>{cur.style.left=(C.x0+i*C.adv+C.cdx)/C.W*100+'%';cur.style.to
 L.forEach((_,k)=>clip(k,0));place(0,0);
 let bt=null;const blink=on=>{clearInterval(bt);cur.classList.remove('off');if(on)bt=setInterval(()=>cur.classList.toggle('off'),530)};
 const wait=t=>new Promise(r=>setTimeout(r,t));
-(async()=>{blink(1);await wait(1300);
+blink(1);const run=async()=>{await wait(700);
 for(let k=0;k<3;k++){place(k,0);blink(0);
  for(let i=1;i<=C.n[k];i++){clip(k,i);place(k,i);await wait(55+Math.random()*70)}
- blink(1);if(k<2)await wait(1100)}})();})();
+ blink(1);if(k<2)await wait(1100)}};
+if(!('IntersectionObserver' in window)){run();return}
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run()}},{threshold:.9});io.observe(m);})();
 </script>
 </body>
 </html>

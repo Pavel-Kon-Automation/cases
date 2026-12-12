@@ -346,8 +346,8 @@ const DRAWC={
   rab.classList.toggle('v',Q.in);rdot.classList.toggle('v',Q.in);if(!Q.in)return;
   if(s.rx<-50){s.rx=Q.x;s.ry=Q.y}const dx=Q.x-s.rx;if(Math.abs(dx)>3)s.f=dx>0?1:-1;s.rx+=(Q.x-s.rx)*.06;s.ry+=(Q.y-s.ry)*.06;
   const far=Math.hypot(Q.x-s.rx,Q.y-s.ry);if(far>8)s.ph+=.2;else s.ph=Math.round(s.ph/Math.PI)*Math.PI;const hop=far>8?Math.abs(Math.sin(s.ph))*Math.min(10,far/4):0,tilt=far>8?Math.cos(s.ph)*-10:0;
-  const eat=far<=9,full=eat&&s.bite>=1;let ch=0;rab.classList.toggle('full',full);
-  if(eat&&!full){s.bite=Math.min(1,s.bite+.006);ch=Math.sin(now/65);
+  const eat=far<=14,full=eat&&s.bite>=1;let ch=0;rab.classList.toggle('full',full);
+  if(eat&&!full){s.bite=Math.min(1,s.bite+.01);ch=Math.sin(now/65);
    if(now-(s.lc||0)>120){s.lc=now;for(let i=0;i<2;i++)s.P.push({x:Q.x+R(4,10),y:Q.y+R(4,10),vx:R(-1.2,1.2),vy:R(-1.6,-.4),a:1,c:rnd(['#ffb347','#ff8c1a','#ff6a00']),r:R(.8,1.5)})}}
   else if(!eat)s.bite=Math.max(0,s.bite-.02);
   CX.font='700 12px Manrope,system-ui,sans-serif';CX.textAlign='center';

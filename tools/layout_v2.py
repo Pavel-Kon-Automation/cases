@@ -31,6 +31,9 @@ CSS = r"""
 .hero-tilt,.hero-tg,.hero-tilt::after{border-radius:50%!important}
 .hero-avatar{aspect-ratio:1!important;border-radius:50%!important;object-position:50% 20%!important;box-shadow:0 0 0 2px rgba(46,229,157,.55),0 0 22px -4px rgba(46,229,157,.6),0 10px 24px -10px rgba(0,0,0,.7)!important}
 #top{padding-bottom:clamp(20px,3vw,40px)}
+#top .hero{grid-template-columns:minmax(0,1fr)!important;position:relative}
+#top .hero-right{position:absolute;right:0;top:0}
+.hero .who{padding-right:100px}
 @media(max-width:860px){#top .hero{position:relative}.hero-avatar-frame{position:absolute!important;right:0;top:0;width:62px!important;height:62px}.hero .who{padding-right:72px}}
 /* --- benefits --- */
 .bn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -104,6 +107,12 @@ def transform(s):
     # 1. hero: drop the stats row
     s, n = re.subn(r'\n\s*<div class="stats">(?:\s*<div class="st">.*?</div>)+\s*</div>', '', s, count=1, flags=re.S)
     assert n == 1, 'stats row not found'
+    # 1b. hero: drop the n8n flow animation on the right
+    s, n = re.subn(r'\n\s*<div class="flow".*?</svg>\s*</div>', '', s, count=1, flags=re.S)
+    assert n == 1, 'flow not found'
+    a = "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){\n  dots.innerHTML"
+    assert s.count(a) == 1, 'dots script not found'
+    s = s.replace(a, "if(dots&&!matchMedia('(prefers-reduced-motion: reduce)').matches){\n  dots.innerHTML", 1)
     # 2. move Work right after the hero, with benefits before it and the calculator after it
     m = re.search(r'<section class="band" id="cases">.*?</section>\n', s, flags=re.S)
     assert m, 'cases section not found'

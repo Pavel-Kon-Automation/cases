@@ -75,3 +75,6 @@ The chosen cursors live in `tools/lab_fx.html` (cursor modes 7/10/11/12 + visito
 
 ## Chrome spoon module
 `tools/spoon_module.js` draws the spoon for both cursors.html and lab.html: the handle on a canvas along a curved spine (smooth spring bend), the bowl as a chrome DOM element with backdrop-filter. The bowl tip stays under the cursor when the neck bends.
+
+## LAB canvas cursors
+The approved cursors from cursors.html (lens 21, jelly 25, fountain 26, constellation 27, snake 28, pills 30, rabbit 31, n8n chain 32, bullet time 33) live in tools/lab_fx.html on one full-window canvas `#fxcv` (pills and rabbit are DOM). They are options in the visitor picker «Курсор». The spoon bowl is now opaque chrome with a small reflection of a figure in sunglasses.

@@ -170,12 +170,14 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
         <path id="p3" class="w" d="M376 200 C 410 200, 410 200, 432 200"/>
         <path id="p4" class="w" d="M376 200 C 420 200, 400 312, 432 312"/>
         <path id="p5" class="w" d="M300 240 C 300 300, 250 320, 212 320"/>
+        <path id="p6" class="w" d="M340 240 C 340 266, 358 266, 358 290"/>
         <g class="nd"><rect x="26" y="62" width="124" height="60" rx="14" stroke="#ff2e7e"/><text x="44" y="88" data-en="New lead">Нова заявка</text><text class="s" x="44" y="106" data-en="landing · ads">лендинг · реклама</text></g>
         <g class="nd"><rect x="236" y="160" width="140" height="80" rx="18" stroke="url(#gp)" stroke-width="2"/><circle class="pulse" cx="358" cy="178" r="5" fill="#2ee59d"/><text x="254" y="190" data-en="AI agent">AI-агент</text><text class="s" x="254" y="210" data-en="BANT scoring">BANT-оцінка</text><text class="s" x="254" y="226">Hot / Warm / Cold</text></g>
         <g class="nd"><rect x="432" y="66" width="80" height="52" rx="14" stroke="#22c3e6"/><text x="446" y="90">CRM</text><text class="s" x="446" y="106">Zoho</text></g>
-        <g class="nd"><rect x="432" y="174" width="80" height="52" rx="14" stroke="#2ee59d"/><text x="446" y="198" data-en="Call">Дзвінок</text><text class="s" x="446" y="214" data-en="in 30 s">за 30 с</text></g>
+        <g class="nd"><rect x="432" y="174" width="80" height="52" rx="14" stroke="#2ee59d"/><text x="446" y="198" data-en="Call">Дзвінок</text><text class="s" x="446" y="214" data-en="after 30 s">через 30 с</text></g>
         <g class="nd"><rect x="432" y="286" width="80" height="52" rx="14" stroke="#ff2e7e"/><text x="446" y="310">Telegram</text><text class="s" x="446" y="326" data-en="manager">менеджер</text></g>
         <g class="nd"><rect x="26" y="290" width="186" height="60" rx="14" stroke="rgba(255,255,255,.2)"/><text x="44" y="316" data-en="Weekly CEO report">Звіт CEO щотижня</text><text class="s" x="44" y="334" data-en="AI analyst in chat">AI-аналітик у чаті</text></g>
+        <g class="nd"><rect x="296" y="290" width="124" height="52" rx="14" stroke="#22c3e6"/><text x="310" y="313" data-en="Auto-reply">Автовідповідь</text><text class="s" x="310" y="329" data-en="to the client">клієнту</text></g>
         <g id="dots"></g>
       </svg>
       </div>
@@ -518,9 +520,9 @@ let saved='ua';try{saved=localStorage.getItem('pl')||'ua'}catch(e){}
 setL(saved==='en'?'en':'ua');
 addEventListener('hashchange',route);route();
 
-const dots=document.getElementById('dots'),cols=['#ff2e7e','#22c3e6','#2ee59d','#ff2e7e','#22c3e6'];
+const dots=document.getElementById('dots'),cols=['#ff2e7e','#22c3e6','#2ee59d','#ff2e7e','#22c3e6','#2ee59d'];
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  dots.innerHTML=['p1','p2','p3','p4','p5'].map((p,i)=>[0,1].map(k=>{const a=`dur="${2.2+i*.3}s" begin="${k*1.1+i*.25}s" repeatCount="indefinite"`;return `<circle r="4.5" fill="${cols[i]}" filter="url(#gl)"><animateMotion ${a}><mpath href="#${p}"/></animateMotion></circle><circle r="2.2" fill="#fff"><animateMotion ${a}><mpath href="#${p}"/></animateMotion></circle>`}).join('')).join('');
+  dots.innerHTML=['p1','p2','p3','p4','p5','p6'].map((p,i)=>[0,1].map(k=>{const a=`dur="${2.2+i*.3}s" begin="${k*1.1+i*.25}s" repeatCount="indefinite"`;return `<circle r="4.5" fill="${cols[i]}" filter="url(#gl)"><animateMotion ${a}><mpath href="#${p}"/></animateMotion></circle><circle r="2.2" fill="#fff"><animateMotion ${a}><mpath href="#${p}"/></animateMotion></circle>`}).join('')).join('');
 }
 document.querySelectorAll('.rv').forEach(e=>revealObserver?revealObserver.observe(e):e.classList.add('on'));
 }

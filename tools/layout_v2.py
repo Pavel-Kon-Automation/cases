@@ -4,18 +4,20 @@ Used by make_lab.py for the LAB page; run on index.html too once approved.
 - new block "Що ви отримуєте": one headline result per case, each opens its case
 - Work goes right after the benefits; "How I work" and expertise move down (the savings calculator CALC was dropped)
 """
-import re
+import re, json, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import case_support
 
 BENEFITS = [
     # case key, number, UA label, EN label, UA case, EN case, colour
-    ('salon', '100%', 'заявок з реклами оброблено — жодна не загубилась', 'of ad leads handled — not one lost', 'Салон краси', 'Beauty salon', 'var(--pink)'),
+    ('salon', '≈ $500 / міс', 'додаткової виручки з тих самих заявок', 'extra revenue from the same leads', 'Салон краси', 'Beauty salon', 'var(--pink)'),
     ('voice', '+140%', 'продажів із тих самих заявок: конверсія 5% → 12%', 'more sales from the same leads: conversion 5% → 12%', 'Магазин ноутбуків', 'Laptop store', 'var(--green)'),
-    ('email', 'до 80%', 'звернень закриваються без менеджера', 'of requests closed without a manager', 'Інтернет-магазин', 'Online store', 'var(--cyan)'),
-    ('callqa', '100%', 'дзвінків під контролем замість 2–3%', 'of calls checked instead of 2–3%', 'Служба підтримки', 'Support team', 'var(--green)'),
-    ('sla', '11 год → 30 хв', 'відповідь на термінові звернення', 'reply time on urgent requests', 'Інтернет-магазин', 'Online store', 'var(--pink)'),
+    ('support', '80%', 'звернень закриваються без менеджера', 'of requests closed without a manager', 'Інтернет-магазин', 'Online store', 'var(--cyan)'),
+    ('callqa', '×40', 'більше перевірених дзвінків: 100% замість 2–3%', 'more calls checked: 100% instead of 2–3%', 'Служба підтримки', 'Support team', 'var(--green)'),
+    ('support', '×22', 'швидша відповідь на термінові: 11 год → 30 хв', 'faster reply on urgent requests: 11 h → 30 min', 'Інтернет-магазин', 'Online store', 'var(--pink)'),
     ('calls', '$900', 'економії щомісяця на контролі якості', 'saved every month on quality control', 'Продаж тортів', 'Cake company', 'var(--cyan)'),
 ]
-EN_NUM = {'до 80%': 'up to 80%', '11 год → 30 хв': '11 h → 30 min'}
+EN_NUM = {'≈ $500 / міс': '≈ $500 / mo'}
 
 CSS = r"""
 <style id="v2css">
@@ -197,6 +199,10 @@ def transform(s):
     s = s.replace(cases, '', 1)
     assert s.count('</header>\n') == 1
     s = s.replace('</header>\n', '</header>\n' + _benefits_html() + cases + AVATAR_JS, 1)
+    # 2b. merge the two support cases into one (LAB)
+    i = s.index('const C=') + 8
+    C, end = json.JSONDecoder().raw_decode(s[i:])
+    s = s[:i] + json.dumps(case_support.merge(C), ensure_ascii=False, separators=(',', ':')) + s[i + end:]
     # 3. css
     assert s.count('</head>') == 1
     s = s.replace('</head>', CSS + '</head>', 1)

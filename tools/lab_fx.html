@@ -1,0 +1,181 @@
+<!-- ===== LAB FX: experimental effects 1–9 with a toggle panel (lab.html only) ===== -->
+<style>
+/* 1 — assembly on scroll */
+body.fx1 .rv{opacity:1;transform:none}
+body.fx1 .fxa{opacity:0;transform:translate3d(var(--fx,0px),56px,0) rotate(var(--fr,0deg)) scale(.9);filter:blur(10px);
+ transition:opacity .7s ease var(--fd,0s),transform 1.05s cubic-bezier(.16,.9,.24,1.04) var(--fd,0s),filter .9s ease var(--fd,0s)}
+body.fx1 .fxa.fxin{opacity:1;transform:none;filter:none}
+/* 4 — rolling numbers */
+.fxroll{font-variant-numeric:tabular-nums}
+/* 5 — pinned horizontal steps */
+body.fx5 #process{overflow-x:clip}
+#process.fxpin>.wrap{position:sticky;top:84px}
+#process.fxpin #wk{display:flex;gap:22px;width:max-content;transform:translate3d(var(--px,0px),0,0);will-change:transform}
+#process.fxpin #wk>article,#process.fxpin #wk>.anim{flex:none;width:380px;grid-column:auto;justify-self:auto}
+#process.fxpin #wk>article.solo{width:380px}
+/* 6 — spotlight + tilt */
+body.fx6 .fxs{overflow:hidden}
+.fxsp{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:0;
+ background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(46,229,157,.14),rgba(34,195,230,.06) 35%,transparent 62%)}
+body.fx6 .fxs:hover>.fxsp{opacity:1}
+body:not(.fx6) .fxsp{display:none}
+body.fx6 .fxs.fxt{transition:transform .12s linear,border-color .3s,box-shadow .3s}
+/* 7 — custom cursor */
+body.fx7,body.fx7 a,body.fx7 button,body.fx7 [role=button]{cursor:none}
+#fxcd,#fxcr{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s}
+body.fx7 #fxcd.v,body.fx7 #fxcr.v{opacity:1}
+#fxcd{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#2ee59d;box-shadow:0 0 12px #2ee59d}
+#fxcr{width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid rgba(46,229,157,.6);display:grid;place-items:center;
+ font:700 11px/1 Manrope,sans-serif;color:#07090d;letter-spacing:.02em;white-space:nowrap;
+ transition:opacity .3s,width .25s,height .25s,margin .25s,background-color .25s,border-color .25s}
+#fxcr.hov{width:56px;height:56px;margin:-28px 0 0 -28px;border-color:#2ee59d;background:rgba(46,229,157,.08)}
+#fxcr.big{width:88px;height:88px;margin:-44px 0 0 -44px;background:rgba(46,229,157,.92);border-color:transparent}
+#fxcr span{opacity:0;transition:opacity .2s}#fxcr.big span{opacity:1}
+/* 8 — magnetic buttons */
+body.fx8 .fxm{transition:translate .35s cubic-bezier(.2,.8,.2,1),transform .2s,box-shadow .2s,color .2s,background .2s}
+body.fx8 .fxm.fxmo{transition:translate .08s linear,transform .2s,box-shadow .2s,color .2s,background .2s}
+/* 9 — scroll progress */
+#fxbar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none;
+ background:linear-gradient(90deg,#ff2e7e,#22c3e6,#2ee59d);box-shadow:0 0 12px rgba(34,195,230,.6)}
+body:not(.fx9) #fxbar{display:none}
+/* panel */
+#fxp{position:fixed;left:14px;bottom:14px;z-index:10000;font:600 13px/1.35 Manrope,sans-serif;color:#eef1f5}
+#fxpb{border:1px solid rgba(46,229,157,.5);background:rgba(7,9,13,.88);color:#2ee59d;border-radius:99px;padding:9px 16px;font:700 13px Unbounded,sans-serif;cursor:pointer;backdrop-filter:blur(10px)}
+#fxpl{margin-bottom:8px;width:290px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(10,13,19,.94);backdrop-filter:blur(12px);box-shadow:0 20px 60px -20px #000}
+#fxp:not(.open) #fxpl{display:none}
+#fxpl h4{margin:0 0 8px;font:700 12px Unbounded,sans-serif;color:#8f97a6;letter-spacing:.06em}
+#fxpl label{display:flex;gap:9px;align-items:flex-start;padding:5px 0;cursor:pointer}
+#fxpl label.na{opacity:.45}
+#fxpl input{accent-color:#2ee59d;margin-top:2px}
+#fxpl .r{display:flex;gap:6px;margin-top:10px}
+#fxpl .r button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#eef1f5;border-radius:10px;padding:7px 4px;font:600 12px Manrope,sans-serif;cursor:pointer}
+</style>
+<div id="fxbar"></div><div id="fxcd"></div><div id="fxcr"><span></span></div>
+<div id="fxp"><div id="fxpl"></div><button id="fxpb" type="button">FX · эффекты</button></div>
+<script>
+(()=>{
+const NAMES=['Сборка карточек при прокрутке','Расшифровка заголовков','Схема n8n рисуется','Цифры прокручиваются','«Як я працюю» едет вбок','Подсветка и наклон карточек','Свой курсор','Кнопки-магниты','Фон двигается + полоса прокрутки'];
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const DESK_ONLY={5:1,6:1,7:1,8:1};
+const ok=n=>!DESK_ONLY[n]||FINE;
+let S={};try{S=JSON.parse(localStorage.getItem('fxlab')||'{}')}catch(e){}
+const on=n=>S[n]!==false&&ok(n);
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const B=document.body,IO=window.IntersectionObserver;
+const rnd=a=>a[Math.random()*a.length|0];
+const vis=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+
+/* ---------- 1. assembly ---------- */
+const A_SEL='#home .sh, #home .st, #wk>*, #exg>*, #cg>.cd, #tl>div, #contact .ct';
+let ioA=null,batch=[],bt=0;
+function flyIn(){const list=batch;batch=[];list.sort((a,b)=>{const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return ra.top-rb.top||ra.left-rb.left});
+ list.forEach((el,i)=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,mid=innerWidth/2,off=(cx-mid)/mid;
+  const dx=Math.abs(off)<.18?0:(off<0?-1:1);el.style.setProperty('--fx',(dx*Math.min(200,innerWidth*.14))+'px');el.style.setProperty('--fr',(dx*7)+'deg');
+  const d=Math.min(i*.09,.6);el.style.setProperty('--fd',d+'s');el.classList.add('fxin');
+  setTimeout(()=>{el.classList.remove('fxa','fxin');['--fx','--fr','--fd'].forEach(p=>el.style.removeProperty(p))},(d+1.15)*1000)})}
+function tagA(){if(!on(1)||!IO)return;if(!ioA)ioA=new IO(es=>es.forEach(e=>{if(e.isIntersecting){ioA.unobserve(e.target);batch.push(e.target);clearTimeout(bt);bt=setTimeout(flyIn,30)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ $$(A_SEL).forEach(el=>{if(el._fxA)return;el._fxA=1;el.classList.add('fxa');ioA.observe(el)})}
+function offA(){$$('.fxa').forEach(el=>{el.classList.remove('fxa','fxin');el._fxA=0;ioA&&ioA.unobserve(el)})}
+
+/* ---------- 2. decode headings ---------- */
+const GLY='ABCDEFGHJKLMNOPRSTUVXYZ0123456789'.split(''),GLO='abcdeghknopqrsuvxyz0123456789'.split('');
+const running=new Set();
+function decode(el,dur=1000){if(el._dec)return;const tn=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.trim())tn.push(n);
+ if(!tn.length)return;const h0=el.style.height;el.style.height=el.offsetHeight+'px';const orig=tn.map(t=>t.nodeValue),tot=orig.join('').length;let k=0;
+ const st=orig.map(s=>[...s].map(()=>{const v=dur*.25+dur*.6*(k++/tot)+Math.random()*dur*.15;return v}));
+ const d={el,tn,orig,raf:0,done(){cancelAnimationFrame(d.raf);tn.forEach((t,i)=>t.nodeValue=orig[i]);el.style.height=h0;el._dec=null;running.delete(d)}};el._dec=d;running.add(d);const t0=performance.now();
+ const f=t=>{const e=t-t0;if(e>=dur+60){d.done();return}tn.forEach((tx,i)=>{const o=orig[i];let s='';for(let j=0;j<o.length;j++){const c=o[j];s+=(e>=st[i][j]||!/[0-9A-Za-zА-Яа-яІіЇїЄєҐґ]/.test(c))?c:(/[a-zа-яіїєґ]/.test(c)?rnd(GLO):rnd(GLY))}tx.nodeValue=s});d.raf=requestAnimationFrame(f)};d.raf=requestAnimationFrame(f)}
+const finishDec=()=>[...running].forEach(d=>d.done());
+let ioD=null;
+function tagD(){if(!on(2))return;const els=$$('#home .sh h2, #contact h2, .hero h1, .hero .nm');
+ if(!ioD&&IO)ioD=new IO(es=>es.forEach(e=>{if(e.isIntersecting&&on(2)){ioD.unobserve(e.target);decode(e.target,e.target.tagName==='H1'?1300:1000)}}),{threshold:.6});
+ els.forEach(el=>{if(el._fxD)return;el._fxD=1;ioD?ioD.observe(el):decode(el)})}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#lu,#le')){finishDec();setTimeout(()=>{$$('#home .sh h2').forEach(h=>h._fxD=0);tagD();tagN()},60)}},true);
+
+/* ---------- 3. flow draws itself ---------- */
+function drawFlow(){const svg=$('.flow svg');if(!svg)return;const P=$$('path.w',svg),N=$$('g.nd',svg),D=$('#dots',svg);
+ const tN=[0,.85,1.75,1.9,2.05,2.75],tP=[.35,1.25,1.3,1.35,2.3];
+ N.forEach(g=>{g.style.transition='none';g.style.opacity=0;g.style.transformBox='fill-box';g.style.transformOrigin='center';g.style.transform='scale(.55)'});
+ P.forEach(p=>{const L=p.getTotalLength();p.style.animation='none';p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+ if(D){D.style.transition='none';D.style.opacity=0}
+ svg.getBoundingClientRect();
+ requestAnimationFrame(()=>{N.forEach((g,i)=>{g.style.transition=`opacity .45s ease ${tN[i]}s, transform .6s cubic-bezier(.3,1.6,.5,1) ${tN[i]}s`;g.style.opacity=1;g.style.transform='scale(1)'});
+  P.forEach((p,i)=>{p.style.transition=`stroke-dashoffset .6s ease ${tP[i]}s`;p.style.strokeDashoffset=0});
+  if(D){D.style.transition='opacity .8s ease 3.1s';D.style.opacity=1}
+  setTimeout(()=>{P.forEach(p=>{['animation','transition','strokeDasharray','strokeDashoffset'].forEach(k=>p.style[k]='')})},3200)})}
+
+/* ---------- 4. rolling numbers ---------- */
+const DIG='0123456789'.split(''),UP='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),LO='abcdefghijklmnopqrstuvwxyz'.split('');
+function roll(el,dur=1300){if(el._roll||el.children.length)return;const o=el.textContent;const n=o.length;el._roll=1;el.classList.add('fxroll');
+ const stop=[...o].map((c,i)=>dur*.3+dur*.6*(i/Math.max(1,n-1))+Math.random()*120);const t0=performance.now();
+ const f=t=>{const e=t-t0;if(e>=dur+150){el.textContent=o;el._roll=0;el.classList.remove('fxroll');return}let s='';
+  for(let i=0;i<n;i++){const c=o[i];if(e>=stop[i]){s+=c;continue}s+=/\d/.test(c)?rnd(DIG):/[A-Z]/.test(c)?rnd(UP):/[a-z]/.test(c)?rnd(LO):/[А-ЯІЇЄҐ]/.test(c)?rnd(UP):/[а-яіїєґ]/.test(c)?rnd(LO):c}
+  el.textContent=s;requestAnimationFrame(f)};requestAnimationFrame(f)}
+let ioN=null;
+function tagN(){if(!on(4))return;if(!ioN&&IO)ioN=new IO(es=>es.forEach(e=>{if(e.isIntersecting&&on(4)){ioN.unobserve(e.target);roll(e.target)}}),{threshold:.7});
+ $$('#home .st b, #cg .mt b').forEach(el=>{if(el._fxN)return;el._fxN=1;ioN?ioN.observe(el):roll(el)})}
+
+/* ---------- 5. pinned horizontal steps ---------- */
+const sec=$('#process'),wk=$('#wk');let X=0,start=0;
+function layoutPin(){if(!sec||!wk)return;sec.classList.remove('fxpin');const sp0=document.getElementById('fxpinsp');if(sp0)sp0.remove();wk.style.removeProperty('--px');
+ if(!on(5)||innerWidth<1000||innerHeight<640)return;
+ sec.classList.add('fxpin');const wrap=wk.parentElement;X=Math.max(0,wk.scrollWidth-wrap.clientWidth);
+ const sp=document.createElement('div');sp.id='fxpinsp';sp.style.height=X+'px';sp.setAttribute('aria-hidden','true');wrap.after(sp);
+ start=sec.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(sec).paddingTop)||0)-84;pin()}
+function pin(){if(!sec||!sec.classList.contains('fxpin'))return;const p=Math.min(1,Math.max(0,(scrollY-start)/(X||1)));wk.style.setProperty('--px',(-p*X).toFixed(1)+'px')}
+
+/* ---------- 6. spotlight + tilt ---------- */
+const S_SEL='#cg .cd, #wk>article, #exg>article, #tl>div, #home .st';
+function tagS(){if(!on(6))return;$$(S_SEL).forEach(el=>{if(el._fxS)return;el._fxS=1;el.classList.add('fxs');if(getComputedStyle(el).position==='static')el.style.position='relative';
+ const sp=document.createElement('i');sp.className='fxsp';el.prepend(sp);
+ el.addEventListener('pointermove',e=>{if(!on(6))return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
+  if(el.classList.contains('fxa'))return;const M=el.matches('.st,#tl>div')?6:3.5;el.classList.add('fxt');
+  el.style.transform=`perspective(900px) rotateX(${((.5-y)*2*M).toFixed(2)}deg) rotateY(${((x-.5)*2*M).toFixed(2)}deg)`+(el.matches('.cd')?' translateY(-4px)':'')});
+ el.addEventListener('pointerleave',()=>{el.classList.remove('fxt');el.style.transform=''})})}
+
+/* ---------- 7. custom cursor ---------- */
+const cd=$('#fxcd'),cr=$('#fxcr'),crt=cr.firstElementChild;let mx=-100,my=-100,rx=-100,ry=-100,cRun=false;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(on(7)){cd.classList.add('v');cr.classList.add('v');if(!cRun){cRun=true;requestAnimationFrame(cLoop)}
+ const t=e.target.closest?e.target:null,en=document.documentElement.lang==='en';let big='';
+ if(t&&t.closest('#cg .cd'))big=en?'Open':'Відкрити';else if(t&&t.closest('.mtx,.hero-tg'))big='Telegram';
+ cr.classList.toggle('big',!!big);crt.textContent=big;cr.classList.toggle('hov',!big&&!!(t&&t.closest('a,button,label,.cd')))}},{passive:true});
+document.addEventListener('mouseleave',()=>{cd.classList.remove('v');cr.classList.remove('v')});
+function cLoop(){rx+=(mx-rx)*.2;ry+=(my-ry)*.2;cd.style.transform=`translate3d(${mx}px,${my}px,0)`;cr.style.transform=`translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;
+ if(on(7))requestAnimationFrame(cLoop);else{cRun=false;cd.classList.remove('v');cr.classList.remove('v')}}
+
+/* ---------- 8. magnetic buttons ---------- */
+const M_SEL='.btn, .lang button, .nl>a, .logo, #fxpb';
+addEventListener('pointermove',e=>{if(!on(8)||e.pointerType!=='mouse')return;$$(M_SEL).forEach(el=>{el.classList.add('fxm');const r=el.getBoundingClientRect(),pad=26;
+ const inside=e.clientX>r.left-pad&&e.clientX<r.right+pad&&e.clientY>r.top-pad&&e.clientY<r.bottom+pad;
+ if(inside){const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.classList.add('fxmo');el.style.translate=`${(dx*.3).toFixed(1)}px ${(dy*.38).toFixed(1)}px`}
+ else if(el.style.translate){el.classList.remove('fxmo');el.style.translate=''}})},{passive:true});
+
+/* ---------- 9. drifting glows + progress bar ---------- */
+const bar=$('#fxbar'),blobs=$$('.glow b');
+function scroll9(){if(!on(9)){blobs.forEach(b=>b.style.translate='');return}const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;
+ bar.style.transform=`scaleX(${h>0?(y/h).toFixed(4):0})`;
+ blobs.forEach((b,i)=>{const k=[1,-1.3,.8][i]||1,a=y/700+i*2.1;b.style.translate=`${(Math.cos(a)*90*k).toFixed(1)}px ${(Math.sin(a)*140*k).toFixed(1)}px`})}
+
+/* ---------- wiring ---------- */
+let sr=0;addEventListener('scroll',()=>{cancelAnimationFrame(sr);sr=requestAnimationFrame(()=>{pin();scroll9()})},{passive:true});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layoutPin,150)});
+function retag(){tagA();tagD();tagN();tagS();layoutPin()}
+if(window.MutationObserver){const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(retag,40)});['wk','exg','cg','tl'].forEach(id=>{const e=document.getElementById(id);e&&mo.observe(e,{childList:true})})}
+function apply(first){for(let n=1;n<=9;n++)B.classList.toggle('fx'+n,on(n));
+ if(!on(1))offA();if(!on(2))finishDec();if(!on(6))$$('.fxs').forEach(el=>{el.style.transform=''});
+ if(!on(8))$$('.fxm').forEach(el=>{el.style.translate='';el.classList.remove('fxm','fxmo')});
+ retag();scroll9();if(on(3)&&(first||!apply.f3))drawFlow();apply.f3=on(3)}
+/* panel */
+const pl=$('#fxpl'),fp=$('#fxp');
+pl.innerHTML='<h4>LAB · ЭФФЕКТЫ</h4>'+NAMES.map((t,i)=>{const n=i+1;return `<label class="${ok(n)?'':'na'}"><input type="checkbox" data-n="${n}" ${on(n)?'checked':''} ${ok(n)?'':'disabled'}><span>${n}. ${t}${ok(n)?'':' <small>(только на компьютере)</small>'}</span></label>`}).join('')
+ +'<div class="r"><button type="button" data-a="all">Все вкл</button><button type="button" data-a="none">Все выкл</button><button type="button" data-a="re">Повтор ↻</button></div>';
+const save=()=>{try{localStorage.setItem('fxlab',JSON.stringify(S))}catch(e){}};
+pl.addEventListener('change',e=>{const n=+e.target.dataset.n;if(!n)return;S[n]=e.target.checked;save();apply()});
+pl.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;if(a==='re'){save();scrollTo(0,0);location.reload();return}
+ for(let n=1;n<=9;n++)S[n]=a==='all';save();$$('input',pl).forEach(i=>{if(!i.disabled)i.checked=a==='all'});apply()});
+$('#fxpb').addEventListener('click',()=>{fp.classList.toggle('open');try{localStorage.setItem('fxlabp',fp.classList.contains('open')?'1':'0')}catch(e){}});
+try{if(localStorage.getItem('fxlabp')==='1')fp.classList.add('open')}catch(e){}
+apply(true);
+})();
+</script>

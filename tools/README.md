@@ -61,3 +61,10 @@ Telegram caches previews: after changing og.png, refresh it with @WebpageBot.
 `tools/mtxrain.html` (canvas + CSS + JS) is pasted before `</body>` in `index.html` and `tools/src.html`.
 Hovering the "The Routine has you…" signature (`.mtx`) fades in falling green glyphs over the whole screen (0.7 s); leaving fades them out (1.8 s).
 Desktop only (hover + fine pointer), off with prefers-reduced-motion. The signature itself links to Telegram (green frame on hover).
+
+## LAB page with experimental effects (12.12.2026)
+`lab.html` = `index.html` + `tools/lab_fx.html`, built by `python3 tools/make_lab.py` (rebuild after every change to index.html).
+Effects 1–9 with a toggle panel (button "FX · эффекты", bottom-left; state in localStorage `fxlab`):
+1 assembly on scroll · 2 heading decode · 3 n8n diagram draws itself · 4 rolling numbers · 5 pinned horizontal "Як я працюю" (desktop ≥1000px) ·
+6 card spotlight + tilt · 7 custom cursor · 8 magnetic buttons · 9 drifting glows + scroll progress bar. 5–8 are desktop-only.
+lab.html is noindex. Effects that the owner keeps get moved into index.html/src.html.

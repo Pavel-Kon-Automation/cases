@@ -29,6 +29,7 @@ CSS = r"""
 .hero-avatar-frame{width:var(--av,400px)!important;height:var(--av,400px);align-self:flex-end;border-radius:50%!important}
 .hero-avatar-frame::before{display:block;left:18%;right:18%;bottom:-38px;height:34px;animation:hovs 7s ease-in-out infinite}
 .hero-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))!important}
+.hero-avatar-frame,.hero-tilt,.hero-avatar{will-change:transform}
 .hero-avatar{transition:box-shadow .35s,transform .35s;transform:translate(var(--px,0px),var(--py,0px))}
 .hero-tilt.hot .hero-avatar{box-shadow:0 44px 70px -24px rgba(0,0,0,.9),0 16px 30px -14px rgba(0,0,0,.65)!important}
 .hero-tilt::after{opacity:.0}.hero-tilt.look::after{opacity:1}

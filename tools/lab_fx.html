@@ -83,13 +83,15 @@ body.fxcn .fxs.cmt{box-shadow:0 0 0 1px rgba(205,235,255,.45),0 18px 60px -22px 
 #fxsp2{position:fixed;inset:0;z-index:9990;opacity:0;pointer-events:none;transition:opacity .55s ease;background:#03040a}
 #fxsp2.on{opacity:1;pointer-events:auto}
 #fxsp2 canvas{position:absolute;inset:0;width:100%;height:100%}
-#fxsp2 .neb{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 30% 40%,rgba(255,46,126,.42),transparent 70%),radial-gradient(38% 34% at 70% 58%,rgba(34,195,230,.40),transparent 70%),radial-gradient(34% 30% at 52% 82%,rgba(46,229,157,.30),transparent 70%),radial-gradient(30% 28% at 60% 20%,rgba(166,120,201,.35),transparent 70%);filter:blur(10px);animation:fxneb 14s linear infinite}
-#fxsp2 canvas{mix-blend-mode:screen}
-@keyframes fxneb{0%{transform:rotate(0) scale(1);filter:blur(10px) hue-rotate(0)}50%{transform:rotate(180deg) scale(1.15);filter:blur(10px) hue-rotate(60deg)}100%{transform:rotate(360deg) scale(1);filter:blur(10px) hue-rotate(0)}}
+#fxsp2 .neb{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 30% 40%,rgba(255,46,126,.42),transparent 70%),radial-gradient(38% 34% at 70% 58%,rgba(34,195,230,.40),transparent 70%),radial-gradient(34% 30% at 52% 82%,rgba(46,229,157,.30),transparent 70%),radial-gradient(30% 28% at 60% 20%,rgba(166,120,201,.35),transparent 70%);}
+#fxsp2.on .neb{animation:fxneb 18s linear infinite;will-change:transform}
+#fxsp2:not(.on){visibility:hidden;transition:opacity .55s ease,visibility 0s .55s}
+@keyframes fxneb{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
 #fxsp2 .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:transform .7s cubic-bezier(.2,1.3,.4,1) .15s,opacity .5s ease .15s;text-align:center;width:min(640px,90vw)}
 #fxsp2.on .mid{transform:translate(-50%,-50%) scale(1);opacity:1}
 #fxsp2 .k{margin:0 0 22px;font:700 clamp(26px,3.4vw,44px)/1.15 Unbounded,sans-serif;color:#fff;text-shadow:0 0 30px rgba(255,46,126,.6),0 0 60px rgba(34,195,230,.4)}
-#fxsp2 .go{display:inline-block;padding:20px 40px;border-radius:99px;font:700 clamp(18px,1.8vw,22px) Manrope,system-ui,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(90deg,#ff2e7e,#a678c9,#22c3e6,#2ee59d,#ff2e7e);background-size:300% 100%;animation:fxgo 4s linear infinite,fxgp 1.8s ease-in-out infinite;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 40px rgba(255,46,126,.6),0 0 90px rgba(34,195,230,.45)}
+#fxsp2 .go{display:inline-block;padding:20px 40px;border-radius:99px;font:700 clamp(18px,1.8vw,22px) Manrope,system-ui,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(90deg,#ff2e7e,#a678c9,#22c3e6,#2ee59d,#ff2e7e);background-size:300% 100%;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 40px rgba(255,46,126,.6),0 0 90px rgba(34,195,230,.45)}
+#fxsp2.on .go{animation:fxgo 4s linear infinite,fxgp 1.8s ease-in-out infinite}
 #fxsp2 .go:hover{transform:scale(1.06)}#fxsp2 .go{transition:transform .25s}
 @keyframes fxgo{to{background-position:300% 0}}
 @keyframes fxgp{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 40px rgba(255,46,126,.6),0 0 90px rgba(34,195,230,.45)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 60px rgba(46,229,157,.7),0 0 130px rgba(166,120,201,.6)}}
@@ -414,15 +416,15 @@ function cvStart(){B.classList.toggle('fxcn',CV.some(n=>on(n)));if(!cvRun&&CV.so
 cvFit();addEventListener('resize',cvFit);
 
 /* ---------- 40. contact hyperspace: hover the contact card → space warp + Telegram button in the centre ---------- */
-(()=>{const ct=document.querySelector('#contact .ct');if(!ct||!FINE)return;
+(()=>{const ct=document.querySelector('#contact .ct');if(!ct||!FINE||!/lab\.html$/.test(location.pathname))return;  // LAB only until approved for the site
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ov=document.createElement('div');ov.id='fxsp2';ov.setAttribute('aria-hidden','true');
 ov.innerHTML='<div class="neb"></div><canvas></canvas><div class="mid"><p class="k"></p><a class="go" href="https://t.me/GangAlbani"><span></span></a><p class="s"></p><p class="x"></p></div>';
 B.appendChild(ov);const cv=ov.querySelector('canvas'),cx=cv.getContext('2d'),go=ov.querySelector('.go');
 let W=0,H=0,open=false,armed=true,t0=0,raf=0,timer=0;const ST=[];const COLS=['255,46,126','34,195,230','46,229,157','255,255,255','166,120,201'];
-function fit(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function fit(){const d=1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
 function seed(s){s.x=(Math.random()-.5)*W*2;s.y=(Math.random()-.5)*H*2;s.z=Math.random()*W+20;s.pz=s.z;s.c=COLS[Math.random()*COLS.length|0];return s}
-for(let i=0;i<520;i++)ST.push(seed({}));
+for(let i=0;i<340;i++)ST.push(seed({}));let lastScroll=0,lastMove=0;addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
 function frame(t){if(!open)return;raf=requestAnimationFrame(frame);const k=Math.min(1,(t-t0)/1400),sp=4+k*k*34;
  cx.fillStyle='rgba(3,4,10,.34)';cx.fillRect(0,0,W,H);const X0=W/2,Y0=H/2;
  for(const s of ST){s.pz=s.z;s.z-=sp;if(s.z<1){seed(s);s.z=W;s.pz=s.z;continue}
@@ -434,14 +436,14 @@ function txt(){const en=document.documentElement.lang==='en';ov.querySelector('.
  ov.querySelector('.x').textContent=en?'Esc or scroll — back to the page':'Esc або прокрутка — назад до сторінки'}
 function show(){if(open||!armed)return;open=true;armed=false;txt();fit();cx.fillStyle='#03040a';cx.fillRect(0,0,W,H);ov.classList.add('on');t0=performance.now();if(!RM)raf=requestAnimationFrame(frame)}
 function hide(){if(!open)return;open=false;cancelAnimationFrame(raf);ov.classList.remove('on')}
-ct.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(timer);timer=setTimeout(show,260)});
-ct.addEventListener('pointerleave',()=>{clearTimeout(timer);if(!open)armed=true});
+ct.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||open||!armed||timer)return;const n=performance.now();if(n-lastScroll<700)return;timer=setTimeout(()=>{timer=0;if(performance.now()-lastScroll>700&&ct.matches(':hover'))show()},320)});
+ct.addEventListener('pointerleave',()=>{clearTimeout(timer);timer=0});
 ov.addEventListener('click',e=>{if(!e.target.closest('.go'))hide()});
 addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
-addEventListener('wheel',()=>{if(open)hide()},{passive:true});
+addEventListener('wheel',()=>{if(open&&performance.now()-t0>250)hide()},{passive:true});
 document.addEventListener('mouseleave',hide);addEventListener('resize',()=>{if(open)fit()});
 ov.addEventListener('pointerleave',()=>{});
-const rearm=e=>{if(!open&&!ct.contains(e.target))armed=true};addEventListener('pointermove',rearm,{passive:true});
+const rearm=e=>{if(!open&&!ct.contains(e.target)&&(e.movementX||e.movementY))armed=true};addEventListener('pointermove',rearm,{passive:true});
 })();
 
 /* ---------- 8. magnetic buttons (one at a time, calm) ---------- */

@@ -72,3 +72,6 @@ lab.html is noindex. Effects that the owner keeps get moved into index.html/src.
 ## Cursor showcase (12.12.2026)
 `cursors.html` — 14 tiles, one cursor idea each (lens over code rain, reactive rain, glyph trail, distortion, gooey, particles, constellation, DNA, scope, red/blue pill, white rabbit, n8n wire, bullet time, chrome spoon). Standalone, noindex. Preview: `tools/cursors_preview.png`.
 The chosen cursors live in `tools/lab_fx.html` (cursor modes 7/10/11/12 + visitor picker "Курсор", bottom-right).
+
+## Chrome spoon module
+`tools/spoon_module.js` draws the spoon for both cursors.html and lab.html: the handle on a canvas along a curved spine (smooth spring bend), the bowl as a chrome DOM element with backdrop-filter. The bowl tip stays under the cursor when the neck bends.

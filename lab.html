@@ -50,6 +50,45 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 <script data-goatcounter="https://pavel-kon.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<style id="v2css">
+/* --- layout v2: compact hero --- */
+.hero h1{font-size:clamp(21px,2.5vw,30px)!important;line-height:1.18;margin:0 0 14px!important}
+.hero .lead{font-size:15px;max-width:34em}
+.hero .cta{gap:10px;margin-top:18px}
+.hero .cta .btn{padding:10px 18px;font-size:14px}
+.hero>div:first-child{justify-content:center}
+.hero-right{gap:12px!important}
+.hero-avatar-frame{width:86px!important;height:86px;align-self:flex-end;border-radius:50%!important;animation:none!important}
+.hero-avatar-frame::before{display:none}
+.hero-tilt,.hero-tg,.hero-tilt::after{border-radius:50%!important}
+.hero-avatar{aspect-ratio:1!important;border-radius:50%!important;object-position:50% 20%!important;box-shadow:0 0 0 2px rgba(46,229,157,.55),0 0 22px -4px rgba(46,229,157,.6),0 10px 24px -10px rgba(0,0,0,.7)!important}
+#top{padding-bottom:clamp(20px,3vw,40px)}
+@media(max-width:860px){#top .hero{position:relative}.hero-avatar-frame{position:absolute!important;right:0;top:0;width:62px!important;height:62px}.hero .who{padding-right:72px}}
+/* --- benefits --- */
+.bn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bn>a{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 22px 18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));text-decoration:none;color:var(--ink);transition:border-color .3s,transform .3s}
+.bn>a:hover{border-color:var(--c);transform:translateY(-3px)}
+.bn b{font:700 clamp(24px,2.6vw,32px)/1.1 Unbounded,sans-serif;color:var(--c);white-space:nowrap}
+.bn span{color:#c9d0da;font-size:15px;line-height:1.35}
+.bn small{margin-top:auto;padding-top:10px;color:var(--mut);font-size:12.5px;letter-spacing:.02em}
+.bn small::after{content:" →";color:var(--c)}
+@media(max-width:820px){.bn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.bn{grid-template-columns:1fr}.bn b{font-size:26px}}
+/* --- calculator --- */
+.cc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,40px);padding:clamp(20px,3vw,34px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(10,13,19,.85))}
+.cc label{display:block;margin-bottom:18px;color:#c9d0da;font-size:15px}
+.cc label div{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cc label output{font:700 15px Unbounded,sans-serif;color:var(--ink);white-space:nowrap}
+.cc input[type=range]{width:100%;accent-color:#2ee59d;cursor:pointer}
+.cr{display:flex;flex-direction:column;justify-content:center;gap:16px;padding-left:clamp(0px,2vw,30px);border-left:1px solid var(--line)}
+.cr b{display:block;font:700 clamp(30px,3.6vw,46px)/1.05 Unbounded,sans-serif}
+.cr .h b{color:var(--green)}.cr .m b{color:var(--pink)}
+.cr span{color:var(--mut);font-size:14px}
+.cr .btn{align-self:flex-start;margin-top:6px}
+.cc .fine{grid-column:1/-1;margin:0;color:var(--mut);font-size:12.5px}
+@media(max-width:760px){.cc{grid-template-columns:1fr}.cr{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:18px}}
+</style>
 </head>
 <body>
 
@@ -148,12 +187,6 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
         <a class="btn p" href="#cases" data-en="View work ↓">Дивитись роботи ↓</a>
         <a class="btn" href="https://t.me/GangAlbani" data-en="Message on Telegram">Написати в Telegram</a>
       </div>
-      <div class="stats">
-        <div class="st"><b>6</b><span data-en="case studies">кейсів</span></div>
-        <div class="st"><b>GoIT</b><span data-en="based on real projects">на базі реальних проєктів</span></div>
-        <div class="st"><b>n8n</b><span data-en="self-hosted, Docker">self-hosted, Docker</span></div>
-        <div class="st"><b>24/7</b><span data-en="works without a manager">працює без менеджера</span></div>
-      </div>
     </div>
     <div class="hero-right">
       <div class="hero-avatar-frame">
@@ -184,6 +217,45 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
     </div>
   </div>
 </header>
+<section class="band" id="benefits">
+  <div class="wrap">
+    <div class="sh"><h2 data-en="What you get">Що ви отримуєте</h2><p data-en="Figures from the cases in this portfolio — click one to open the case.">Цифри з кейсів у портфоліо — натисніть, щоб відкрити кейс.</p></div>
+    <div class="bn" id="bn"><a href="#salon" style="--c:var(--pink)"><b data-en="0">0</b><span data-en="leads lost from ads">втрачених заявок з реклами</span><small data-en="Case: Beauty salon">Кейс: Салон краси</small></a><a href="#voice" style="--c:var(--green)"><b data-en="5% → 12%">5% → 12%</b><span data-en="of leads become sales">заявок стають продажами</span><small data-en="Case: Laptop store">Кейс: Магазин ноутбуків</small></a><a href="#email" style="--c:var(--cyan)"><b data-en="up to 80%">до 80%</b><span data-en="of requests closed without a manager">звернень закриваються без менеджера</span><small data-en="Case: Online store">Кейс: Інтернет-магазин</small></a><a href="#callqa" style="--c:var(--green)"><b data-en="100%">100%</b><span data-en="of calls checked instead of 2–3%">дзвінків під контролем замість 2–3%</span><small data-en="Case: Support team">Кейс: Служба підтримки</small></a><a href="#sla" style="--c:var(--pink)"><b data-en="11 h → 30 min">11 год → 30 хв</b><span data-en="reply time on urgent requests">відповідь на термінові звернення</span><small data-en="Case: Online store">Кейс: Інтернет-магазин</small></a><a href="#calls" style="--c:var(--cyan)"><b data-en="$700">$700</b><span data-en="saved every month on quality control">економії щомісяця на контролі якості</span><small data-en="Case: Cake company">Кейс: Продаж тортів</small></a></div>
+  </div>
+</section>
+<section class="band" id="cases">
+  <div class="wrap">
+    <div class="sh"><h2 data-en="Work">Роботи</h2><p data-en="Each case: the problem, the solution, how the n8n workflow runs and the results — click a card to open it.">Кожен кейс: проблема, рішення, як працює воркфлоу n8n і результати — натисніть на картку, щоб відкрити.</p></div>
+    <div class="cg" id="cg"></div>
+    <p class="note" data-en="The cases are based on real projects GoIT delivered for clients; the figures are results of the original implementations. I rebuilt each solution end to end during training and can reproduce and adapt it for your business. GoIT certificate available on request.">Кейси побудовані на основі реальних проєктів, які GoIT виконувала для клієнтів; цифри — результати оригінальних впроваджень. Я повністю відтворив кожне рішення під час навчання і можу повторити та адаптувати його під ваш бізнес. Сертифікат GoIT — за запитом.</p>
+  </div>
+</section>
+<section class="band" id="calc">
+  <div class="wrap">
+    <div class="sh"><h2 data-en="How much time will automation give back?">Скільки часу поверне автоматизація</h2><p data-en="Move the sliders to match your business — the estimate updates right away.">Підлаштуйте повзунки під свій бізнес — оцінка оновиться одразу.</p></div>
+    <div class="cc">
+      <div>
+        <label><div><span data-en="Requests, leads or calls per day">Заявок, звернень або дзвінків на день</span><output id="o1">50</output></div><input id="r1" type="range" min="5" max="500" step="5" value="50"></label>
+        <label><div><span data-en="Minutes of manual work on each">Хвилин ручної роботи на кожну</span><output id="o2">5</output></div><input id="r2" type="range" min="1" max="30" step="1" value="5"></label>
+        <label><div><span data-en="Cost of an employee hour, $">Вартість години співробітника, $</span><output id="o3">$6</output></div><input id="r3" type="range" min="3" max="40" step="1" value="6"></label>
+      </div>
+      <div class="cr">
+        <div class="h"><b id="ch">73 год</b><span data-en="per month back to your team">на місяць повертається команді</span></div>
+        <div class="m"><b id="cm">$440</b><span data-en="per month you stop paying for routine">на місяць ви перестаєте платити за рутину</span></div>
+        <a class="btn p" href="https://t.me/GangAlbani" data-en="Discuss my process →">Обговорити мій процес →</a>
+      </div>
+      <p class="fine" data-en="Estimate: 22 working days a month; automation takes over about 80% of the routine. I’ll give the exact figure after a short call.">Оцінка: 22 робочі дні на місяць, автоматизація забирає близько 80% рутини. Точну цифру назву після короткої розмови.</p>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{const $=i=>document.getElementById(i),r1=$('r1'),r2=$('r2'),r3=$('r3');if(!r1)return;
+const f=n=>Math.round(n).toLocaleString('uk-UA').replace(/ /g,' ');
+function up(){const en=document.documentElement.lang==='en',n=+r1.value,m=+r2.value,c=+r3.value,h=n*m*22/60*.8;
+ $('o1').textContent=n;$('o2').textContent=m;$('o3').textContent='$'+c;
+ $('ch').textContent=f(h)+(en?' h':' год');$('cm').textContent='$'+f(h*c)}
+[r1,r2,r3].forEach(r=>r.addEventListener('input',up));['lu','le'].forEach(i=>{const b=$(i);b&&b.addEventListener('click',()=>setTimeout(up,0))});up()})();
+</script>
 
 <style>
 .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
@@ -353,13 +425,6 @@ function wkR(l){const d=WX[l==='en'?'en':'ua'];
  animMount(l==='en'?'en':'ua');
 }
 </script>
-<section class="band" id="cases">
-  <div class="wrap">
-    <div class="sh"><h2 data-en="Work">Роботи</h2><p data-en="Each case: the problem, the solution, how the n8n workflow runs and the results — click a card to open it.">Кожен кейс: проблема, рішення, як працює воркфлоу n8n і результати — натисніть на картку, щоб відкрити.</p></div>
-    <div class="cg" id="cg"></div>
-    <p class="note" data-en="The cases are based on real projects GoIT delivered for clients; the figures are results of the original implementations. I rebuilt each solution end to end during training and can reproduce and adapt it for your business. GoIT certificate available on request.">Кейси побудовані на основі реальних проєктів, які GoIT виконувала для клієнтів; цифри — результати оригінальних впроваджень. Я повністю відтворив кожне рішення під час навчання і можу повторити та адаптувати його під ваш бізнес. Сертифікат GoIT — за запитом.</p>
-  </div>
-</section>
 
 <style>
 .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
@@ -794,12 +859,12 @@ function layoutPin(){if(!sec||!wk)return;sec.classList.remove('fxpin');const sp0
 function pin(){if(!sec||!sec.classList.contains('fxpin'))return;const p=Math.min(1,Math.max(0,(scrollY-start)/(X||1)));wk.style.setProperty('--px',(-p*X).toFixed(1)+'px')}
 
 /* ---------- 6. spotlight + tilt ---------- */
-const S_SEL='#cg .cd, #wk>article, #exg>article, #tl>div, #home .st, #cvw .pn, #cvw .cms>div, #cvw .sf>div, #cvw .wfl>div, #cvw .ba';
+const S_SEL='#cg .cd, #wk>article, #exg>article, #tl>div, #home .st, #cvw .pn, #cvw .cms>div, #cvw .sf>div, #cvw .wfl>div, #cvw .ba, #bn>a, #calc .cc';
 function tagS(){if(!on(6)&&!on(10)&&!on(11)&&!on(12))return;$$(S_SEL).forEach(el=>{if(el._fxS)return;el._fxS=1;el.classList.add('fxs');if(getComputedStyle(el).position==='static')el.style.position='relative';
  const sp=document.createElement('fx-sp');sp.className='fxsp';el.prepend(sp);const sc=document.createElement('fx-sc');sc.className='fxscan';el.append(sc);
  el.addEventListener('pointermove',e=>{if(!on(6)&&!on(10)&&!on(11)&&!on(12))return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
-  if(el.classList.contains('fxa')||!on(6))return;const M=el.matches('.st,#tl>div,.cms>div,.sf>div')?6:el.matches('.wfl>div,.ba')?1.5:3.5;el.classList.add('fxt');
+  if(el.classList.contains('fxa')||!on(6))return;const M=el.matches('.st,#tl>div,.cms>div,.sf>div')?6:el.matches('#calc .cc')?.6:el.matches('.wfl>div,.ba')?1.5:3.5;el.classList.add('fxt');
   el.style.transform=`perspective(900px) rotateX(${((.5-y)*2*M).toFixed(2)}deg) rotateY(${((x-.5)*2*M).toFixed(2)}deg)`+(el.matches('.cd')?' translateY(-4px)':'')});
  el.addEventListener('pointerleave',()=>{el.classList.remove('fxt');el.style.transform=''})})}
 

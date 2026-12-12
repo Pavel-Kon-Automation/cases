@@ -1,0 +1,29 @@
+<!-- Matrix rain: appears smoothly while the pointer is over the .mtx signature, fades out slowly when it leaves. -->
+<canvas id="mtxrain" aria-hidden="true"></canvas>
+<style>
+#mtxrain{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none;opacity:0;transition:opacity 1.8s ease}
+#mtxrain.on{opacity:.75;transition:opacity .7s ease}
+</style>
+<script>
+(()=>{const m=document.querySelector('.mtx'),c=document.getElementById('mtxrain');
+if(!m||!c||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const x=c.getContext('2d'),G='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789ABCDEFZ:=*+<>',F=18,L=20;
+let W=0,H=0,cols=[],run=false,hover=false,last=0;
+const rc=()=>G[Math.random()*G.length|0];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+const n=Math.ceil(W/F);cols=Array.from({length:n},(_,i)=>cols[i]||{y:-Math.random()*H/F*1.5,v:.25+Math.random()*.45,g:Array.from({length:L},rc)});}
+function frame(t){if(!run)return;const dt=Math.min((t-last)/16.7,3);last=t;x.clearRect(0,0,W,H);
+x.font=`600 ${F-2}px "IBM Plex Mono",monospace`;x.textAlign='center';
+for(let i=0;i<cols.length;i++){const k=cols[i];k.y+=k.v*dt;if((k.y-L)*F>H){k.y=-Math.random()*8;k.v=.25+Math.random()*.45;}
+if(Math.random()<.06)k.g[Math.random()*L|0]=rc();const cx=i*F+F/2,hy=Math.floor(k.y);
+for(let j=0;j<L;j++){const yy=(hy-j)*F;if(yy<-F||yy>H+F)continue;const a=j===0?1:(1-j/L)*.75;
+x.fillStyle=j===0?`rgba(214,255,236,${a})`:`rgba(46,229,157,${a})`;x.fillText(k.g[((hy+j)%L+L)%L],cx,yy);}}
+requestAnimationFrame(frame);}
+function start(){hover=true;if(!run){size();run=true;last=performance.now();requestAnimationFrame(frame);}requestAnimationFrame(()=>c.classList.add('on'));}
+function stop(){hover=false;c.classList.remove('on');}
+c.addEventListener('transitionend',()=>{if(!hover&&getComputedStyle(c).opacity==='0'){run=false;x.clearRect(0,0,W,H);}});
+m.addEventListener('mouseenter',start);m.addEventListener('mouseleave',stop);
+m.addEventListener('focus',start);m.addEventListener('blur',stop);
+addEventListener('resize',()=>{if(run)size();});
+})();
+</script>

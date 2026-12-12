@@ -56,3 +56,8 @@ Both GIFs are rendered from the site code: `python3 tools/widgets/make_widgets.p
 `tools/og.py` renders `og.png` (1200×630, avatar + "AI Business Automation" + name + pill) into the repo root.
 `index.html` and `tools/src.html` carry the Open Graph / Twitter meta tags pointing to `https://pavel-kon-automation.github.io/cases/og.png`.
 Telegram caches previews: after changing og.png, refresh it with @WebpageBot.
+
+## Matrix rain on hover (12.12.2026)
+`tools/mtxrain.html` (canvas + CSS + JS) is pasted before `</body>` in `index.html` and `tools/src.html`.
+Hovering the "The Routine has you…" signature (`.mtx`) fades in falling green glyphs over the whole screen (0.7 s); leaving fades them out (1.8 s).
+Desktop only (hover + fine pointer), off with prefers-reduced-motion. The signature itself links to Telegram (green frame on hover).

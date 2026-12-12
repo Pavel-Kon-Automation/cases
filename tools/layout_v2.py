@@ -26,8 +26,12 @@ CSS = r"""
 .hero .cta .btn{padding:10px 18px;font-size:14px}
 .hero>div:first-child{justify-content:center}
 .hero-right{gap:12px!important}
-.hero-avatar-frame{width:var(--av,400px)!important;height:var(--av,400px);align-self:flex-end;border-radius:50%!important;animation:none!important}
+.hero-avatar-frame{width:var(--av,400px)!important;height:var(--av,400px);align-self:flex-end;border-radius:50%!important}
 .hero-avatar-frame::before{display:none}
+.hero-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))!important}
+.hero-avatar{transition:box-shadow .35s,transform .35s;transform:translate(var(--px,0px),var(--py,0px))}
+.hero-tilt.hot .hero-avatar{box-shadow:0 0 0 2.5px rgba(46,229,157,.95),0 0 46px -2px rgba(46,229,157,.85),0 0 110px -20px rgba(34,195,230,.6),0 18px 40px -14px rgba(0,0,0,.8)!important}
+.hero-tilt::after{opacity:.0}.hero-tilt.look::after{opacity:1}
 .hero-tilt,.hero-tg,.hero-tilt::after{border-radius:50%!important}
 .hero-avatar{aspect-ratio:1!important;border-radius:50%!important;object-position:50% 20%!important;box-shadow:0 0 0 2px rgba(46,229,157,.55),0 0 22px -4px rgba(46,229,157,.6),0 10px 24px -10px rgba(0,0,0,.7)!important}
 #top{padding-top:clamp(28px,4vw,56px)!important;padding-bottom:0!important}
@@ -64,6 +68,8 @@ CSS = r"""
 @media(max-width:760px){.cc{grid-template-columns:1fr}.cr{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:18px}}
 </style>
 """
+
+AVATAR_JS = "\n<script>\n(()=>{const t=document.querySelector('.hero-tilt'),top=document.getElementById('top');if(!t||!top||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;\nlet r=0;const M=12;\naddEventListener('pointermove',e=>{cancelAnimationFrame(r);r=requestAnimationFrame(()=>{const b=t.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;\n const dx=Math.max(-1,Math.min(1,(e.clientX-cx)/(innerWidth*.45))),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/(innerHeight*.5)));\n const on=e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom;\n t.classList.add('look','on');t.classList.toggle('hot',on);\n t.style.setProperty('--ry',(dx*M).toFixed(2)+'deg');t.style.setProperty('--rx',(-dy*M).toFixed(2)+'deg');t.style.setProperty('--sc',on?'1.04':'1');\n t.style.setProperty('--px',(-dx*6).toFixed(1)+'px');t.style.setProperty('--py',(-dy*6).toFixed(1)+'px');\n t.style.setProperty('--gx',(50+dx*40).toFixed(1)+'%');t.style.setProperty('--gy',(50+dy*40).toFixed(1)+'%')})},{passive:true});\ndocument.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on');['--rx','--ry','--sc','--px','--py'].forEach(p=>t.style.removeProperty(p))});})();\n</script>\n"
 
 
 def _benefits_html():
@@ -131,7 +137,7 @@ def transform(s):
     cases = m.group(0)
     s = s.replace(cases, '', 1)
     assert s.count('</header>\n') == 1
-    s = s.replace('</header>\n', '</header>\n' + _benefits_html() + cases + CALC, 1)
+    s = s.replace('</header>\n', '</header>\n' + _benefits_html() + cases + CALC + AVATAR_JS, 1)
     # 3. css
     assert s.count('</head>') == 1
     s = s.replace('</head>', CSS + '</head>', 1)

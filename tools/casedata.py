@@ -34,13 +34,13 @@ META = {
 # two headline metrics per card (value, label) — same figures as the Notion cards/case images
 CARD = {
  'ua': {'calls': [('$700', 'економії на місяць'), ('500', 'дзвінків обробляється щодня')],
-        'salon': [('50 / день', 'заявок без ручної роботи'), ('0', 'втрачених заявок')],
+        'salon': [('50 / день', 'заявок без ручної роботи'), ('100%', 'оброблених заявок')],
         'voice': [('5% → 12%', 'заявок стають продажами'), ('30 с', 'від заявки до дзвінка')],
         'email': [('до 80%', 'звернень без менеджера'), ('100%', 'термінових — одразу менеджеру')],
         'callqa': [('100%', 'дзвінків під контролем'), ('секунди', 'замість годин прослуховування')],
         'sla': [('1 хв', 'на відповідального і дедлайн'), ('11 год → 30 хв', 'відповідь на термінові')]},
  'en': {'calls': [('$700', 'saved per month'), ('500', 'calls processed every day')],
-        'salon': [('50 / day', 'leads with no manual work'), ('0', 'lost leads')],
+        'salon': [('50 / day', 'leads with no manual work'), ('100%', 'leads handled')],
         'voice': [('5% → 12%', 'leads turn into sales'), ('30 s', 'from lead to call')],
         'email': [('up to 80%', 'handled without a manager'), ('100%', 'urgent → manager instantly')],
         'callqa': [('100%', 'of calls under control'), ('seconds', 'instead of hours of listening')],

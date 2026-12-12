@@ -719,8 +719,10 @@ body.fxcn,body.fxcn a,body.fxcn button,body.fxcn [role=button],body.fxcn label{c
 #fxpill i::before{content:"";position:absolute;right:6px;bottom:3px;width:4px;height:3px;border-radius:50%;background:rgba(255,255,255,.35)}
 #fxrab{width:38px;height:29px;margin:-27px 0 0 -19px;filter:drop-shadow(0 0 7px rgba(255,255,255,.55))}
 #fxrab svg{display:block;transform-origin:50% 90%}
-#fxrdot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#2ee59d;box-shadow:0 0 8px #2ee59d;transition:opacity .2s,box-shadow .2s}
-#fxrdot.hot{box-shadow:0 0 0 3px rgba(46,229,157,.25),0 0 14px #2ee59d}
+#fxrdot{width:18px;height:18px;margin:-1px 0 0 -1px;filter:drop-shadow(0 0 4px rgba(255,150,60,.75));transition:opacity .2s,filter .2s}
+#fxrdot svg{display:block}
+#fxrdot.hot{filter:drop-shadow(0 0 7px rgba(255,170,80,1)) drop-shadow(0 0 14px rgba(255,140,40,.6))}
+body.fxcn .fxs.crt{box-shadow:0 0 0 1px rgba(255,170,90,.45),0 18px 60px -22px rgba(255,150,60,.55)}
 .fxlt.ns{font:600 12px/1 "IBM Plex Mono",monospace;font-style:normal;color:#c8ffe6;letter-spacing:.06em;text-shadow:0 0 8px rgba(46,229,157,.95),0 0 18px rgba(46,229,157,.6)}
 /* 8 — magnetic buttons (calm) */
 body.fx8 .fxm{transition:translate .65s cubic-bezier(.22,.9,.3,1),transform .2s,box-shadow .2s,color .2s,background .2s}
@@ -760,13 +762,13 @@ body:not(.fx9) #fxbar{display:none}
 <div id="fxp"><div id="fxpl"></div><button id="fxpb" type="button">FX · эффекты</button></div>
 <script>
 (()=>{
-const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time',34:'Курсор: комета'},ORDER=[1,3,6,11,21,25,26,27,28,30,31,32,33,34,10,9];
+const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time',34:'Курсор: комета'},ORDER=[1,3,6,11,25,26,27,28,30,31,32,33,34,10,9];
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const DESK_ONLY={5:1,6:1,7:1,8:1,10:1,11:1,12:1,21:1,25:1,26:1,27:1,28:1,30:1,31:1,32:1,33:1,34:1};
 const ok=n=>!DESK_ONLY[n]||FINE;
 let S={};try{S=JSON.parse(localStorage.getItem('fxlab')||'{}')}catch(e){}
-const CUR=[11,21,25,26,27,28,30,31,32,33,34,10];const curSel=()=>{for(const c of CUR)if(S[c]===true)return c;return CUR.every(c=>S[c]===false)?0:27};
-const on=n=>n!==2&&n!==4&&n!==5&&n!==7&&n!==8&&n!==12&&ok(n)&&(CUR.includes(n)?curSel()===n:S[n]!==false);
+const CUR=[11,25,26,27,28,30,31,32,33,34,10];const curSel=()=>{for(const c of CUR)if(S[c]===true)return c;return CUR.every(c=>S[c]===false)?0:31};
+const on=n=>n!==2&&n!==4&&n!==5&&n!==7&&n!==8&&n!==12&&n!==21&&ok(n)&&(CUR.includes(n)?curSel()===n:S[n]!==false);
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const B=document.body,IO=window.IntersectionObserver;
 const rnd=a=>a[Math.random()*a.length|0];
@@ -893,7 +895,7 @@ const cv=document.createElement('canvas');cv.id='fxcv';B.appendChild(cv);const C
 function cvFit(){const d=Math.min(devicePixelRatio||1,2);CW=innerWidth;CH=innerHeight;cv.width=CW*d;cv.height=CH*d;CX.setTransform(d,0,0,d,0,0);for(const k in ST)if(INITC[k]&&+k!==30&&+k!==31)INITC[k]()}
 const pill=document.createElement('div');pill.id='fxpill';pill.innerHTML='<i class="pb"></i><i class="pr"></i>';B.appendChild(pill);
 const rab=document.createElement('div');rab.id='fxrab';rab.innerHTML=RABBIT;B.appendChild(rab);const rsvg=rab.firstChild;
-const rdot=document.createElement('div');rdot.id='fxrdot';B.appendChild(rdot);
+const rdot=document.createElement('div');rdot.id='fxrdot';rdot.innerHTML='<svg viewBox="0 0 20 20" width="18" height="18"><defs><linearGradient id="fxcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs><path d="M1.5 1.5 L14.5 8.6 Q17.6 11.4 15.2 14.2 Q12.6 17.4 9 14.6 Z" fill="url(#fxcg)"/><path d="M6 5.2l2.2 .9M8.4 8.3l2.4 .5M10.6 11.4l2.1-.2" stroke="#c64a00" stroke-width=".9" stroke-linecap="round"/><path d="M15.4 14.4l3.6-1.6M15.6 15l2.6 3.2M14.9 15.4l-.6 3.8" stroke="#2ee59d" stroke-width="1.7" stroke-linecap="round"/></svg>';B.appendChild(rdot);
 const LZ=document.createElement('div');LZ.id='fxlz';B.appendChild(LZ);const LS=LZ.attachShadow({mode:'open'});let lzWrap=null,lzDirty=true,lzAt=0;
 const LZ_SKIP='script,style,link,canvas,#fxlz,#fxcv,#fxp,#cpk,#fxbar,#fxcd,#fxk2,#fxlb,#fxw,#fxpill,#fxrab,#fxrdot,.fxk,.fxlt,.fxg';
 function lzBuild(){lzAt=performance.now();lzDirty=false;LS.innerHTML='';
@@ -921,7 +923,7 @@ const INITC={
  27:()=>{ST[27]={P:Array.from({length:Math.round(CW*CH/16000)},()=>({x:R(0,CW),y:R(0,CH),vx:R(-.22,.22),vy:R(-.22,.22)}))}},
  28:()=>{ST[28]={P:Array.from({length:28},(_,i)=>({x:CW/2-i*7,y:CH*.7})),gl:Array.from({length:28},()=>rnd(MGL))}},
  30:()=>{ST[30]={r:[],w:0,px:0}},
- 31:()=>{ST[31]={rx:-99,ry:-99,f:1,ph:0}},
+ 31:()=>{ST[31]={rx:-99,ry:-99,f:1,ph:0,P:[],lit:null,lx:-999,ly:-999}},
  32:()=>{ST[32]={N:Array.from({length:3},(_,i)=>({x:CW/2-60-i*50,y:CH/2}))}},
  33:()=>{ST[33]={r:[],wk:[],a:-2.36,lx:-999,ly:-999,acc:0}},
  34:()=>{ST[34]={T:[],P:[],lit:null,lx:-999,ly:-999,a:-.8}}};
@@ -956,7 +958,12 @@ const DRAWC={
   pill.style.transform=`translate3d(${Q.x}px,${Q.y}px,0) rotate(${(-32+s.w).toFixed(1)}deg)`;
   Q.clicks.forEach(c=>s.r.push({x:c.x,y:c.y,a:0,c:hot?'255,40,70':'55,125,255'}));Q.clicks.length=0;
   s.r=s.r.filter(r=>r.a<1);s.r.forEach(r=>{r.a+=.014;for(let k=0;k<3;k++){const rr=r.a*150-k*20;if(rr<=0)continue;CX.strokeStyle=`rgba(${r.c},${(1-r.a)*.8})`;CX.lineWidth=2;CX.beginPath();CX.arc(r.x,r.y,rr,0,7);CX.stroke()}})},
- 31:()=>{const s=ST[31],now=performance.now();rab.classList.toggle('v',Q.in);rdot.classList.toggle('v',Q.in);if(!Q.in)return;
+ 31:()=>{const s=ST[31],now=performance.now(),PAL=['#ffb347','#ff8c1a','#ffe29a','#2ee59d'],c=hotC()||hotB();
+  if(c!==s.lit){if(s.lit)s.lit.classList.remove('crt');s.lit=c;if(c&&Q.in){c.classList.add('crt');for(let i=0;i<12;i++){const a=R(0,6.28),v=R(.8,2.4);s.P.push({x:Q.x+6,y:Q.y+6,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:1,c:rnd(PAL),r:R(1,2)})}}}
+  if(Q.in){if(s.lx<-500){s.lx=Q.x;s.ly=Q.y}const vx=Q.x-s.lx,vy=Q.y-s.ly,sp=Math.hypot(vx,vy);s.lx=Q.x;s.ly=Q.y;
+   if(sp>2&&Math.random()<.65){const a=Math.atan2(vy,vx)+Math.PI+R(-.6,.6),v=R(.3,1.1);s.P.push({x:Q.x+8,y:Q.y+8,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:1,c:rnd(PAL),r:R(.7,1.7)})}}else s.lx=-999;
+  for(let i=s.P.length-1;i>=0;i--){const q=s.P[i];q.x+=q.vx;q.y+=q.vy;q.vx*=.97;q.vy=q.vy*.97+.02;q.a-=.024;if(q.a<=0){s.P.splice(i,1);continue}CX.globalAlpha=q.a;CX.fillStyle=q.c;CX.shadowColor=q.c;CX.shadowBlur=7;CX.beginPath();CX.arc(q.x,q.y,q.r,0,7);CX.fill()}CX.globalAlpha=1;CX.shadowBlur=0;
+  rab.classList.toggle('v',Q.in);rdot.classList.toggle('v',Q.in);if(!Q.in)return;
   if(s.rx<-50){s.rx=Q.x;s.ry=Q.y}const dx=Q.x-s.rx;if(Math.abs(dx)>3)s.f=dx>0?1:-1;s.rx+=(Q.x-s.rx)*.06;s.ry+=(Q.y-s.ry)*.06;
   const far=Math.hypot(Q.x-s.rx,Q.y-s.ry);if(far>8)s.ph+=.2;else s.ph=Math.round(s.ph/Math.PI)*Math.PI;const hop=far>8?Math.abs(Math.sin(s.ph))*Math.min(10,far/4):0,tilt=far>8?Math.cos(s.ph)*-10:0;
   rab.style.transform=`translate3d(${s.rx-26*s.f}px,${s.ry+10-hop}px,0) scaleX(${s.f})`;rsvg.style.transform=`rotate(${tilt.toFixed(1)}deg)`+(far<=8&&now%2400<180?' scaleY(.96)':'');
@@ -996,7 +1003,7 @@ const DRAWC={
   CX.fillStyle=gr;CX.beginPath();CX.arc(Q.x,Q.y,rr,0,7);CX.fill();CX.fillStyle='#fff';CX.beginPath();CX.arc(Q.x,Q.y,3,0,7);CX.fill()}};
 let cvMode=0,cvRun=false;
 function cvLoopC(){const m=CV.find(n=>on(n))||0;
- if(m!==cvMode){if(ST[34]&&ST[34].lit){ST[34].lit.classList.remove('cmt');ST[34].lit=null}cvMode=m;CX.clearRect(0,0,CW,CH);LZ.classList.remove('v');pill.classList.remove('v');rab.classList.remove('v');rdot.classList.remove('v');Q.clicks.length=0;if(m&&!ST[m])INITC[m]()}
+ if(m!==cvMode){if(ST[34]&&ST[34].lit){ST[34].lit.classList.remove('cmt');ST[34].lit=null}if(ST[31]&&ST[31].lit){ST[31].lit.classList.remove('crt');ST[31].lit=null}cvMode=m;CX.clearRect(0,0,CW,CH);LZ.classList.remove('v');pill.classList.remove('v');rab.classList.remove('v');rdot.classList.remove('v');Q.clicks.length=0;if(m&&!ST[m])INITC[m]()}
  if(!m){cvRun=false;return}requestAnimationFrame(cvLoopC);CX.clearRect(0,0,CW,CH);DRAWC[m]()}
 function cvStart(){B.classList.toggle('fxcn',CV.some(n=>on(n)));if(!cvRun&&CV.some(n=>on(n))){cvRun=true;requestAnimationFrame(cvLoopC)}}
 cvFit();addEventListener('resize',cvFit);
@@ -1033,7 +1040,7 @@ const save=()=>{try{localStorage.setItem('fxlab',JSON.stringify(S))}catch(e){}};
 pl.addEventListener('change',e=>{const n=+e.target.dataset.n;if(!n)return;if(CUR.includes(n)){CUR.forEach(c=>S[c]=false);if(e.target.checked)S[n]=true}else S[n]=e.target.checked;save();sync();apply()});
 function sync(){$$('input',pl).forEach(i=>{const n=+i.dataset.n;if(!i.disabled)i.checked=on(n)})}
 pl.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;if(a==='re'){save();scrollTo(0,0);location.reload();return}
- for(let n=1;n<=12;n++)S[n]=a==='all';CUR.forEach(c=>S[c]=false);if(a==='all')S[27]=true;save();sync();apply()});
+ for(let n=1;n<=12;n++)S[n]=a==='all';CUR.forEach(c=>S[c]=false);if(a==='all')S[31]=true;save();sync();apply()});
 /* cursor picker */
 const CP=[
  [31,'Кролик','Rabbit','<svg viewBox="0 0 40 30" width="30" height="23"><g fill="#fff"><ellipse cx="13" cy="20" rx="8" ry="7"/><ellipse cx="20" cy="19" rx="9" ry="6.5"/><circle cx="5.5" cy="17" r="3"/><ellipse cx="29.5" cy="13.5" rx="5.6" ry="4.8"/><ellipse cx="25.5" cy="5" rx="1.9" ry="6.2" transform="rotate(-24 25.5 5)"/><ellipse cx="28.6" cy="4.6" rx="1.7" ry="5.8" transform="rotate(-9 28.6 4.6)"/></g><circle cx="31.4" cy="12.4" r="1.1" fill="#ff2e7e"/></svg>'],
@@ -1047,7 +1054,6 @@ const CP=[
  [34,'Комета','Comet','<svg viewBox="0 0 30 30" width="26" height="26"><circle cx="9" cy="21" r="1.5" fill="#cdeeff" fill-opacity=".35"/><circle cx="13" cy="17" r="2.4" fill="#cdeeff" fill-opacity=".5"/><circle cx="17" cy="13" r="3.4" fill="#cdeeff" fill-opacity=".7"/><circle cx="21" cy="9" r="5" fill="#ffffff"/><circle cx="21" cy="9" r="7.5" fill="#8fd3ff" fill-opacity=".25"/></svg>'],
  [26,'Фонтан','Fountain','<svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="2.5" fill="#2ee59d"/><circle cx="9" cy="9" r="1.6" fill="#ff2e7e"/><circle cx="21" cy="10" r="1.4" fill="#22c3e6"/><circle cx="8" cy="19" r="1.3" fill="#22c3e6"/><circle cx="22" cy="20" r="1.6" fill="#2ee59d"/><circle cx="15" cy="6" r="1.2" fill="#2ee59d"/><circle cx="16" cy="24" r="1.2" fill="#ff2e7e"/></svg>'],
  [33,'Куля','Bullet','<svg viewBox="0 0 30 30" width="26" height="26"><ellipse cx="9" cy="21" rx="2" ry="6" stroke="#cdeeff" stroke-opacity=".5" fill="none" transform="rotate(45 9 21)"/><g transform="translate(22 8) rotate(-45) scale(1.1)"><rect x="-17" y="-3" width="10" height="6" fill="#d3a23e"/><path d="M-7 -3 Q-2 -3 0 0 Q-2 3 -7 3Z" fill="#c4652e"/></g></svg>'],
- [21,'Лупа','Lens','<svg viewBox="0 0 30 30" width="26" height="26"><circle cx="13" cy="13" r="9" fill="rgba(220,230,255,.12)" stroke="#f2f5ff" stroke-width="2" style="filter:drop-shadow(0 0 3px #dfe7ff)"/><path d="M8 10.5a6 6 0 0 1 5-4" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><line x1="20" y1="20" x2="27" y2="27" stroke="#c9d2e0" stroke-width="3.2" stroke-linecap="round"/></svg>'],
  [0,'Звичайний','Default','<svg viewBox="0 0 24 24" width="22" height="22" fill="#eef1f5"><path d="M5 3l14 9-6.5 1.5L9 20z"/></svg>']];
 const cpk=$('#cpk'),cpl=$('#cpkl'),cpb=$('#cpkb');
 function cpDraw(){const en=document.documentElement.lang==='en',cur=curSel();cpb.lastElementChild.textContent=en?'Change cursor':'Змінити курсор';

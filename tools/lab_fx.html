@@ -73,8 +73,8 @@ body.fx11 #fxlb.v,body.fx12 #fxlb.v{opacity:1}
 #fxspn{position:fixed;left:0;top:0;width:60px;height:60px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s}
 body.fx12 #fxspn.v{opacity:1}
 #fxspn svg{position:absolute;inset:0;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65));transition:filter .4s}
-#fxspn .hd{transform-origin:21px 21px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-#fxspn.bend .hd{transform:rotate(38deg)}
+#fxspn .hd{d:path("M21 21 Q36 36 51 51");transition:d .55s cubic-bezier(.3,1.35,.5,1)}
+#fxspn.bend .hd{d:path("M21 21 Q52 50 47 20")}
 #fxspn.bend svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.65)) drop-shadow(0 0 7px rgba(46,229,157,.75))}
 .fxlt.ns{font:600 12px/1 "IBM Plex Mono",monospace;font-style:normal;color:#c8ffe6;letter-spacing:.06em;text-shadow:0 0 8px rgba(46,229,157,.95),0 0 18px rgba(46,229,157,.6)}
 /* 8 — magnetic buttons (calm) */
@@ -83,6 +83,18 @@ body.fx8 .fxm{transition:translate .65s cubic-bezier(.22,.9,.3,1),transform .2s,
 #fxbar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none;
  background:linear-gradient(90deg,#ff2e7e,#22c3e6,#2ee59d);box-shadow:0 0 12px rgba(34,195,230,.6)}
 body:not(.fx9) #fxbar{display:none}
+/* cursor picker (for visitors) */
+#cpk{position:fixed;right:16px;bottom:16px;z-index:10000;font:600 12px/1.2 Manrope,sans-serif;color:#eef1f5}
+#cpkb{display:flex;align-items:center;gap:8px;border:1px solid rgba(46,229,157,.45);background:rgba(7,9,13,.85);color:#2ee59d;border-radius:99px;padding:8px 14px;font:700 12px Manrope,sans-serif;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 0 18px -8px #2ee59d}
+#cpkb svg{width:16px;height:16px}
+#cpkl{position:absolute;right:0;bottom:calc(100% + 10px);display:grid;grid-template-columns:repeat(5,64px);gap:8px;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(10,13,19,.94);backdrop-filter:blur(12px);box-shadow:0 20px 60px -20px #000;
+ opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}
+#cpk.open #cpkl{opacity:1;transform:none;pointer-events:auto}
+#cpkl button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 4px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#b9c0cc;font:600 11px Manrope,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+#cpkl button:hover{border-color:rgba(46,229,157,.4);color:#eef1f5}
+#cpkl button[aria-pressed=true]{border-color:#2ee59d;background:rgba(46,229,157,.1);color:#2ee59d}
+#cpkl .ic{width:30px;height:30px;display:grid;place-items:center}
+@media (hover:none),(pointer:coarse){#cpk{display:none}}
 /* panel */
 #fxp{position:fixed;left:14px;bottom:14px;z-index:10000;font:600 13px/1.35 Manrope,sans-serif;color:#eef1f5}
 #fxpb{border:1px solid rgba(46,229,157,.5);background:rgba(7,9,13,.88);color:#2ee59d;border-radius:99px;padding:9px 16px;font:700 13px Unbounded,sans-serif;cursor:pointer;backdrop-filter:blur(10px)}
@@ -97,12 +109,13 @@ body:not(.fx9) #fxbar{display:none}
 </style>
 <div id="fxbar"></div><div id="fxcd"><i></i></div><div id="fxk2"><i></i></div><div id="fxlb"></div>
 <div id="fxspn" aria-hidden="true"><svg width="60" height="60" viewBox="0 0 60 60"><defs><linearGradient id="fxsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#b7c1cb"/><stop offset=".65" stop-color="#f1f5f8"/><stop offset="1" stop-color="#86929f"/></linearGradient></defs>
-<g class="hd"><path d="M19.9 22.1 L49 53 A2.8 2.8 0 0 0 53 49 L22.1 19.9 Z" fill="url(#fxsg)" stroke="#5c6875" stroke-width=".6"/><path d="M21 21 L51 51" stroke="rgba(255,255,255,.55)" stroke-width=".7"/></g>
+<path class="hd o" d="M21 21 Q36 36 51 51" fill="none" stroke="#5c6875" stroke-width="5.8" stroke-linecap="round"/><path class="hd" d="M21 21 Q36 36 51 51" fill="none" stroke="url(#fxsg)" stroke-width="4.4" stroke-linecap="round"/><path class="hd hl" d="M21 21 Q36 36 51 51" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".8" stroke-linecap="round"/>
 <ellipse cx="14.5" cy="14.5" rx="10.5" ry="7" transform="rotate(45 14.5 14.5)" fill="url(#fxsg)" stroke="#5c6875" stroke-width=".7"/>
 <ellipse cx="13.2" cy="13.2" rx="6" ry="3.3" transform="rotate(45 13.2 13.2)" fill="rgba(255,255,255,.5)"/></svg></div>
 <div id="fxw" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 60 60" style="transform:scaleX(-1)"><defs><linearGradient id="fxwg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#24160c"/><stop offset=".5" stop-color="#5a3a22"/><stop offset="1" stop-color="#9a7250"/></linearGradient></defs>
 <line x1="7" y1="53" x2="21" y2="39" stroke="url(#fxwg)" stroke-width="6.5" stroke-linecap="round"/><line x1="20" y1="40" x2="52" y2="8" stroke="url(#fxwg)" stroke-width="3.1" stroke-linecap="round"/>
 <line x1="15.5" y1="41.5" x2="18.5" y2="44.5" stroke="#c9a06a" stroke-width="1.3"/><line x1="19.5" y1="37.5" x2="22.5" y2="40.5" stroke="#c9a06a" stroke-width="1.3"/><circle cx="7.5" cy="52.5" r="3.6" fill="#3a2414"/></svg><div class="tip"></div></div>
+<div id="cpk"><div id="cpkl" role="group"></div><button id="cpkb" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l7 17 2.5-7.5L21 10z"/></svg><span>Курсор</span></button></div>
 <div id="fxp"><div id="fxpl"></div><button id="fxpb" type="button">FX · эффекты</button></div>
 <script>
 (()=>{
@@ -260,8 +273,21 @@ pl.addEventListener('change',e=>{const n=+e.target.dataset.n;if(!n)return;if(CUR
 function sync(){$$('input',pl).forEach(i=>{const n=+i.dataset.n;if(!i.disabled)i.checked=on(n)})}
 pl.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;if(a==='re'){save();scrollTo(0,0);location.reload();return}
  for(let n=1;n<=12;n++)S[n]=a==='all';CUR.forEach(c=>S[c]=false);if(a==='all')S[12]=true;save();sync();apply()});
+/* cursor picker */
+const CP=[[12,'Ложка','Spoon','<svg viewBox="0 0 60 60" width="28" height="28"><path d="M21 21 Q36 36 51 51" stroke="#c9d1d9" stroke-width="4.4" stroke-linecap="round" fill="none"/><ellipse cx="14.5" cy="14.5" rx="10.5" ry="7" transform="rotate(45 14.5 14.5)" fill="#e6ebf0"/></svg>'],
+ [11,'Термінал','Terminal','<i style="display:block;width:9px;height:17px;background:#2ee59d;box-shadow:0 0 10px #2ee59d"></i>'],
+ [10,'Паличка','Wand','<svg viewBox="0 0 60 60" width="28" height="28" style="transform:scaleX(-1)"><line x1="7" y1="53" x2="21" y2="39" stroke="#6b4a2f" stroke-width="6.5" stroke-linecap="round"/><line x1="20" y1="40" x2="52" y2="8" stroke="#9a7250" stroke-width="3.1" stroke-linecap="round"/><circle cx="52" cy="8" r="3.5" fill="#fffbe6"/></svg>'],
+ [7,'Точка','Dot','<i style="display:block;width:9px;height:9px;border-radius:50%;background:#2ee59d;box-shadow:0 0 12px #2ee59d"></i>'],
+ [0,'Звичайний','Default','<svg viewBox="0 0 24 24" width="22" height="22" fill="#eef1f5"><path d="M5 3l14 9-6.5 1.5L9 20z"/></svg>']];
+const cpk=$('#cpk'),cpl=$('#cpkl'),cpb=$('#cpkb');
+function cpDraw(){const en=document.documentElement.lang==='en',cur=curSel();cpb.lastElementChild.textContent=en?'Cursor':'Курсор';
+ cpl.innerHTML=CP.map(([n,ua,e,ic])=>`<button type="button" data-c="${n}" aria-pressed="${cur===n}"><span class="ic">${ic}</span>${en?e:ua}</button>`).join('')}
+cpb.addEventListener('click',()=>{cpk.classList.toggle('open');cpb.setAttribute('aria-expanded',cpk.classList.contains('open'));cpDraw()});
+cpl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.c;CUR.forEach(c=>S[c]=false);if(n)S[n]=true;save();sync();apply();cpDraw()});
+document.addEventListener('click',e=>{if(!e.composedPath().includes(cpk)){cpk.classList.remove('open');cpb.setAttribute('aria-expanded','false')}});
 $('#fxpb').addEventListener('click',()=>{fp.classList.toggle('open');try{localStorage.setItem('fxlabp',fp.classList.contains('open')?'1':'0')}catch(e){}});
 try{if(localStorage.getItem('fxlabp')==='1')fp.classList.add('open')}catch(e){}
+if(!FINE)cpk.remove();else cpDraw();
 apply(true);
 })();
 </script>

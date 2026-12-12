@@ -712,7 +712,7 @@ body:not(.fx9) #fxbar{display:none}
 <div id="fxp"><div id="fxpl"></div><button id="fxpb" type="button">FX · эффекты</button></div>
 <script>
 (()=>{
-const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка + Люмос',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time'},ORDER=[1,2,3,4,6,11,21,25,26,27,28,30,31,32,33,10,8,9];
+const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time'},ORDER=[1,2,3,4,6,11,21,25,26,27,28,30,31,32,33,10,8,9];
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const DESK_ONLY={5:1,6:1,7:1,8:1,10:1,11:1,12:1,21:1,25:1,26:1,27:1,28:1,30:1,31:1,32:1,33:1};
 const ok=n=>!DESK_ONLY[n]||FINE;
@@ -817,7 +817,7 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.client
  if(on(10)){wd.classList.add('v');const now=performance.now(),d=Math.hypot(mx-lastKx,my-lastKy);
   if(d>5&&now-lastK>28){spark(mx,my,1);lastK=now;lastKx=mx;lastKy=my}
   const c=t&&t.closest('.fxs');if(c!==litEl){if(litEl)litEl.classList.remove('lum');litEl=c;wd.classList.toggle('lumos',!!c);
-   if(c){c.classList.add('lum');spark(mx,my,9,true);if(!c._lt||now-c._lt>2500){c._lt=now;lumosText(mx,my)}}}}
+   if(c){c.classList.add('lum');spark(mx,my,9,true)}}}
  if(on(11)){k2.classList.add('v');k2.classList.toggle('hov',!!(t&&t.closest('a,button,label')));const now=performance.now();
   if(Math.hypot(mx-gx,my-gy)>16&&now-lastG>45){glyph(mx-4,my+6);lastG=now;gx=mx;gy=my}
   const c=t&&t.closest('.fxs');if(c!==scEl){if(scEl)scEl.classList.remove('scan');scEl=c;if(c){void c.offsetWidth;c.classList.add('scan')}}

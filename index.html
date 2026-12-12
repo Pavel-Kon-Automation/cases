@@ -674,7 +674,7 @@ body.fxcn,body.fxcn a,body.fxcn button,body.fxcn [role=button],body.fxcn label{c
 #fxpill i::before{content:"";position:absolute;right:6px;bottom:3px;width:4px;height:3px;border-radius:50%;background:rgba(255,255,255,.35)}
 #fxrab{width:38px;height:29px;margin:-27px 0 0 -19px;filter:drop-shadow(0 0 7px rgba(255,255,255,.55))}
 #fxrab svg{display:block;transform-origin:50% 90%}
-#fxrdot{width:18px;height:18px;margin:-1px 0 0 -1px;filter:drop-shadow(0 0 4px rgba(255,150,60,.75));transition:opacity .2s,filter .2s}
+#fxrdot{width:18px;height:18px;margin:-1px 0 0 -1px;transform-origin:1px 1px;filter:drop-shadow(0 0 4px rgba(255,150,60,.75));transition:opacity .2s,filter .2s}
 #fxrdot svg{display:block}
 #fxrdot.hot{filter:drop-shadow(0 0 7px rgba(255,170,80,1)) drop-shadow(0 0 14px rgba(255,140,40,.6))}
 body.fxcn .fxs.crt{box-shadow:0 0 0 1px rgba(255,170,90,.45),0 18px 60px -22px rgba(255,150,60,.55)}
@@ -878,7 +878,7 @@ const INITC={
  27:()=>{ST[27]={P:Array.from({length:Math.round(CW*CH/16000)},()=>({x:R(0,CW),y:R(0,CH),vx:R(-.22,.22),vy:R(-.22,.22)}))}},
  28:()=>{ST[28]={P:Array.from({length:28},(_,i)=>({x:CW/2-i*7,y:CH*.7})),gl:Array.from({length:28},()=>rnd(MGL))}},
  30:()=>{ST[30]={r:[],w:0,px:0}},
- 31:()=>{ST[31]={rx:-99,ry:-99,f:1,ph:0,P:[],lit:null,lx:-999,ly:-999}},
+ 31:()=>{ST[31]={rx:-99,ry:-99,f:1,ph:0,P:[],lit:null,lx:-999,ly:-999,bite:0,T:[]}},
  32:()=>{ST[32]={N:Array.from({length:3},(_,i)=>({x:CW/2-60-i*50,y:CH/2}))}},
  33:()=>{ST[33]={r:[],wk:[],a:-2.36,lx:-999,ly:-999,acc:0}},
  34:()=>{ST[34]={T:[],P:[],lit:null,lx:-999,ly:-999,a:-.8}}};
@@ -921,8 +921,16 @@ const DRAWC={
   rab.classList.toggle('v',Q.in);rdot.classList.toggle('v',Q.in);if(!Q.in)return;
   if(s.rx<-50){s.rx=Q.x;s.ry=Q.y}const dx=Q.x-s.rx;if(Math.abs(dx)>3)s.f=dx>0?1:-1;s.rx+=(Q.x-s.rx)*.06;s.ry+=(Q.y-s.ry)*.06;
   const far=Math.hypot(Q.x-s.rx,Q.y-s.ry);if(far>8)s.ph+=.2;else s.ph=Math.round(s.ph/Math.PI)*Math.PI;const hop=far>8?Math.abs(Math.sin(s.ph))*Math.min(10,far/4):0,tilt=far>8?Math.cos(s.ph)*-10:0;
-  rab.style.transform=`translate3d(${s.rx-26*s.f}px,${s.ry+10-hop}px,0) scaleX(${s.f})`;rsvg.style.transform=`rotate(${tilt.toFixed(1)}deg)`+(far<=8&&now%2400<180?' scaleY(.96)':'');
-  rdot.style.transform=`translate3d(${Q.x}px,${Q.y}px,0)`;rdot.classList.toggle('hot',!!(hotB()||hotC()))},
+  const eat=far<=9;let ch=0;
+  if(eat){s.bite=Math.min(.55,s.bite+.0035);ch=Math.sin(now/65);
+   if(now-(s.lc||0)>120){s.lc=now;for(let i=0;i<2;i++)s.P.push({x:Q.x+R(4,10),y:Q.y+R(4,10),vx:R(-1.2,1.2),vy:R(-1.6,-.4),a:1,c:rnd(['#ffb347','#ff8c1a','#ff6a00']),r:R(.8,1.5)})}
+   if(now-(s.ln||0)>620){s.ln=now;s.T.push({x:Q.x+R(-16,6),y:Q.y-10,a:1,t:document.documentElement.lang==='en'?'nom':'ням'})}}
+  else s.bite=Math.max(0,s.bite-.02);
+  CX.font='700 12px Manrope,system-ui,sans-serif';CX.textAlign='center';
+  for(let i=s.T.length-1;i>=0;i--){const q=s.T[i];q.y-=.5;q.x+=Math.sin(q.y/9)*.3;q.a-=.016;if(q.a<=0){s.T.splice(i,1);continue}CX.globalAlpha=q.a;CX.fillStyle='#ffe29a';CX.shadowColor='#ff9a3c';CX.shadowBlur=8;CX.fillText(q.t,q.x,q.y)}CX.globalAlpha=1;CX.shadowBlur=0;
+  rab.style.transform=`translate3d(${s.rx+(s.f>0?-10:22)}px,${s.ry+19-hop}px,0) scaleX(${s.f})`;
+  rsvg.style.transform=eat?`rotate(${(ch*6).toFixed(1)}deg) translateY(${(-Math.abs(ch)*1.8).toFixed(1)}px)`:`rotate(${tilt.toFixed(1)}deg)`;
+  rdot.style.transform=`translate3d(${Q.x}px,${Q.y}px,0) scale(${(1-s.bite).toFixed(3)})`;rdot.classList.toggle('hot',!!(hotB()||hotC()))},
  32:()=>{const s=ST[32],now=performance.now(),N=s.N,b=hotB(),card=hotC();let on2=false,Hd={x:Q.in?Q.x:N[0].x+50,y:Q.in?Q.y:N[0].y},br=null;
   if(b&&Q.in){br=b.getBoundingClientRect();if(br.width<420&&br.height<120){on2=true;Hd={x:br.left-2,y:br.top+br.height/2}}}
   let prev=Hd;N.forEach(n=>{const dx=n.x-prev.x,dy=n.y-prev.y,d=Math.hypot(dx,dy)||1,tx=prev.x+dx/d*52,ty=prev.y+dy/d*52;n.x+=(tx-n.x)*.14;n.y+=(ty-n.y)*.14;prev=n});

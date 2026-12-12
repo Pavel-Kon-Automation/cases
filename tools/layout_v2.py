@@ -27,13 +27,13 @@ CSS = r"""
 .hero>div:first-child{justify-content:center}
 .hero-right{gap:12px!important}
 .hero-avatar-frame{width:var(--av,400px)!important;height:var(--av,400px);align-self:flex-end;border-radius:50%!important}
-.hero-avatar-frame::before{display:none}
+.hero-avatar-frame::before{display:block;left:18%;right:18%;bottom:-38px;height:34px;animation:hovs 7s ease-in-out infinite}
 .hero-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))!important}
 .hero-avatar{transition:box-shadow .35s,transform .35s;transform:translate(var(--px,0px),var(--py,0px))}
-.hero-tilt.hot .hero-avatar{box-shadow:0 0 0 1.5px rgba(34,108,78,.95),0 0 0 6px rgba(4,10,8,.7),0 0 70px -2px rgba(8,58,40,.95),0 0 130px -20px rgba(4,30,22,.9),0 26px 60px -18px rgba(0,0,0,.95)!important}
+.hero-tilt.hot .hero-avatar{box-shadow:0 44px 70px -24px rgba(0,0,0,.9),0 16px 30px -14px rgba(0,0,0,.65)!important}
 .hero-tilt::after{opacity:.0}.hero-tilt.look::after{opacity:1}
 .hero-tilt,.hero-tg,.hero-tilt::after{border-radius:50%!important}
-.hero-avatar{aspect-ratio:1!important;border-radius:50%!important;object-position:50% 20%!important;box-shadow:0 0 0 1.5px rgba(22,74,54,.95),0 0 0 6px rgba(4,10,8,.6),0 0 46px -4px rgba(4,34,24,.95),0 26px 60px -18px rgba(0,0,0,.95)!important}
+.hero-avatar{aspect-ratio:1!important;border-radius:50%!important;object-position:50% 20%!important;box-shadow:0 30px 60px -22px rgba(0,0,0,.85),0 12px 24px -12px rgba(0,0,0,.6)!important}
 #top{padding-top:clamp(28px,4vw,56px)!important;padding-bottom:0!important}
 #home>.band,#home>section.band{padding-top:clamp(20px,2.6vw,44px);padding-bottom:clamp(20px,2.6vw,44px)}
 #benefits{padding-top:clamp(22px,3vw,40px)!important;padding-bottom:12px!important}

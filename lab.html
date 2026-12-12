@@ -96,7 +96,7 @@ a{color:inherit}
 .cc input[type=range]{width:100%;accent-color:#2ee59d;cursor:pointer}
 .cr{display:flex;flex-direction:column;justify-content:center;gap:16px;padding-left:clamp(0px,2vw,30px);border-left:1px solid var(--line)}
 .cr b{display:block;font:700 clamp(30px,3.6vw,46px)/1.05 Unbounded,sans-serif}
-.cr .h b{color:var(--green)}.cr .m b{color:var(--pink)}
+.cr .h b{color:var(--green)}.cr .m b{color:var(--pink)}.cr .y b{color:var(--cyan);font-size:clamp(24px,2.6vw,34px)}
 .cr span{color:var(--mut);font-size:14px}
 .cr .btn{align-self:flex-start;margin-top:6px}
 .cc .fine{grid-column:1/-1;margin:0;color:var(--mut);font-size:12.5px}
@@ -225,13 +225,14 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
     <div class="sh"><h2 data-en="How much time will automation give back?">Скільки часу поверне автоматизація</h2><p data-en="Move the sliders to match your business — the estimate updates right away.">Підлаштуйте повзунки під свій бізнес — оцінка оновиться одразу.</p></div>
     <div class="cc">
       <div>
-        <label><div><span data-en="Requests, leads or calls per day">Заявок, звернень або дзвінків на день</span><output id="o1">50</output></div><input id="r1" type="range" min="5" max="500" step="5" value="50"></label>
+        <label><div><span data-en="Requests, leads or calls per day">Заявок, звернень або дзвінків на день</span><output id="o1">60</output></div><input id="r1" type="range" min="5" max="500" step="5" value="60"></label>
         <label><div><span data-en="Minutes of manual work on each">Хвилин ручної роботи на кожну</span><output id="o2">5</output></div><input id="r2" type="range" min="1" max="30" step="1" value="5"></label>
-        <label><div><span data-en="Cost of an employee hour, $">Вартість години співробітника, $</span><output id="o3">$6</output></div><input id="r3" type="range" min="3" max="40" step="1" value="6"></label>
+        <label><div><span data-en="Cost of an employee hour, $">Вартість години співробітника, $</span><output id="o3">$9</output></div><input id="r3" type="range" min="3" max="40" step="1" value="9"></label>
       </div>
       <div class="cr">
-        <div class="h"><b id="ch">73 год</b><span data-en="per month back to your team">на місяць повертається команді</span></div>
-        <div class="m"><b id="cm">$440</b><span data-en="per month you stop paying for routine">на місяць ви перестаєте платити за рутину</span></div>
+        <div class="h"><b id="ch">88 год</b><span><span data-en="per month back to your team">на місяць повертається команді</span> · <span id="cd">≈ 11</span> <span data-en="working days">робочих днів</span></span></div>
+        <div class="m"><b id="cm">$792</b><span data-en="per month you stop paying for routine">на місяць ви перестаєте платити за рутину</span></div>
+        <div class="y"><b id="cy">$9 504</b><span data-en="saved in a year — the automation pays for itself in the first months">економії за рік — автоматизація окупається в перші місяці</span></div>
         <a class="btn p" href="https://t.me/GangAlbani" data-en="Discuss my process →">Обговорити мій процес →</a>
       </div>
       <p class="fine" data-en="Estimate: 22 working days a month; automation takes over about 80% of the routine. I’ll give the exact figure after a short call.">Оцінка: 22 робочі дні на місяць, автоматизація забирає близько 80% рутини. Точну цифру назву після короткої розмови.</p>
@@ -243,7 +244,7 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 const f=n=>Math.round(n).toLocaleString('uk-UA').replace(/ /g,' ');
 function up(){const en=document.documentElement.lang==='en',n=+r1.value,m=+r2.value,c=+r3.value,h=n*m*22/60*.8;
  $('o1').textContent=n;$('o2').textContent=m;$('o3').textContent='$'+c;
- $('ch').textContent=f(h)+(en?' h':' год');$('cm').textContent='$'+f(h*c)}
+ $('ch').textContent=f(h)+(en?' h':' год');$('cd').textContent='≈ '+f(h/8);$('cm').textContent='$'+f(h*c);$('cy').textContent='$'+f(h*c*12)}
 [r1,r2,r3].forEach(r=>r.addEventListener('input',up));['lu','le'].forEach(i=>{const b=$(i);b&&b.addEventListener('click',()=>setTimeout(up,0))});up()})();
 </script>
 

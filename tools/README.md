@@ -78,3 +78,6 @@ The chosen cursors live in `tools/lab_fx.html` (cursor modes 7/10/11/12 + visito
 
 ## LAB canvas cursors
 The approved cursors from cursors.html (lens 21, jelly 25, fountain 26, constellation 27, snake 28, pills 30, rabbit 31, n8n chain 32, bullet time 33) live in tools/lab_fx.html on one full-window canvas `#fxcv` (pills and rabbit are DOM). They are options in the visitor picker «Курсор». The spoon bowl is now opaque chrome with a small reflection of a figure in sunglasses.
+
+## Effects on the live site
+`python3 tools/make_site_fx.py` copies tools/lab_fx.html into index.html and tools/src.html between `<!--FX-->` and `<!--/FX-->` (owner panel hidden, storage key `fxsite`). make_lab.py strips that block and adds the LAB copy, so lab.html has one copy. After changing lab_fx.html: run make_site_fx.py, then make_lab.py.

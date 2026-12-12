@@ -21,6 +21,8 @@ body.fx5 #process{overflow-x:clip}
 #process.fxpin #wk>article.solo{width:380px}
 /* 6 — spotlight + tilt */
 body.fx6 .fxs{overflow:hidden}
+body #cvw .sf>div.fxs{overflow:visible}
+fx-sp,fx-sc{display:block}
 .fxsp{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:0;
  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(46,229,157,.14),rgba(34,195,230,.06) 35%,transparent 62%)}
 body.fx6 .fxs:hover>.fxsp{opacity:1}
@@ -210,12 +212,12 @@ function layoutPin(){if(!sec||!wk)return;sec.classList.remove('fxpin');const sp0
 function pin(){if(!sec||!sec.classList.contains('fxpin'))return;const p=Math.min(1,Math.max(0,(scrollY-start)/(X||1)));wk.style.setProperty('--px',(-p*X).toFixed(1)+'px')}
 
 /* ---------- 6. spotlight + tilt ---------- */
-const S_SEL='#cg .cd, #wk>article, #exg>article, #tl>div, #home .st, #cvw .pn';
+const S_SEL='#cg .cd, #wk>article, #exg>article, #tl>div, #home .st, #cvw .pn, #cvw .cms>div, #cvw .sf>div, #cvw .wfl>div, #cvw .ba';
 function tagS(){if(!on(6)&&!on(10)&&!on(11)&&!on(12))return;$$(S_SEL).forEach(el=>{if(el._fxS)return;el._fxS=1;el.classList.add('fxs');if(getComputedStyle(el).position==='static')el.style.position='relative';
- const sp=document.createElement('i');sp.className='fxsp';el.prepend(sp);const sc=document.createElement('i');sc.className='fxscan';el.append(sc);
+ const sp=document.createElement('fx-sp');sp.className='fxsp';el.prepend(sp);const sc=document.createElement('fx-sc');sc.className='fxscan';el.append(sc);
  el.addEventListener('pointermove',e=>{if(!on(6)&&!on(10)&&!on(11)&&!on(12))return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
-  if(el.classList.contains('fxa')||!on(6))return;const M=el.matches('.st,#tl>div')?6:3.5;el.classList.add('fxt');
+  if(el.classList.contains('fxa')||!on(6))return;const M=el.matches('.st,#tl>div,.cms>div,.sf>div')?6:el.matches('.wfl>div,.ba')?1.5:3.5;el.classList.add('fxt');
   el.style.transform=`perspective(900px) rotateX(${((.5-y)*2*M).toFixed(2)}deg) rotateY(${((x-.5)*2*M).toFixed(2)}deg)`+(el.matches('.cd')?' translateY(-4px)':'')});
  el.addEventListener('pointerleave',()=>{el.classList.remove('fxt');el.style.transform=''})})}
 

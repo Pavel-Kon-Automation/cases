@@ -63,12 +63,7 @@ body.fx11,body.fx11 a,body.fx11 button,body.fx11 [role=button]{cursor:none}
  box-shadow:inset 0 0 0 1px rgba(46,229,157,.45),inset 0 0 36px rgba(46,229,157,.14)}
 .fxs.scan>.fxscan{animation:fxpulse .75s cubic-bezier(.3,.7,.4,1) forwards}
 @keyframes fxpulse{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
-.fxbr{position:absolute;inset:-2px;pointer-events:none;z-index:3;opacity:0;border-radius:inherit;transition:opacity .3s,inset .35s cubic-bezier(.2,.8,.2,1);
- background:linear-gradient(#2ee59d,#2ee59d) left top/18px 2px,linear-gradient(#2ee59d,#2ee59d) left top/2px 18px,linear-gradient(#2ee59d,#2ee59d) right top/18px 2px,linear-gradient(#2ee59d,#2ee59d) right top/2px 18px,
- linear-gradient(#2ee59d,#2ee59d) left bottom/18px 2px,linear-gradient(#2ee59d,#2ee59d) left bottom/2px 18px,linear-gradient(#2ee59d,#2ee59d) right bottom/18px 2px,linear-gradient(#2ee59d,#2ee59d) right bottom/2px 18px;background-repeat:no-repeat;
- filter:drop-shadow(0 0 4px rgba(46,229,157,.8))}
-body.fx11 .fxs:hover>.fxbr{opacity:1;inset:8px}
-body:not(.fx11) .fxbr,body:not(.fx11) .fxscan{display:none}
+body:not(.fx11) .fxscan{display:none}
 body.fx11 .fxs{overflow:hidden}
 body.fx11 .fxs:hover>.fxsp{opacity:1}
 #fxlb{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s;font:700 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;
@@ -181,7 +176,7 @@ function pin(){if(!sec||!sec.classList.contains('fxpin'))return;const p=Math.min
 /* ---------- 6. spotlight + tilt ---------- */
 const S_SEL='#cg .cd, #wk>article, #exg>article, #tl>div, #home .st';
 function tagS(){if(!on(6)&&!on(10)&&!on(11))return;$$(S_SEL).forEach(el=>{if(el._fxS)return;el._fxS=1;el.classList.add('fxs');if(getComputedStyle(el).position==='static')el.style.position='relative';
- const sp=document.createElement('i');sp.className='fxsp';el.prepend(sp);const sc=document.createElement('i');sc.className='fxscan';const br=document.createElement('i');br.className='fxbr';el.append(sc,br);
+ const sp=document.createElement('i');sp.className='fxsp';el.prepend(sp);const sc=document.createElement('i');sc.className='fxscan';el.append(sc);
  el.addEventListener('pointermove',e=>{if(!on(6)&&!on(10)&&!on(11))return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
   if(el.classList.contains('fxa')||!on(6))return;const M=el.matches('.st,#tl>div')?6:3.5;el.classList.add('fxt');

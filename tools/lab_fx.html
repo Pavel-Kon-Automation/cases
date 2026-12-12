@@ -341,8 +341,7 @@ const DRAWC={
   const far=Math.hypot(Q.x-s.rx,Q.y-s.ry);if(far>8)s.ph+=.2;else s.ph=Math.round(s.ph/Math.PI)*Math.PI;const hop=far>8?Math.abs(Math.sin(s.ph))*Math.min(10,far/4):0,tilt=far>8?Math.cos(s.ph)*-10:0;
   const eat=far<=9;let ch=0;
   if(eat){s.bite=Math.min(.55,s.bite+.0035);ch=Math.sin(now/65);
-   if(now-(s.lc||0)>120){s.lc=now;for(let i=0;i<2;i++)s.P.push({x:Q.x+R(4,10),y:Q.y+R(4,10),vx:R(-1.2,1.2),vy:R(-1.6,-.4),a:1,c:rnd(['#ffb347','#ff8c1a','#ff6a00']),r:R(.8,1.5)})}
-   if(now-(s.ln||0)>620){s.ln=now;s.T.push({x:Q.x+R(-16,6),y:Q.y-10,a:1,t:document.documentElement.lang==='en'?'nom':'ням'})}}
+   if(now-(s.lc||0)>120){s.lc=now;for(let i=0;i<2;i++)s.P.push({x:Q.x+R(4,10),y:Q.y+R(4,10),vx:R(-1.2,1.2),vy:R(-1.6,-.4),a:1,c:rnd(['#ffb347','#ff8c1a','#ff6a00']),r:R(.8,1.5)})}}
   else s.bite=Math.max(0,s.bite-.02);
   CX.font='700 12px Manrope,system-ui,sans-serif';CX.textAlign='center';
   for(let i=s.T.length-1;i>=0;i--){const q=s.T[i];q.y-=.5;q.x+=Math.sin(q.y/9)*.3;q.a-=.016;if(q.a<=0){s.T.splice(i,1);continue}CX.globalAlpha=q.a;CX.fillStyle='#ffe29a';CX.shadowColor='#ff9a3c';CX.shadowBlur=8;CX.fillText(q.t,q.x,q.y)}CX.globalAlpha=1;CX.shadowBlur=0;

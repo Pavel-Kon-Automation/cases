@@ -201,8 +201,11 @@ def transform(s):
     s = s.replace('</header>\n', '</header>\n' + _benefits_html() + cases + AVATAR_JS, 1)
     # 2b. merge the two support cases into one (LAB)
     i = s.index('const C=') + 8
-    C, end = json.JSONDecoder().raw_decode(s[i:])
-    s = s[:i] + json.dumps(case_support.merge(C), ensure_ascii=False, separators=(',', ':')) + s[i + end:]
+    if s.startswith('/*CASES*/', i):  # page template: case data is filled in later
+        i = None
+    if i is not None:
+      C, end = json.JSONDecoder().raw_decode(s[i:])
+      s = s[:i] + json.dumps(case_support.merge(C), ensure_ascii=False, separators=(',', ':')) + s[i + end:]
     # 3. css
     assert s.count('</head>') == 1
     s = s.replace('</head>', CSS + '</head>', 1)

@@ -81,3 +81,6 @@ The approved cursors from cursors.html (lens 21, jelly 25, fountain 26, constell
 
 ## Effects on the live site
 `python3 tools/make_site_fx.py` copies tools/lab_fx.html into index.html and tools/src.html between `<!--FX-->` and `<!--/FX-->` (owner panel hidden, storage key `fxsite`). make_lab.py strips that block and adds the LAB copy, so lab.html has one copy. After changing lab_fx.html: run make_site_fx.py, then make_lab.py.
+
+## Layout v2 (live since 12 Dec 2026)
+`tools/layout_v2.py` (compact hero, round avatar, «Що ви отримуєте» benefits, Work first) was applied once to index.html and tools/src.html; make_lab.py no longer runs it. The email + SLA cases are merged into `support` (tools/case_support.py): when rebuilding the case JSON with casedata.py, pass it through `case_support.merge()`.

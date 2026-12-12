@@ -416,7 +416,7 @@ function cvStart(){B.classList.toggle('fxcn',CV.some(n=>on(n)));if(!cvRun&&CV.so
 cvFit();addEventListener('resize',cvFit);
 
 /* ---------- 40. contact hyperspace: hover the contact card → space warp + Telegram button in the centre ---------- */
-(()=>{const ct=document.querySelector('#contact .ct');if(!ct||!FINE||!/lab\.html$/.test(location.pathname))return;  // LAB only until approved for the site
+(()=>{const ct=document.querySelector('#contact .ct');if(!ct||!FINE)return;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ov=document.createElement('div');ov.id='fxsp2';ov.setAttribute('aria-hidden','true');
 ov.innerHTML='<div class="neb"></div><canvas></canvas><div class="mid"><p class="k"></p><a class="go" href="https://t.me/GangAlbani"><span></span></a><p class="s"></p><p class="x"></p></div>';

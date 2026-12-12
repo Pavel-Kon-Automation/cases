@@ -26,15 +26,15 @@ CSS = r"""
 .hero .cta .btn{padding:10px 18px;font-size:14px}
 .hero>div:first-child{justify-content:center}
 .hero-right{gap:12px!important}
-.hero-avatar-frame{width:86px!important;height:86px;align-self:flex-end;border-radius:50%!important;animation:none!important}
+.hero-avatar-frame{width:215px!important;height:215px;align-self:flex-end;border-radius:50%!important;animation:none!important}
 .hero-avatar-frame::before{display:none}
 .hero-tilt,.hero-tg,.hero-tilt::after{border-radius:50%!important}
 .hero-avatar{aspect-ratio:1!important;border-radius:50%!important;object-position:50% 20%!important;box-shadow:0 0 0 2px rgba(46,229,157,.55),0 0 22px -4px rgba(46,229,157,.6),0 10px 24px -10px rgba(0,0,0,.7)!important}
 #top{padding-bottom:clamp(20px,3vw,40px)}
 #top .hero{grid-template-columns:minmax(0,1fr)!important;position:relative}
 #top .hero-right{position:absolute;right:0;top:0}
-.hero .who{padding-right:100px}
-@media(max-width:860px){#top .hero{position:relative}.hero-avatar-frame{position:absolute!important;right:0;top:0;width:62px!important;height:62px}.hero .who{padding-right:72px}}
+#top .hero>div:first-child{padding-right:250px}
+@media(max-width:860px){#top .hero>div:first-child{padding-right:0}.hero-avatar-frame{width:96px!important;height:96px}.hero .who{padding-right:106px;min-height:96px}}
 /* --- benefits --- */
 .bn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .bn>a{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 22px 18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));text-decoration:none;color:var(--ink);transition:border-color .3s,transform .3s}
@@ -103,6 +103,11 @@ function up(){const en=document.documentElement.lang==='en',n=+r1.value,m=+r2.va
 """
 
 
+H1 = ('<h1><span data-en="I build">Будую</span> <span class="grad" data-en="AI agents">AI-агентів</span>'
+      '<span data-en=" on n8n that handle leads, calls and support on their own — your team stops doing it by hand">'
+      ' на n8n, які самі обробляють заявки, дзвінки й підтримку — ваша команда більше не робить це вручну</span></h1>')
+
+
 def transform(s):
     # 1. hero: drop the stats row
     s, n = re.subn(r'\n\s*<div class="stats">(?:\s*<div class="st">.*?</div>)+\s*</div>', '', s, count=1, flags=re.S)
@@ -113,6 +118,9 @@ def transform(s):
     a = "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){\n  dots.innerHTML"
     assert s.count(a) == 1, 'dots script not found'
     s = s.replace(a, "if(dots&&!matchMedia('(prefers-reduced-motion: reduce)').matches){\n  dots.innerHTML", 1)
+    # 1c. one statement instead of headline + lead
+    s, n = re.subn(r'<h1>.*?</h1>\s*<p class="lead".*?</p>', H1, s, count=1, flags=re.S)
+    assert n == 1, 'h1/lead not found'
     # 2. move Work right after the hero, with benefits before it and the calculator after it
     m = re.search(r'<section class="band" id="cases">.*?</section>\n', s, flags=re.S)
     assert m, 'cases section not found'

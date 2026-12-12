@@ -615,9 +615,9 @@ body.fx7,body.fx7 a,body.fx7 button,body.fx7 [role=button],body.fx10,body.fx10 a
 #fxcd.hov i{transform:scale(1.9)}
 body.fx7 #fxcd.v{opacity:1}
 /* 10 — magic wand + Lumos */
-#fxw{position:fixed;left:0;top:0;width:54px;height:54px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s}
+#fxw{position:fixed;left:0;top:0;width:44px;height:44px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s}
 body.fx10 #fxw.v{opacity:1}
-#fxw .tip{position:absolute;left:7.2px;top:7.2px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;
+#fxw .tip{position:absolute;left:5.9px;top:5.9px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
  background:radial-gradient(circle,#fffdf0 0 30%,rgba(255,246,200,.55) 45%,transparent 70%);transition:transform .35s ease,opacity .35s;opacity:.75}
 #fxw.lumos .tip{transform:scale(3.4);opacity:1}
 #fxw svg{position:absolute;inset:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
@@ -658,6 +658,7 @@ body.fx12 #fxspn.v{opacity:1}
 #fxlz{position:fixed;left:0;top:0;width:124px;height:124px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:9997;opacity:0;transition:opacity .2s,width .25s,height .25s;background:#07090d;
  box-shadow:0 0 0 1.5px rgba(240,245,255,.95),0 0 16px rgba(225,232,255,.75),0 0 44px rgba(190,205,255,.35),0 10px 30px rgba(0,0,0,.6)}
 #fxlz.v{opacity:1}#fxlz.hot{box-shadow:0 0 0 2px #fff,0 0 22px rgba(240,245,255,.95),0 0 60px rgba(200,215,255,.55),0 10px 30px rgba(0,0,0,.6)}
+body.fxcn .fxs.cmt{box-shadow:0 0 0 1px rgba(205,235,255,.45),0 18px 60px -22px rgba(170,220,255,.55)}
 #fxcv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
 body.fxcn,body.fxcn a,body.fxcn button,body.fxcn [role=button],body.fxcn label{cursor:none}
 #fxpill,#fxrab,#fxrdot{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s}
@@ -705,19 +706,19 @@ body:not(.fx9) #fxbar{display:none}
 #fxpl .r button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#eef1f5;border-radius:10px;padding:7px 4px;font:600 12px Manrope,sans-serif;cursor:pointer}
 </style>
 <div id="fxbar"></div><div id="fxcd"><i></i></div><div id="fxk2"><i></i></div><div id="fxlb"></div>
-<div id="fxw" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 60 60" style="transform:scaleX(-1)"><defs><linearGradient id="fxwg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#24160c"/><stop offset=".5" stop-color="#5a3a22"/><stop offset="1" stop-color="#9a7250"/></linearGradient></defs>
+<div id="fxw" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 60 60" style="transform:scaleX(-1)"><defs><linearGradient id="fxwg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#24160c"/><stop offset=".5" stop-color="#5a3a22"/><stop offset="1" stop-color="#9a7250"/></linearGradient></defs>
 <line x1="7" y1="53" x2="21" y2="39" stroke="url(#fxwg)" stroke-width="6.5" stroke-linecap="round"/><line x1="20" y1="40" x2="52" y2="8" stroke="url(#fxwg)" stroke-width="3.1" stroke-linecap="round"/>
 <line x1="15.5" y1="41.5" x2="18.5" y2="44.5" stroke="#c9a06a" stroke-width="1.3"/><line x1="19.5" y1="37.5" x2="22.5" y2="40.5" stroke="#c9a06a" stroke-width="1.3"/><circle cx="7.5" cy="52.5" r="3.6" fill="#3a2414"/></svg><div class="tip"></div></div>
 <div id="cpk"><div id="cpkl" role="group"></div><button id="cpkb" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l7 17 2.5-7.5L21 10z"/></svg><span>Змінити курсор</span></button></div>
 <div id="fxp"><div id="fxpl"></div><button id="fxpb" type="button">FX · эффекты</button></div>
 <script>
 (()=>{
-const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time'},ORDER=[1,2,3,4,6,11,21,25,26,27,28,30,31,32,33,10,8,9];
+const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time',34:'Курсор: комета'},ORDER=[1,2,3,4,6,11,21,25,26,27,28,30,31,32,33,34,10,8,9];
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const DESK_ONLY={5:1,6:1,7:1,8:1,10:1,11:1,12:1,21:1,25:1,26:1,27:1,28:1,30:1,31:1,32:1,33:1};
+const DESK_ONLY={5:1,6:1,7:1,8:1,10:1,11:1,12:1,21:1,25:1,26:1,27:1,28:1,30:1,31:1,32:1,33:1,34:1};
 const ok=n=>!DESK_ONLY[n]||FINE;
 let S={};try{S=JSON.parse(localStorage.getItem('fxlab')||'{}')}catch(e){}
-const CUR=[11,21,25,26,27,28,30,31,32,33,10];const curSel=()=>{for(const c of CUR)if(S[c]===true)return c;return CUR.every(c=>S[c]===false)?0:27};
+const CUR=[11,21,25,26,27,28,30,31,32,33,34,10];const curSel=()=>{for(const c of CUR)if(S[c]===true)return c;return CUR.every(c=>S[c]===false)?0:27};
 const on=n=>n!==5&&n!==7&&n!==12&&ok(n)&&(CUR.includes(n)?curSel()===n:S[n]!==false);
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const B=document.body,IO=window.IntersectionObserver;
@@ -830,12 +831,12 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.client
  if((on(7)||on(10)||on(11)||on(12))&&!cRun){cRun=true;requestAnimationFrame(cLoop)}},{passive:true});
 document.addEventListener('mouseleave',()=>{cd.classList.remove('v');wd.classList.remove('v');k2.classList.remove('v');lb.classList.remove('v');spn.classList.remove('v')});
 function cLoop(){cd.style.transform=`translate3d(${mx}px,${my}px,0)`;vx+=((mx-px)-vx)*.2;px=mx;wr+=((Math.max(-14,Math.min(14,vx*.9)))-wr)*.15;
- wd.style.transformOrigin='7.2px 7.2px';wd.style.transform=`translate3d(${mx-7.2}px,${my-7.2}px,0) rotate(${wr.toFixed(2)}deg)`;
+ wd.style.transformOrigin='5.9px 5.9px';wd.style.transform=`translate3d(${mx-5.9}px,${my-5.9}px,0) rotate(${wr.toFixed(2)}deg)`;
  k2.style.transform=`translate3d(${mx}px,${my}px,0)`;lb.style.transform=`translate3d(${mx+22}px,${my+30}px,0)`;if(on(12)){SPN.step(spEl?1:0,!!spEl);spn.style.transform=`translate3d(${mx-45}px,${my-40}px,0) rotate(${(-45+wr*.6).toFixed(2)}deg) scale(1.3)`}
  if(on(7)||on(10)||on(11)||on(12))requestAnimationFrame(cLoop);else{cRun=false;cd.classList.remove('v');wd.classList.remove('v');k2.classList.remove('v');lb.classList.remove('v');spn.classList.remove('v')}}
 
 /* ---------- 21–33. canvas cursors (approved from cursors.html) ---------- */
-const CV=[21,25,26,27,28,30,31,32,33];
+const CV=[21,25,26,27,28,30,31,32,33,34];
 const MGL='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789'.split('');
 const R=(a,b)=>a+Math.random()*(b-a);
 const RABBIT='<svg viewBox="0 0 40 30" width="38" height="29"><g fill="#fff"><ellipse cx="13" cy="20" rx="8" ry="7"/><ellipse cx="20" cy="19" rx="9" ry="6.5"/><circle cx="5.5" cy="17" r="3"/><ellipse cx="29.5" cy="13.5" rx="5.6" ry="4.8"/>'+
@@ -875,7 +876,8 @@ const INITC={
  30:()=>{ST[30]={r:[],w:0,px:0}},
  31:()=>{ST[31]={rx:-99,ry:-99,f:1,ph:0}},
  32:()=>{ST[32]={N:Array.from({length:3},(_,i)=>({x:CW/2-60-i*50,y:CH/2}))}},
- 33:()=>{ST[33]={r:[],wk:[],a:-2.36,lx:-999,ly:-999,acc:0}}};
+ 33:()=>{ST[33]={r:[],wk:[],a:-2.36,lx:-999,ly:-999,acc:0}},
+ 34:()=>{ST[34]={T:[],P:[],lit:null,lx:-999,ly:-999,a:-.8}}};
 const dot=(c='#2ee59d',r=3)=>{if(!Q.in)return;CX.fillStyle=c;CX.shadowColor=c;CX.shadowBlur=8;CX.beginPath();CX.arc(Q.x,Q.y,r,0,7);CX.fill();CX.shadowBlur=0};
 const DRAWC={
  21:()=>{const s=ST[21],now=performance.now();if(!Q.in){LZ.classList.remove('v');return}if(lzDirty&&now-lzAt>300)lzBuild();
@@ -934,10 +936,20 @@ const DRAWC={
     CX.strokeStyle=pass?`rgba(0,0,0,${((1-r.a)*.35).toFixed(3)})`:`rgba(205,240,255,${((1-r.a)*.6*(1-k*.13)).toFixed(3)})`;CX.lineWidth=pass?2:1.4;CX.stroke()}}});
   if(!Q.in)return;CX.save();CX.translate(Q.x,Q.y);CX.rotate(s.a);CX.scale(1.3,1.3);let gr=CX.createLinearGradient(0,-3.6,0,3.6);gr.addColorStop(0,'#6e5016');gr.addColorStop(.3,'#ffe6a3');gr.addColorStop(.55,'#d3a23e');gr.addColorStop(1,'#5e400e');
   CX.fillStyle=gr;CX.fillRect(-23,-3.6,14.5,7.2);CX.fillRect(-24.5,-4,1.8,8);gr=CX.createLinearGradient(0,-3.5,0,3.5);gr.addColorStop(0,'#5d2c12');gr.addColorStop(.3,'#ffb98a');gr.addColorStop(.6,'#c4652e');gr.addColorStop(1,'#4f240c');
-  CX.fillStyle=gr;CX.beginPath();CX.moveTo(-9,-3.6);CX.quadraticCurveTo(-2.5,-3.3,0,0);CX.quadraticCurveTo(-2.5,3.3,-9,3.6);CX.closePath();CX.fill();CX.restore()}};
+  CX.fillStyle=gr;CX.beginPath();CX.moveTo(-9,-3.6);CX.quadraticCurveTo(-2.5,-3.3,0,0);CX.quadraticCurveTo(-2.5,3.3,-9,3.6);CX.closePath();CX.fill();CX.restore()},
+ 34:()=>{const s=ST[34],now=performance.now(),PAL=['#ffffff','#cdeeff','#8fd3ff','#c8ffe6'],c=hotC()||hotB();
+  if(c!==s.lit){if(s.lit)s.lit.classList.remove('cmt');s.lit=c;if(c&&Q.in){c.classList.add('cmt');spark(Q.x,Q.y,10,true,PAL)}}
+  if(Q.in){if(s.lx<-500){s.lx=Q.x;s.ly=Q.y}const vx=Q.x-s.lx,vy=Q.y-s.ly,sp=Math.hypot(vx,vy);if(sp>1.5)s.a+=((Math.atan2(vy,vx)-s.a+Math.PI*3)%(Math.PI*2)-Math.PI)*.2;s.lx=Q.x;s.ly=Q.y;
+   s.T.unshift({x:Q.x,y:Q.y});if(s.T.length>26)s.T.pop();
+   if(sp>2&&Math.random()<.7){const a=s.a+Math.PI+R(-.5,.5),v=R(.3,1.2);s.P.push({x:Q.x,y:Q.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:1,c:rnd(PAL),r:R(.7,1.8)})}}
+  else{s.lx=-999;if(s.T.length)s.T.pop()}
+  for(let i=s.T.length-1;i>0;i--){const p=s.T[i],f=1-i/s.T.length;CX.fillStyle=`rgba(${190+65*f|0},${230+25*f|0},255,${(.5*f).toFixed(3)})`;CX.beginPath();CX.arc(p.x,p.y,6*f+.5,0,7);CX.fill()}
+  for(let i=s.P.length-1;i>=0;i--){const q=s.P[i];q.x+=q.vx;q.y+=q.vy;q.vx*=.97;q.vy=q.vy*.97+.02;q.a-=.022;if(q.a<=0){s.P.splice(i,1);continue}CX.globalAlpha=q.a;CX.fillStyle=q.c;CX.shadowColor=q.c;CX.shadowBlur=8;CX.beginPath();CX.arc(q.x,q.y,q.r,0,7);CX.fill()}CX.globalAlpha=1;CX.shadowBlur=0;
+  if(!Q.in)return;const hot=!!s.lit,rr=hot?20:13,gr=CX.createRadialGradient(Q.x,Q.y,0,Q.x,Q.y,rr);gr.addColorStop(0,'#ffffff');gr.addColorStop(.3,'rgba(200,235,255,.75)');gr.addColorStop(1,'rgba(140,210,255,0)');
+  CX.fillStyle=gr;CX.beginPath();CX.arc(Q.x,Q.y,rr,0,7);CX.fill();CX.fillStyle='#fff';CX.beginPath();CX.arc(Q.x,Q.y,3,0,7);CX.fill()}};
 let cvMode=0,cvRun=false;
 function cvLoopC(){const m=CV.find(n=>on(n))||0;
- if(m!==cvMode){cvMode=m;CX.clearRect(0,0,CW,CH);LZ.classList.remove('v');pill.classList.remove('v');rab.classList.remove('v');rdot.classList.remove('v');Q.clicks.length=0;if(m&&!ST[m])INITC[m]()}
+ if(m!==cvMode){if(ST[34]&&ST[34].lit){ST[34].lit.classList.remove('cmt');ST[34].lit=null}cvMode=m;CX.clearRect(0,0,CW,CH);LZ.classList.remove('v');pill.classList.remove('v');rab.classList.remove('v');rdot.classList.remove('v');Q.clicks.length=0;if(m&&!ST[m])INITC[m]()}
  if(!m){cvRun=false;return}requestAnimationFrame(cvLoopC);CX.clearRect(0,0,CW,CH);DRAWC[m]()}
 function cvStart(){B.classList.toggle('fxcn',CV.some(n=>on(n)));if(!cvRun&&CV.some(n=>on(n))){cvRun=true;requestAnimationFrame(cvLoopC)}}
 cvFit();addEventListener('resize',cvFit);
@@ -985,6 +997,7 @@ const CP=[
  [32,'n8n','n8n','<svg viewBox="0 0 30 30" width="26" height="26"><path d="M7 20 C14 20 12 10 20 10" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none"/><rect x="1" y="15" width="10" height="10" rx="3" fill="#0f141c" stroke="#ff2e7e" stroke-width="1.4"/><rect x="19" y="5" width="10" height="10" rx="3" fill="#0f141c" stroke="#2ee59d" stroke-width="1.4"/><circle cx="14" cy="15" r="2" fill="#22c3e6"/></svg>'],
  [11,'Термінал','Terminal','<i style="display:block;width:9px;height:17px;background:#2ee59d;box-shadow:0 0 10px #2ee59d"></i>'],
  [10,'Паличка','Wand','<svg viewBox="0 0 60 60" width="28" height="28" style="transform:scaleX(-1)"><line x1="7" y1="53" x2="21" y2="39" stroke="#6b4a2f" stroke-width="6.5" stroke-linecap="round"/><line x1="20" y1="40" x2="52" y2="8" stroke="#9a7250" stroke-width="3.1" stroke-linecap="round"/><circle cx="52" cy="8" r="3.5" fill="#fffbe6"/></svg>'],
+ [34,'Комета','Comet','<svg viewBox="0 0 30 30" width="26" height="26"><circle cx="9" cy="21" r="1.5" fill="#cdeeff" fill-opacity=".35"/><circle cx="13" cy="17" r="2.4" fill="#cdeeff" fill-opacity=".5"/><circle cx="17" cy="13" r="3.4" fill="#cdeeff" fill-opacity=".7"/><circle cx="21" cy="9" r="5" fill="#ffffff"/><circle cx="21" cy="9" r="7.5" fill="#8fd3ff" fill-opacity=".25"/></svg>'],
  [26,'Фонтан','Fountain','<svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="2.5" fill="#2ee59d"/><circle cx="9" cy="9" r="1.6" fill="#ff2e7e"/><circle cx="21" cy="10" r="1.4" fill="#22c3e6"/><circle cx="8" cy="19" r="1.3" fill="#22c3e6"/><circle cx="22" cy="20" r="1.6" fill="#2ee59d"/><circle cx="15" cy="6" r="1.2" fill="#2ee59d"/><circle cx="16" cy="24" r="1.2" fill="#ff2e7e"/></svg>'],
  [33,'Куля','Bullet','<svg viewBox="0 0 30 30" width="26" height="26"><ellipse cx="9" cy="21" rx="2" ry="6" stroke="#cdeeff" stroke-opacity=".5" fill="none" transform="rotate(45 9 21)"/><g transform="translate(22 8) rotate(-45) scale(1.1)"><rect x="-17" y="-3" width="10" height="6" fill="#d3a23e"/><path d="M-7 -3 Q-2 -3 0 0 Q-2 3 -7 3Z" fill="#c4652e"/></g></svg>'],
  [21,'Лупа','Lens','<svg viewBox="0 0 30 30" width="26" height="26"><circle cx="13" cy="13" r="9" fill="rgba(220,230,255,.12)" stroke="#f2f5ff" stroke-width="2" style="filter:drop-shadow(0 0 3px #dfe7ff)"/><path d="M8 10.5a6 6 0 0 1 5-4" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><line x1="20" y1="20" x2="27" y2="27" stroke="#c9d2e0" stroke-width="3.2" stroke-linecap="round"/></svg>'],

@@ -183,6 +183,9 @@ def transform(s):
     a = "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){\n  dots.innerHTML"
     assert s.count(a) == 1, 'dots script not found'
     s = s.replace(a, "if(dots&&!matchMedia('(prefers-reduced-motion: reduce)').matches){\n  dots.innerHTML", 1)
+    # 1d. drop the 'AI Automator · n8n & AI agents' pill next to the name
+    s, n = re.subn(r'\s*<span class="kick"><i></i><span[^>]*>[^<]*</span></span>', '', s, count=1)
+    assert n == 1, 'kick pill not found'
     # 1c. one statement instead of headline + lead
     s, n = re.subn(r'<h1>.*?</h1>\s*<p class="lead".*?</p>', H1, s, count=1, flags=re.S)
     assert n == 1, 'h1/lead not found'

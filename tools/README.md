@@ -51,3 +51,8 @@ Website: sections `#process` and `#expertise` are rendered by `wkR(lang)` from t
 
 ## Widgets v5 (10.12.2026)
 Both GIFs are rendered from the site code: `python3 tools/widgets/make_widgets.py cycle ua en` and `... bulo ua en` (reads index.html, both 720×720). Only the small texts were enlarged (row titles/subtitles in before/after, node labels and step subtitle in the cycle); big numbers and circle keep their size. GIF corners are transparent (outside the rounded card), edge pixels blended on #191919 (Notion dark page). Output: assets/how-i-work-cycle-{ua,en}-v5.gif, assets/expertise-bulo-stalo-{ua,en}-v5.gif.
+
+## Social preview (12.12.2026)
+`tools/og.py` renders `og.png` (1200×630, avatar + "AI Business Automation" + name + pill) into the repo root.
+`index.html` and `tools/src.html` carry the Open Graph / Twitter meta tags pointing to `https://pavel-kon-automation.github.io/cases/og.png`.
+Telegram caches previews: after changing og.png, refresh it with @WebpageBot.

@@ -2,7 +2,7 @@
 Used by make_lab.py for the LAB page; run on index.html too once approved.
 - compact hero: small round avatar top-right, headline ~50% smaller, smaller buttons, no stats row
 - new block "Що ви отримуєте": one headline result per case, each opens its case
-- Work goes right after the benefits; then a savings calculator; "How I work" and expertise move down
+- Work goes right after the benefits; "How I work" and expertise move down (the savings calculator CALC was dropped)
 """
 import re
 
@@ -192,7 +192,7 @@ def transform(s):
     cases = m.group(0)
     s = s.replace(cases, '', 1)
     assert s.count('</header>\n') == 1
-    s = s.replace('</header>\n', '</header>\n' + _benefits_html() + cases + CALC + AVATAR_JS, 1)
+    s = s.replace('</header>\n', '</header>\n' + _benefits_html() + cases + AVATAR_JS, 1)
     # 3. css
     assert s.count('</head>') == 1
     s = s.replace('</head>', CSS + '</head>', 1)

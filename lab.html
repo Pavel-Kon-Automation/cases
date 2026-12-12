@@ -245,60 +245,6 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
     <p class="note" data-en="The cases are based on real projects GoIT delivered for clients; the figures are results of the original implementations. I rebuilt each solution end to end during training and can reproduce and adapt it for your business. GoIT certificate available on request.">Кейси побудовані на основі реальних проєктів, які GoIT виконувала для клієнтів; цифри — результати оригінальних впроваджень. Я повністю відтворив кожне рішення під час навчання і можу повторити та адаптувати його під ваш бізнес. Сертифікат GoIT — за запитом.</p>
   </div>
 </section>
-<section class="band" id="calc">
-  <div class="wrap">
-    <div class="sh"><h2 data-en="How much does your routine cost?">Скільки коштує ваша рутина</h2><p data-en="Pick your business, adjust the numbers — and see how many hours and dollars automation gives back.">Оберіть свій бізнес, підкрутіть цифри — і побачите, скільки годин і грошей поверне автоматизація.</p></div>
-    <div class="cc hint" id="cc">
-      <div>
-        <div class="cst"><i>1</i><span data-en="Your business">Ваш бізнес</span></div>
-        <div class="cps" id="cps">
-          <button type="button" class="cp on" data-v="60,5,9" data-en="Online store">Інтернет-магазин</button>
-          <button type="button" class="cp" data-v="40,6,6" data-en="Beauty salon">Салон краси</button>
-          <button type="button" class="cp" data-v="150,4,8" data-en="Support team">Служба підтримки</button>
-          <button type="button" class="cp" data-v="50,10,10" data-en="Sales team">Відділ продажів</button>
-        </div>
-        <div class="cst"><i>2</i><span data-en="Your numbers">Ваші цифри</span></div>
-        <p class="hn" data-en="↔ Drag the sliders or tap − / +">↔ Потягніть повзунок або натисніть − / +</p>
-        <div class="cs"><div class="t"><span data-en="Requests, leads or calls a day">Заявок, звернень або дзвінків на день</span><span class="pm"><button type="button" data-d="-1" aria-label="−">−</button><output id="o1">60</output><button type="button" data-d="1" aria-label="+">+</button></span></div><input id="r1" type="range" min="5" max="500" step="5" value="60" aria-label="per day"></div>
-        <div class="cs"><div class="t"><span data-en="Minutes of manual work on each">Хвилин ручної роботи на кожну</span><span class="pm"><button type="button" data-d="-1" aria-label="−">−</button><output id="o2">5</output><button type="button" data-d="1" aria-label="+">+</button></span></div><input id="r2" type="range" min="1" max="30" step="1" value="5" aria-label="minutes"></div>
-        <div class="cs"><div class="t"><span data-en="Cost of an employee hour">Вартість години співробітника</span><span class="pm"><button type="button" data-d="-1" aria-label="−">−</button><output id="o3">$9</output><button type="button" data-d="1" aria-label="+">+</button></span></div><input id="r3" type="range" min="3" max="40" step="1" value="9" aria-label="hour cost"></div>
-      </div>
-      <div class="cr">
-        <div class="cst"><i>3</i><span data-en="Your result">Ваш результат</span></div>
-        <p class="sn" id="csn"></p>
-        <div class="cb">
-          <div class="now"><span data-en="Now, by hand">Зараз, вручну</span><div class="tr"><i id="bn1"></i><em id="cb1"></em></div></div>
-          <div class="aft"><span data-en="With automation">З автоматизацією</span><div class="tr"><i id="bn2"></i><em id="cb2"></em></div></div>
-        </div>
-        <div class="ck">
-          <div class="h"><b id="ch">88 год</b><span data-en="back to the team a month">повертається команді щомісяця</span></div>
-          <div class="m"><b id="cm">$792</b><span data-en="saved a month">економії на місяць</span></div>
-          <div class="y"><b id="cy">$9 504</b><span data-en="saved a year">економії на рік</span></div>
-        </div>
-        <a class="btn p" href="https://t.me/GangAlbani" data-en="I want this for my business →">Хочу так у своєму бізнесі →</a>
-      </div>
-      <p class="fine" data-en="Estimate: 22 working days a month, automation takes over about 80% of the routine. I’ll give the exact figure for your process after a short call.">Оцінка: 22 робочі дні на місяць, автоматизація забирає близько 80% рутини. Точну цифру для вашого процесу назву після короткої розмови.</p>
-    </div>
-  </div>
-</section>
-<script>
-(()=>{const $=i=>document.getElementById(i),R=[$('r1'),$('r2'),$('r3')],O=[$('o1'),$('o2'),$('o3')],cc=$('cc');if(!R[0])return;
-const f=n=>Math.round(n).toLocaleString('uk-UA').replace(/ /g,' '),en=()=>document.documentElement.lang==='en';
-const tw=(el,v,fmt)=>{const a=el._v??v,t0=performance.now();el._v=v;cancelAnimationFrame(el._r);const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);el.textContent=fmt(a+(v-a)*e);if(k<1)el._r=requestAnimationFrame(st)};el._r=requestAnimationFrame(st)};
-function up(){const E=en(),[n,m,c]=R.map(r=>+r.value),T=n*m*22/60,S=T*.8,L=T-S;
- R.forEach((r,i)=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%'));
- O[0].textContent=n;O[1].textContent=m;O[2].textContent='$'+c;
- const h=E?' h':' год';
- $('csn').innerHTML=E?`Right now your team spends <b>${f(T)} h a month</b> on this by hand — that’s <b>$${f(T*c)}</b>. Automation takes over <b>${f(S)} h</b> of it.`
-  :`Зараз ваша команда витрачає <b>${f(T)} год на місяць</b> на цю роботу вручну — це <b>$${f(T*c)}</b>. Автоматизація забере <b>${f(S)} год</b> із них.`;
- $('cb1').textContent=f(T)+h+' · $'+f(T*c);$('cb2').textContent=f(L)+h+' · $'+f(L*c);const W=Math.max(12,Math.min(100,T/Math.max(T,330)*100));$('bn1').style.width=W+'%';$('bn2').style.width=(W*.2)+'%';
- tw($('ch'),S,v=>'+'+f(v)+h);tw($('cm'),S*c,v=>'$'+f(v));tw($('cy'),S*c*12,v=>'$'+f(v))}
-const touch=()=>cc.classList.remove('hint');
-R.forEach(r=>r.addEventListener('input',()=>{touch();[...document.querySelectorAll('#cps .cp')].forEach(b=>b.classList.remove('on'));up()}));
-document.querySelectorAll('#cc .pm').forEach((p,i)=>p.addEventListener('click',e=>{const d=+(e.target.dataset.d||0);if(!d)return;const r=R[i];r.value=Math.min(+r.max,Math.max(+r.min,+r.value+d*+r.step));r.dispatchEvent(new Event('input'))}));
-document.querySelectorAll('#cps .cp').forEach(b=>b.addEventListener('click',()=>{touch();const v=b.dataset.v.split(',');R.forEach((r,i)=>r.value=v[i]);document.querySelectorAll('#cps .cp').forEach(x=>x.classList.toggle('on',x===b));up()}));
-['lu','le'].forEach(i=>{const b=$(i);b&&b.addEventListener('click',()=>setTimeout(up,0))});up()})();
-</script>
 
 <script>
 (()=>{const t=document.querySelector('.hero-tilt'),top=document.getElementById('top');if(!t||!top||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;

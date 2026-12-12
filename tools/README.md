@@ -68,3 +68,7 @@ Effects 1–9 with a toggle panel (button "FX · эффекты", bottom-left; s
 1 assembly on scroll · 2 heading decode · 3 n8n diagram draws itself · 4 rolling numbers · 5 pinned horizontal "Як я працюю" (desktop ≥1000px) ·
 6 card spotlight + tilt · 7 custom cursor · 8 magnetic buttons · 9 drifting glows + scroll progress bar. 5–8 are desktop-only.
 lab.html is noindex. Effects that the owner keeps get moved into index.html/src.html.
+
+## Cursor showcase (12.12.2026)
+`cursors.html` — 14 tiles, one cursor idea each (lens over code rain, reactive rain, glyph trail, distortion, gooey, particles, constellation, DNA, scope, red/blue pill, white rabbit, n8n wire, bullet time, chrome spoon). Standalone, noindex. Preview: `tools/cursors_preview.png`.
+The chosen cursors live in `tools/lab_fx.html` (cursor modes 7/10/11/12 + visitor picker "Курсор", bottom-right).

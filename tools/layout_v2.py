@@ -20,7 +20,7 @@ EN_NUM = {'до 80%': 'up to 80%', '11 год → 30 хв': '11 h → 30 min'}
 CSS = r"""
 <style id="v2css">
 /* --- layout v2: compact hero --- */
-.hero h1{font-size:clamp(21px,2.5vw,30px)!important;line-height:1.18;margin:0 0 14px!important}
+.hero h1{font-size:clamp(14px,1.05vw,17px)!important;line-height:1.45;letter-spacing:.01em;margin:0 0 16px!important;max-width:44em}
 .hero .lead{font-size:15px;max-width:34em}
 .hero .cta{gap:10px;margin-top:18px}
 .hero .cta .btn{padding:10px 18px;font-size:14px}

@@ -24,7 +24,7 @@ body.fx6 .fxs{overflow:hidden}
 .fxsp{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:0;
  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(46,229,157,.14),rgba(34,195,230,.06) 35%,transparent 62%)}
 body.fx6 .fxs:hover>.fxsp{opacity:1}
-body:not(.fx6):not(.fx10):not(.fx11) .fxsp{display:none}
+body:not(.fx6):not(.fx10):not(.fx11):not(.fx12) .fxsp{display:none}
 body.fx6 .fxs.fxt{transition:transform .12s linear,border-color .3s,box-shadow .3s}
 /* 7 — cursor: green dot */
 body.fx7,body.fx7 a,body.fx7 button,body.fx7 [role=button],body.fx10,body.fx10 a,body.fx10 button,body.fx10 [role=button]{cursor:none}
@@ -55,7 +55,7 @@ body.fx10 .fxs.lum{box-shadow:0 0 0 1px rgba(255,248,215,.28),0 18px 60px -24px 
 #fxk2.hov i{transform:scaleX(1.4);animation:none}
 body.fx11 #fxk2.v{opacity:1}
 @keyframes fxcar{55%{opacity:.25}}
-body.fx11,body.fx11 a,body.fx11 button,body.fx11 [role=button]{cursor:none}
+body.fx11,body.fx11 a,body.fx11 button,body.fx11 [role=button],body.fx12,body.fx12 a,body.fx12 button,body.fx12 [role=button]{cursor:none}
 .fxg{position:fixed;left:0;top:0;pointer-events:none;z-index:9998;font:700 13px/1 "IBM Plex Mono",monospace;color:#2ee59d;text-shadow:0 0 8px rgba(46,229,157,.9);animation:fxg var(--t,.9s) linear forwards}
 @keyframes fxg{0%{opacity:.95}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 34px))}}
 .fxscan{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;
@@ -63,12 +63,20 @@ body.fx11,body.fx11 a,body.fx11 button,body.fx11 [role=button]{cursor:none}
  box-shadow:inset 0 0 0 1px rgba(46,229,157,.45),inset 0 0 36px rgba(46,229,157,.14)}
 .fxs.scan>.fxscan{animation:fxpulse .75s cubic-bezier(.3,.7,.4,1) forwards}
 @keyframes fxpulse{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
-body:not(.fx11) .fxscan{display:none}
-body.fx11 .fxs{overflow:hidden}
-body.fx11 .fxs:hover>.fxsp{opacity:1}
+body:not(.fx11):not(.fx12) .fxscan{display:none}
+body.fx11 .fxs,body.fx12 .fxs{overflow:hidden}
+body.fx11 .fxs:hover>.fxsp,body.fx12 .fxs:hover>.fxsp{opacity:1}
 #fxlb{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s;font:700 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;
  color:#2ee59d;padding:6px 9px;border:1px solid rgba(46,229,157,.6);border-radius:6px;background:rgba(7,9,13,.85);box-shadow:0 0 14px -4px #2ee59d;white-space:nowrap}
-body.fx11 #fxlb.v{opacity:1}
+body.fx11 #fxlb.v,body.fx12 #fxlb.v{opacity:1}
+/* 12 — the spoon */
+#fxspn{position:fixed;left:0;top:0;width:60px;height:60px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s}
+body.fx12 #fxspn.v{opacity:1}
+#fxspn svg{position:absolute;inset:0;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65));transition:filter .4s}
+#fxspn .hd{transform-origin:21px 21px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+#fxspn.bend .hd{transform:rotate(38deg)}
+#fxspn.bend svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.65)) drop-shadow(0 0 7px rgba(46,229,157,.75))}
+.fxlt.ns{font:600 12px/1 "IBM Plex Mono",monospace;font-style:normal;color:#c8ffe6;letter-spacing:.06em;text-shadow:0 0 8px rgba(46,229,157,.95),0 0 18px rgba(46,229,157,.6)}
 /* 8 — magnetic buttons (calm) */
 body.fx8 .fxm{transition:translate .65s cubic-bezier(.22,.9,.3,1),transform .2s,box-shadow .2s,color .2s,background .2s}
 /* 9 — scroll progress */
@@ -88,18 +96,22 @@ body:not(.fx9) #fxbar{display:none}
 #fxpl .r button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#eef1f5;border-radius:10px;padding:7px 4px;font:600 12px Manrope,sans-serif;cursor:pointer}
 </style>
 <div id="fxbar"></div><div id="fxcd"><i></i></div><div id="fxk2"><i></i></div><div id="fxlb"></div>
+<div id="fxspn" aria-hidden="true"><svg width="60" height="60" viewBox="0 0 60 60"><defs><linearGradient id="fxsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#b7c1cb"/><stop offset=".65" stop-color="#f1f5f8"/><stop offset="1" stop-color="#86929f"/></linearGradient></defs>
+<g class="hd"><path d="M19.9 22.1 L49 53 A2.8 2.8 0 0 0 53 49 L22.1 19.9 Z" fill="url(#fxsg)" stroke="#5c6875" stroke-width=".6"/><path d="M21 21 L51 51" stroke="rgba(255,255,255,.55)" stroke-width=".7"/></g>
+<ellipse cx="14.5" cy="14.5" rx="10.5" ry="7" transform="rotate(45 14.5 14.5)" fill="url(#fxsg)" stroke="#5c6875" stroke-width=".7"/>
+<ellipse cx="13.2" cy="13.2" rx="6" ry="3.3" transform="rotate(45 13.2 13.2)" fill="rgba(255,255,255,.5)"/></svg></div>
 <div id="fxw" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 60 60" style="transform:scaleX(-1)"><defs><linearGradient id="fxwg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#24160c"/><stop offset=".5" stop-color="#5a3a22"/><stop offset="1" stop-color="#9a7250"/></linearGradient></defs>
 <line x1="7" y1="53" x2="21" y2="39" stroke="url(#fxwg)" stroke-width="6.5" stroke-linecap="round"/><line x1="20" y1="40" x2="52" y2="8" stroke="url(#fxwg)" stroke-width="3.1" stroke-linecap="round"/>
 <line x1="15.5" y1="41.5" x2="18.5" y2="44.5" stroke="#c9a06a" stroke-width="1.3"/><line x1="19.5" y1="37.5" x2="22.5" y2="40.5" stroke="#c9a06a" stroke-width="1.3"/><circle cx="7.5" cy="52.5" r="3.6" fill="#3a2414"/></svg><div class="tip"></div></div>
 <div id="fxp"><div id="fxpl"></div><button id="fxpb" type="button">FX · эффекты</button></div>
 <script>
 (()=>{
-const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка + Люмос',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки'},ORDER=[1,2,3,4,6,11,7,10,8,9];
+const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка + Люмос',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки'},ORDER=[1,2,3,4,6,12,11,10,7,8,9];
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const DESK_ONLY={5:1,6:1,7:1,8:1,10:1,11:1};
+const DESK_ONLY={5:1,6:1,7:1,8:1,10:1,11:1,12:1};
 const ok=n=>!DESK_ONLY[n]||FINE;
 let S={};try{S=JSON.parse(localStorage.getItem('fxlab')||'{}')}catch(e){}
-const CUR=[11,10,7];const curSel=()=>{for(const c of CUR)if(S[c]===true)return c;return S[11]===false&&S[10]===false&&S[7]===false?0:11};
+const CUR=[12,11,10,7];const curSel=()=>{for(const c of CUR)if(S[c]===true)return c;return CUR.every(c=>S[c]===false)?0:12};
 const on=n=>n!==5&&ok(n)&&(CUR.includes(n)?curSel()===n:S[n]!==false);
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const B=document.body,IO=window.IntersectionObserver;
@@ -175,21 +187,22 @@ function pin(){if(!sec||!sec.classList.contains('fxpin'))return;const p=Math.min
 
 /* ---------- 6. spotlight + tilt ---------- */
 const S_SEL='#cg .cd, #wk>article, #exg>article, #tl>div, #home .st';
-function tagS(){if(!on(6)&&!on(10)&&!on(11))return;$$(S_SEL).forEach(el=>{if(el._fxS)return;el._fxS=1;el.classList.add('fxs');if(getComputedStyle(el).position==='static')el.style.position='relative';
+function tagS(){if(!on(6)&&!on(10)&&!on(11)&&!on(12))return;$$(S_SEL).forEach(el=>{if(el._fxS)return;el._fxS=1;el.classList.add('fxs');if(getComputedStyle(el).position==='static')el.style.position='relative';
  const sp=document.createElement('i');sp.className='fxsp';el.prepend(sp);const sc=document.createElement('i');sc.className='fxscan';el.append(sc);
- el.addEventListener('pointermove',e=>{if(!on(6)&&!on(10)&&!on(11))return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ el.addEventListener('pointermove',e=>{if(!on(6)&&!on(10)&&!on(11)&&!on(12))return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
   if(el.classList.contains('fxa')||!on(6))return;const M=el.matches('.st,#tl>div')?6:3.5;el.classList.add('fxt');
   el.style.transform=`perspective(900px) rotateX(${((.5-y)*2*M).toFixed(2)}deg) rotateY(${((x-.5)*2*M).toFixed(2)}deg)`+(el.matches('.cd')?' translateY(-4px)':'')});
  el.addEventListener('pointerleave',()=>{el.classList.remove('fxt');el.style.transform=''})})}
 
 /* ---------- 7 / 10. cursor: dot or magic wand ---------- */
-const cd=$('#fxcd'),wd=$('#fxw'),k2=$('#fxk2'),lb=$('#fxlb');let scEl=null,lastG=0,gx=0,gy=0;
+const cd=$('#fxcd'),wd=$('#fxw'),k2=$('#fxk2'),lb=$('#fxlb'),spn=$('#fxspn');let spEl=null,lastNs=-1e9;
+const KG=['#2ee59d','#c8ffe6','#ffffff','#7dffc4'];let scEl=null,lastG=0,gx=0,gy=0;
 const MG='アイウエオカキクケコサシスセソタチツテト01<>/=*'.split('');
 function glyph(x,y){const g=document.createElement('span');g.className='fxg';g.textContent=rnd(MG);g.style.transform=`translate(${x}px,${y}px)`;g.style.setProperty('--x',x+'px');g.style.setProperty('--y',y+'px');g.style.setProperty('--t',(.7+Math.random()*.5).toFixed(2)+'s');g.addEventListener('animationend',()=>g.remove());B.appendChild(g)}let mx=-100,my=-100,px=-100,vx=0,wr=0,cRun=false,lastK=0,lastKx=0,lastKy=0,litEl=null;
 const KC=['#fffbe6','#fff1a8','#2ee59d','#a8ffd9','#ffd76a'];
-function spark(x,y,n=1,burst=false){for(let i=0;i<n;i++){const k=document.createElement('i');k.className='fxk';const a=burst?Math.random()*6.283:1.2+Math.random()*1.4,r=burst?18+Math.random()*34:8+Math.random()*22;
- k.style.cssText=`transform:translate(${x}px,${y}px);--c:${rnd(KC)};--dx:${(x+Math.cos(a)*r).toFixed(1)}px;--dy:${(y+Math.sin(a)*r+(burst?0:14)).toFixed(1)}px;--t:${(.55+Math.random()*.5).toFixed(2)}s`;
+function spark(x,y,n=1,burst=false,pal=KC){for(let i=0;i<n;i++){const k=document.createElement('i');k.className='fxk';const a=burst?Math.random()*6.283:1.2+Math.random()*1.4,r=burst?18+Math.random()*34:8+Math.random()*22;
+ k.style.cssText=`transform:translate(${x}px,${y}px);--c:${rnd(pal)};--dx:${(x+Math.cos(a)*r).toFixed(1)}px;--dy:${(y+Math.sin(a)*r+(burst?0:14)).toFixed(1)}px;--t:${(.55+Math.random()*.5).toFixed(2)}s`;
  k.addEventListener('animationend',()=>k.remove());B.appendChild(k)}}
 function lumosText(x,y){const t=document.createElement('span');t.className='fxlt';t.textContent='Lumos ✨';t.style.setProperty('--x',(x-58)+'px');t.style.setProperty('--y',(y-22)+'px');t.addEventListener('animationend',()=>t.remove());B.appendChild(t)}
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;const t=e.target.closest?e.target:null;
@@ -202,12 +215,17 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.client
   if(Math.hypot(mx-gx,my-gy)>16&&now-lastG>45){glyph(mx-4,my+6);lastG=now;gx=mx;gy=my}
   const c=t&&t.closest('.fxs');if(c!==scEl){if(scEl)scEl.classList.remove('scan');scEl=c;if(c){void c.offsetWidth;c.classList.add('scan')}}
   const cdl=t&&t.closest('#cg .cd'),en=document.documentElement.lang==='en';lb.textContent=cdl?(en?'▶ RUN · open case':'▶ RUN · відкрити кейс'):(t&&t.closest('.mtx,.hero-tg')?'▶ Telegram':'');lb.classList.toggle('v',!!lb.textContent)}
- if((on(7)||on(10)||on(11))&&!cRun){cRun=true;requestAnimationFrame(cLoop)}},{passive:true});
-document.addEventListener('mouseleave',()=>{cd.classList.remove('v');wd.classList.remove('v');k2.classList.remove('v');lb.classList.remove('v')});
+ if(on(12)){spn.classList.add('v');const now=performance.now();
+  if(Math.hypot(mx-gx,my-gy)>16&&now-lastG>45){glyph(mx-4,my+8);if(Math.random()<.5)spark(mx,my,1,false,KG);lastG=now;gx=mx;gy=my}
+  const c=t&&t.closest('.fxs');if(c!==spEl){if(spEl)spEl.classList.remove('scan');spEl=c;spn.classList.toggle('bend',!!c);
+   if(c){void c.offsetWidth;c.classList.add('scan');spark(mx,my,10,true,KG);if(now-lastNs>4000){lastNs=now;const tt=document.createElement('span');tt.className='fxlt ns';tt.textContent='there is no spoon';tt.style.setProperty('--x',(mx+16)+'px');tt.style.setProperty('--y',(my-22)+'px');tt.addEventListener('animationend',()=>tt.remove());B.appendChild(tt)}}}
+  const cdl=t&&t.closest('#cg .cd'),en=document.documentElement.lang==='en';lb.textContent=cdl?(en?'▶ RUN · open case':'▶ RUN · відкрити кейс'):(t&&t.closest('.mtx,.hero-tg')?'▶ Telegram':'');lb.classList.toggle('v',!!lb.textContent)}
+ if((on(7)||on(10)||on(11)||on(12))&&!cRun){cRun=true;requestAnimationFrame(cLoop)}},{passive:true});
+document.addEventListener('mouseleave',()=>{cd.classList.remove('v');wd.classList.remove('v');k2.classList.remove('v');lb.classList.remove('v');spn.classList.remove('v')});
 function cLoop(){cd.style.transform=`translate3d(${mx}px,${my}px,0)`;vx+=((mx-px)-vx)*.2;px=mx;wr+=((Math.max(-14,Math.min(14,vx*.9)))-wr)*.15;
  wd.style.transformOrigin='7.2px 7.2px';wd.style.transform=`translate3d(${mx-7.2}px,${my-7.2}px,0) rotate(${wr.toFixed(2)}deg)`;
- k2.style.transform=`translate3d(${mx}px,${my}px,0)`;lb.style.transform=`translate3d(${mx+18}px,${my+20}px,0)`;
- if(on(7)||on(10)||on(11))requestAnimationFrame(cLoop);else{cRun=false;cd.classList.remove('v');wd.classList.remove('v');k2.classList.remove('v');lb.classList.remove('v')}}
+ k2.style.transform=`translate3d(${mx}px,${my}px,0)`;lb.style.transform=`translate3d(${mx+22}px,${my+30}px,0)`;spn.style.transformOrigin='7.1px 7.1px';spn.style.transform=`translate3d(${mx-7.1}px,${my-7.1}px,0) rotate(${(wr*.6).toFixed(2)}deg)`;
+ if(on(7)||on(10)||on(11)||on(12))requestAnimationFrame(cLoop);else{cRun=false;cd.classList.remove('v');wd.classList.remove('v');k2.classList.remove('v');lb.classList.remove('v');spn.classList.remove('v')}}
 
 /* ---------- 8. magnetic buttons (one at a time, calm) ---------- */
 const M_SEL='.btn, .lang button, .nl>a, .logo, #fxpb';let magEl=null;
@@ -229,7 +247,7 @@ let sr=0;addEventListener('scroll',()=>{cancelAnimationFrame(sr);sr=requestAnima
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layoutPin,150)});
 function retag(){tagA();tagD();tagN();tagS();layoutPin()}
 if(window.MutationObserver){const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(retag,40)});['wk','exg','cg','tl'].forEach(id=>{const e=document.getElementById(id);e&&mo.observe(e,{childList:true})})}
-function apply(first){for(let n=1;n<=11;n++)B.classList.toggle('fx'+n,on(n));if(!on(10)&&litEl){litEl.classList.remove('lum');litEl=null;wd.classList.remove('lumos')}
+function apply(first){for(let n=1;n<=12;n++)B.classList.toggle('fx'+n,on(n));if(!on(10)&&litEl){litEl.classList.remove('lum');litEl=null;wd.classList.remove('lumos')}
  if(!on(1))offA();if(!on(2))finishDec();if(!on(6))$$('.fxs').forEach(el=>{el.style.transform=''});
  if(!on(8))$$('.fxm').forEach(el=>{el.style.translate='';el.classList.remove('fxm')});
  retag();scroll9();if(on(3)&&(first||!apply.f3))drawFlow();apply.f3=on(3)}
@@ -241,7 +259,7 @@ const save=()=>{try{localStorage.setItem('fxlab',JSON.stringify(S))}catch(e){}};
 pl.addEventListener('change',e=>{const n=+e.target.dataset.n;if(!n)return;if(CUR.includes(n)){CUR.forEach(c=>S[c]=false);if(e.target.checked)S[n]=true}else S[n]=e.target.checked;save();sync();apply()});
 function sync(){$$('input',pl).forEach(i=>{const n=+i.dataset.n;if(!i.disabled)i.checked=on(n)})}
 pl.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;if(a==='re'){save();scrollTo(0,0);location.reload();return}
- for(let n=1;n<=11;n++)S[n]=a==='all';CUR.forEach(c=>S[c]=false);if(a==='all')S[11]=true;save();sync();apply()});
+ for(let n=1;n<=12;n++)S[n]=a==='all';CUR.forEach(c=>S[c]=false);if(a==='all')S[12]=true;save();sync();apply()});
 $('#fxpb').addEventListener('click',()=>{fp.classList.toggle('open');try{localStorage.setItem('fxlabp',fp.classList.contains('open')?'1':'0')}catch(e){}});
 try{if(localStorage.getItem('fxlabp')==='1')fp.classList.add('open')}catch(e){}
 apply(true);

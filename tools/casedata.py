@@ -33,13 +33,13 @@ META = {
 
 # two headline metrics per card (value, label) — same figures as the Notion cards/case images
 CARD = {
- 'ua': {'calls': [('$700', 'економії на місяць'), ('500', 'дзвінків обробляється щодня')],
+ 'ua': {'calls': [('$900', 'економії на місяць'), ('500', 'дзвінків обробляється щодня')],
         'salon': [('50 / день', 'заявок без ручної роботи'), ('100%', 'оброблених заявок')],
         'voice': [('5% → 12%', 'заявок стають продажами'), ('30 с', 'від заявки до дзвінка')],
         'email': [('до 80%', 'звернень без менеджера'), ('100%', 'термінових — одразу менеджеру')],
         'callqa': [('100%', 'дзвінків під контролем'), ('секунди', 'замість годин прослуховування')],
         'sla': [('1 хв', 'на відповідального і дедлайн'), ('11 год → 30 хв', 'відповідь на термінові')]},
- 'en': {'calls': [('$700', 'saved per month'), ('500', 'calls processed every day')],
+ 'en': {'calls': [('$900', 'saved per month'), ('500', 'calls processed every day')],
         'salon': [('50 / day', 'leads with no manual work'), ('100%', 'leads handled')],
         'voice': [('5% → 12%', 'leads turn into sales'), ('30 s', 'from lead to call')],
         'email': [('up to 80%', 'handled without a manager'), ('100%', 'urgent → manager instantly')],
@@ -175,7 +175,7 @@ TXT = {'ua': {
       'Error Trigger · окрема гілка помилок з посиланням на execution'],
   res=['500 дзвінків на день — весь потік замість вибірки зі 100.',
        '100% покриття контролю якості замість ~20%.',
-       '$700 на місяць економії: команду скорочено з 2 до 1 людини.',
+       '$900 на місяць економії: команду скорочено з 2 до 1 людини.',
        '8 год 20 хв аудіо на день без ручного прослуховування.',
        'Звіт за запитом у чаті замість ручного підсумку.'],
   stack=['n8n', 'AssemblyAI', 'OpenRouter', 'Google Sheets', 'AI Agent'],
@@ -310,7 +310,7 @@ TXT = {'ua': {
       'Error Trigger · a separate error branch with a link to the execution'],
   res=['500 calls a day — the whole flow instead of a sample of 100.',
        '100% QA coverage instead of ~20%.',
-       '$700 a month saved: the team went from 2 people to 1.',
+       '$900 a month saved: the team went from 2 people to 1.',
        '8 h 20 min of audio a day with no manual listening.',
        'Reports on request in chat instead of manual summaries.'],
   stack=['n8n', 'AssemblyAI', 'OpenRouter', 'Google Sheets', 'AI Agent'],

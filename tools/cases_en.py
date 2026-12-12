@@ -35,8 +35,8 @@ D = {
 "calls": dict(
  tags=["Call Analytics","Speech-to-Text","AI Agent"],
  steps=[("Calls","500 a day"),("AssemblyAI","transcription"),("AI analysis","sentiment · category"),("Google Sheets","database of all calls"),("AI agent","stats on request")],
- mets=[("500 / day","calls analysed"),("20% → 100%","QA coverage"),("$700","saved per month"),("0 min","on reports: ask the chat")],
- rows=[("Coverage","100 of 500 calls (20%)","100% of the flow"),("Analysis","listening by hand","AI: sentiment and category"),("Storage","notes in a notebook","database in Google Sheets"),("Statistics","“7 negative today”","ask in chat — agent counts"),("QA team","2 people","1 person, −$700 / month")],
+ mets=[("500 / day","calls analysed"),("20% → 100%","QA coverage"),("$900","saved per month"),("0 min","on reports: ask the chat")],
+ rows=[("Coverage","100 of 500 calls (20%)","100% of the flow"),("Analysis","listening by hand","AI: sentiment and category"),("Storage","notes in a notebook","database in Google Sheets"),("Statistics","“7 negative today”","ask in chat — agent counts"),("QA team","2 people","1 person, −$900 / month")],
  main=("Bottom line","Quality control moved from manual spot checks to an automated process: call volume grows — the team doesn't."),
  cov=["🎧 Call Analytics","AssemblyAI","OpenRouter","Google Sheets","AI Agent"]),
 }

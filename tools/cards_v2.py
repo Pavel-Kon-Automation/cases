@@ -9,7 +9,7 @@ UA = [
  ("email", ["Support","AI-аналітик"], [("до 80%","звернень закрито без менеджера"+SUB.format("на реальному потоці звернень"))], "AI-автопілот email-підтримки", (CYAN,PINK)),
  ("sla", ["Support","SLA"], [("1 хв","на пріоритет, власника і дедлайн")], "AI-маршрутизація звернень із SLA-контролем", (CYAN,GREEN)),
  ("callqa", ["Call QA","Telegram"], [("100%","дзвінків оцінено за 8 критеріями")], "AI-контроль якості дзвінків підтримки", (GREEN,PINK)),
- ("calls", ["Analytics","Voice"], [("$700","економії на місяць"),("500","дзвінків обробляється щодня")], "AI-аналітика дзвінків і статистика за запитом", (GREEN,CYAN)),
+ ("calls", ["Analytics","Voice"], [("$900","економії на місяць"),("500","дзвінків обробляється щодня")], "AI-аналітика дзвінків і статистика за запитом", (GREEN,CYAN)),
 ]
 EN = [
  ("voice", ["Voice AI","Lead Gen"], [("5% → 12%","lead-to-deal conversion grew")], "Voice AI Agent for BANT Lead Qualification", (PINK,CYAN)),
@@ -17,7 +17,7 @@ EN = [
  ("email", ["Support","AI Analyst"], [("up to 80%","requests closed without a manager"+SUB.format("on real support traffic"))], "AI Email Support Autopilot", (CYAN,PINK)),
  ("sla", ["Support","SLA"], [("1 min","to priority, owner and deadline")], "AI Ticket Routing with SLA Control", (CYAN,GREEN)),
  ("callqa", ["Call QA","Telegram"], [("100%","of calls scored on 8 criteria")], "AI Quality Control of Support Calls", (GREEN,PINK)),
- ("calls", ["Analytics","Voice"], [("$700","saved per month"),("500","calls processed every day")], "AI Call Analytics with On-Demand Statistics", (GREEN,CYAN)),
+ ("calls", ["Analytics","Voice"], [("$900","saved per month"),("500","calls processed every day")], "AI Call Analytics with On-Demand Statistics", (GREEN,CYAN)),
 ]
 def card(tags, mets, title, c1, c2):
     t = "".join(f'<span style="font-size:22px;font-weight:700;padding:7px 18px;border-radius:99px;background:rgba(34,195,230,.13);color:#5fd6ee">{x}</span>' for x in tags)

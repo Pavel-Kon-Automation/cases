@@ -13,7 +13,7 @@ BENEFITS = [
     ('email', 'до 80%', 'звернень закриваються без менеджера', 'of requests closed without a manager', 'Інтернет-магазин', 'Online store', 'var(--cyan)'),
     ('callqa', '100%', 'дзвінків під контролем замість 2–3%', 'of calls checked instead of 2–3%', 'Служба підтримки', 'Support team', 'var(--green)'),
     ('sla', '11 год → 30 хв', 'відповідь на термінові звернення', 'reply time on urgent requests', 'Інтернет-магазин', 'Online store', 'var(--pink)'),
-    ('calls', '$8 400', 'економії на рік на контролі якості ($700 щомісяця)', 'saved a year on quality control ($700 a month)', 'Продаж тортів', 'Cake company', 'var(--cyan)'),
+    ('calls', '$900', 'економії щомісяця на контролі якості', 'saved every month on quality control', 'Продаж тортів', 'Cake company', 'var(--cyan)'),
 ]
 EN_NUM = {'до 80%': 'up to 80%', '11 год → 30 хв': '11 h → 30 min'}
 

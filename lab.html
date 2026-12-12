@@ -739,6 +739,13 @@ body.fxcn,body.fxcn a,body.fxcn button,body.fxcn [role=button],body.fxcn label{c
 #fxpill i::after{content:"";position:absolute;left:6px;top:2px;width:17px;height:3.5px;border-radius:50%;background:rgba(255,255,255,.85);filter:blur(.6px)}
 #fxpill i::before{content:"";position:absolute;right:6px;bottom:3px;width:4px;height:3px;border-radius:50%;background:rgba(255,255,255,.35)}
 #fxrab{width:38px;height:29px;margin:-27px 0 0 -19px;filter:drop-shadow(0 0 7px rgba(255,255,255,.55))}
+#fxrab>svg{transition:opacity .3s}#fxrab .front{position:absolute;left:-1px;bottom:-3px;opacity:0;transform-origin:50% 100%}
+#fxrab.full>svg:first-child{opacity:0}#fxrab.full .front{opacity:1;animation:fxsit .45s cubic-bezier(.3,1.6,.5,1)}
+#fxrab .bel{transform-origin:20px 40px;animation:fxbr 2.2s ease-in-out infinite}
+#fxrab .eyes{transform-origin:20px 17px;animation:fxbl 3.6s infinite}
+@keyframes fxsit{0%{transform:scale(.6,1.2)}60%{transform:scale(1.12,.9)}100%{transform:scale(1)}}
+@keyframes fxbr{0%,100%{transform:scale(1)}50%{transform:scale(1.07,1.04)}}
+@keyframes fxbl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 #fxrab svg{display:block;transform-origin:50% 90%}
 #fxrdot{width:18px;height:18px;margin:-1px 0 0 -1px;transform-origin:1px 1px;filter:drop-shadow(0 0 4px rgba(255,150,60,.75));transition:opacity .2s,filter .2s}
 #fxrdot svg{display:block}
@@ -915,7 +922,7 @@ const RABBIT='<svg viewBox="0 0 40 30" width="38" height="29"><g fill="#fff"><el
 const cv=document.createElement('canvas');cv.id='fxcv';B.appendChild(cv);const CX=cv.getContext('2d');let CW=0,CH=0;
 function cvFit(){const d=Math.min(devicePixelRatio||1,2);CW=innerWidth;CH=innerHeight;cv.width=CW*d;cv.height=CH*d;CX.setTransform(d,0,0,d,0,0);for(const k in ST)if(INITC[k]&&+k!==30&&+k!==31)INITC[k]()}
 const pill=document.createElement('div');pill.id='fxpill';pill.innerHTML='<i class="pb"></i><i class="pr"></i>';B.appendChild(pill);
-const rab=document.createElement('div');rab.id='fxrab';rab.innerHTML=RABBIT;B.appendChild(rab);const rsvg=rab.firstChild;
+const rab=document.createElement('div');rab.id='fxrab';rab.innerHTML=RABBIT+'<svg class="front" viewBox="0 0 40 42" width="40" height="42"><g class="ears"><ellipse cx="14" cy="8" rx="3.2" ry="8" fill="#fff" transform="rotate(-10 14 8)"/><ellipse cx="26" cy="8" rx="3.2" ry="8" fill="#fff" transform="rotate(10 26 8)"/><ellipse cx="14" cy="8.5" rx="1.4" ry="5.6" fill="#ffc6d8" transform="rotate(-10 14 8.5)"/><ellipse cx="26" cy="8.5" rx="1.4" ry="5.6" fill="#ffc6d8" transform="rotate(10 26 8.5)"/></g><g class="bel"><ellipse cx="20" cy="31" rx="12.5" ry="10" fill="#fff"/><ellipse cx="20" cy="32.5" rx="7.5" ry="6.6" fill="#ffeef4"/></g><ellipse cx="12.5" cy="40.5" rx="4.4" ry="1.8" fill="#fff"/><ellipse cx="27.5" cy="40.5" rx="4.4" ry="1.8" fill="#fff"/><circle cx="20" cy="18" r="8.2" fill="#fff"/><g class="eyes"><circle cx="17" cy="17" r="1.25" fill="#ff2e7e"/><circle cx="23" cy="17" r="1.25" fill="#ff2e7e"/></g><circle cx="20" cy="20.4" r=".95" fill="#ff9bb8"/><path d="M18.6 22q1.4 1.1 2.8 0" stroke="#e0a2b6" stroke-width=".7" fill="none"/><ellipse cx="15.6" cy="20.8" rx="1.6" ry=".9" fill="#ffd0de" opacity=".8"/><ellipse cx="24.4" cy="20.8" rx="1.6" ry=".9" fill="#ffd0de" opacity=".8"/><ellipse cx="16.2" cy="27" rx="2.2" ry="1.6" fill="#fff" stroke="#eef1f5" stroke-width=".4"/><ellipse cx="23.8" cy="27" rx="2.2" ry="1.6" fill="#fff" stroke="#eef1f5" stroke-width=".4"/></svg>';B.appendChild(rab);const rsvg=rab.firstChild;
 const rdot=document.createElement('div');rdot.id='fxrdot';rdot.innerHTML='<svg viewBox="0 0 20 20" width="18" height="18"><defs><linearGradient id="fxcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs><path d="M1.5 1.5 L14.5 8.6 Q17.6 11.4 15.2 14.2 Q12.6 17.4 9 14.6 Z" fill="url(#fxcg)"/><path d="M6 5.2l2.2 .9M8.4 8.3l2.4 .5M10.6 11.4l2.1-.2" stroke="#c64a00" stroke-width=".9" stroke-linecap="round"/><path d="M15.4 14.4l3.6-1.6M15.6 15l2.6 3.2M14.9 15.4l-.6 3.8" stroke="#2ee59d" stroke-width="1.7" stroke-linecap="round"/></svg>';B.appendChild(rdot);
 const LZ=document.createElement('div');LZ.id='fxlz';B.appendChild(LZ);const LS=LZ.attachShadow({mode:'open'});let lzWrap=null,lzDirty=true,lzAt=0;
 const LZ_SKIP='script,style,link,canvas,#fxlz,#fxcv,#fxp,#cpk,#fxbar,#fxcd,#fxk2,#fxlb,#fxw,#fxpill,#fxrab,#fxrdot,.fxk,.fxlt,.fxg';
@@ -987,15 +994,15 @@ const DRAWC={
   rab.classList.toggle('v',Q.in);rdot.classList.toggle('v',Q.in);if(!Q.in)return;
   if(s.rx<-50){s.rx=Q.x;s.ry=Q.y}const dx=Q.x-s.rx;if(Math.abs(dx)>3)s.f=dx>0?1:-1;s.rx+=(Q.x-s.rx)*.06;s.ry+=(Q.y-s.ry)*.06;
   const far=Math.hypot(Q.x-s.rx,Q.y-s.ry);if(far>8)s.ph+=.2;else s.ph=Math.round(s.ph/Math.PI)*Math.PI;const hop=far>8?Math.abs(Math.sin(s.ph))*Math.min(10,far/4):0,tilt=far>8?Math.cos(s.ph)*-10:0;
-  const eat=far<=9;let ch=0;
-  if(eat){s.bite=Math.min(.55,s.bite+.0035);ch=Math.sin(now/65);
+  const eat=far<=9,full=eat&&s.bite>=1;let ch=0;rab.classList.toggle('full',full);
+  if(eat&&!full){s.bite=Math.min(1,s.bite+.006);ch=Math.sin(now/65);
    if(now-(s.lc||0)>120){s.lc=now;for(let i=0;i<2;i++)s.P.push({x:Q.x+R(4,10),y:Q.y+R(4,10),vx:R(-1.2,1.2),vy:R(-1.6,-.4),a:1,c:rnd(['#ffb347','#ff8c1a','#ff6a00']),r:R(.8,1.5)})}}
-  else s.bite=Math.max(0,s.bite-.02);
+  else if(!eat)s.bite=Math.max(0,s.bite-.02);
   CX.font='700 12px Manrope,system-ui,sans-serif';CX.textAlign='center';
   for(let i=s.T.length-1;i>=0;i--){const q=s.T[i];q.y-=.5;q.x+=Math.sin(q.y/9)*.3;q.a-=.016;if(q.a<=0){s.T.splice(i,1);continue}CX.globalAlpha=q.a;CX.fillStyle='#ffe29a';CX.shadowColor='#ff9a3c';CX.shadowBlur=8;CX.fillText(q.t,q.x,q.y)}CX.globalAlpha=1;CX.shadowBlur=0;
   rab.style.transform=`translate3d(${s.rx+(s.f>0?-10:22)}px,${s.ry+19-hop}px,0) scaleX(${s.f})`;
-  rsvg.style.transform=eat?`rotate(${(ch*6).toFixed(1)}deg) translateY(${(-Math.abs(ch)*1.8).toFixed(1)}px)`:`rotate(${tilt.toFixed(1)}deg)`;
-  rdot.style.transform=`translate3d(${Q.x}px,${Q.y}px,0) scale(${(1-s.bite).toFixed(3)})`;rdot.classList.toggle('hot',!!(hotB()||hotC()))},
+  rsvg.style.transform=eat&&!full?`rotate(${(ch*6).toFixed(1)}deg) translateY(${(-Math.abs(ch)*1.8).toFixed(1)}px)`:`rotate(${tilt.toFixed(1)}deg)`;
+  rdot.style.transform=`translate3d(${Q.x}px,${Q.y}px,0) scale(${Math.max(0,1-s.bite).toFixed(3)})`;rdot.classList.toggle('hot',!!(hotB()||hotC()))},
  32:()=>{const s=ST[32],now=performance.now(),N=s.N,b=hotB(),card=hotC();let on2=false,Hd={x:Q.in?Q.x:N[0].x+50,y:Q.in?Q.y:N[0].y},br=null;
   if(b&&Q.in){br=b.getBoundingClientRect();if(br.width<420&&br.height<120){on2=true;Hd={x:br.left-2,y:br.top+br.height/2}}}
   let prev=Hd;N.forEach(n=>{const dx=n.x-prev.x,dy=n.y-prev.y,d=Math.hypot(dx,dy)||1,tx=prev.x+dx/d*52,ty=prev.y+dy/d*52;n.x+=(tx-n.x)*.14;n.y+=(ty-n.y)*.14;prev=n});

@@ -8,12 +8,12 @@ import re
 
 BENEFITS = [
     # case key, number, UA label, EN label, UA case, EN case, colour
-    ('salon', '0', 'втрачених заявок з реклами', 'leads lost from ads', 'Салон краси', 'Beauty salon', 'var(--pink)'),
-    ('voice', '5% → 12%', 'заявок стають продажами', 'of leads become sales', 'Магазин ноутбуків', 'Laptop store', 'var(--green)'),
+    ('salon', '100%', 'заявок з реклами оброблено — жодна не загубилась', 'of ad leads handled — not one lost', 'Салон краси', 'Beauty salon', 'var(--pink)'),
+    ('voice', '+140%', 'продажів із тих самих заявок: конверсія 5% → 12%', 'more sales from the same leads: conversion 5% → 12%', 'Магазин ноутбуків', 'Laptop store', 'var(--green)'),
     ('email', 'до 80%', 'звернень закриваються без менеджера', 'of requests closed without a manager', 'Інтернет-магазин', 'Online store', 'var(--cyan)'),
     ('callqa', '100%', 'дзвінків під контролем замість 2–3%', 'of calls checked instead of 2–3%', 'Служба підтримки', 'Support team', 'var(--green)'),
     ('sla', '11 год → 30 хв', 'відповідь на термінові звернення', 'reply time on urgent requests', 'Інтернет-магазин', 'Online store', 'var(--pink)'),
-    ('calls', '$700', 'економії щомісяця на контролі якості', 'saved every month on quality control', 'Продаж тортів', 'Cake company', 'var(--cyan)'),
+    ('calls', '$8 400', 'економії на рік на контролі якості ($700 щомісяця)', 'saved a year on quality control ($700 a month)', 'Продаж тортів', 'Cake company', 'var(--cyan)'),
 ]
 EN_NUM = {'до 80%': 'up to 80%', '11 год → 30 хв': '11 h → 30 min'}
 
@@ -26,7 +26,7 @@ CSS = r"""
 .hero .cta .btn{padding:10px 18px;font-size:14px}
 .hero>div:first-child{justify-content:center}
 .hero-right{gap:12px!important}
-.hero-avatar-frame{width:215px!important;height:215px;align-self:flex-end;border-radius:50%!important;animation:none!important}
+.hero-avatar-frame{width:var(--av,400px)!important;height:var(--av,400px);align-self:flex-end;border-radius:50%!important;animation:none!important}
 .hero-avatar-frame::before{display:none}
 .hero-tilt,.hero-tg,.hero-tilt::after{border-radius:50%!important}
 .hero-avatar{aspect-ratio:1!important;border-radius:50%!important;object-position:50% 20%!important;box-shadow:0 0 0 2px rgba(46,229,157,.55),0 0 22px -4px rgba(46,229,157,.6),0 10px 24px -10px rgba(0,0,0,.7)!important}
@@ -34,8 +34,11 @@ CSS = r"""
 #benefits{padding-top:clamp(22px,3vw,40px)}
 #top .hero{grid-template-columns:minmax(0,1fr)!important;position:relative}
 #top .hero-right{position:absolute;right:0;top:0}
-#top .hero>div:first-child{padding-right:250px}
-@media(max-width:860px){#top .hero>div:first-child{padding-right:0}.hero-avatar-frame{width:96px!important;height:96px}.hero .who{padding-right:106px;min-height:96px}}
+#top .hero>div:first-child{padding-right:calc(var(--av,400px) + 40px)}
+#top{--av:400px}#benefits .sh{margin-bottom:72px}#benefits .sh{flex-direction:column;align-items:flex-start;padding-right:calc(var(--av,400px) + 40px)}
+@media(max-width:1280px){#top{--av:320px}#benefits .sh{padding-right:360px;margin-bottom:40px}}
+@media(max-width:1060px){#top{--av:250px}#benefits .sh{padding-right:290px;margin-bottom:32px}}
+@media(max-width:860px){#benefits .sh{padding-right:0}#top .hero>div:first-child{padding-right:0}.hero-avatar-frame{width:96px!important;height:96px}.hero .who{padding-right:106px;min-height:96px}}
 /* --- benefits --- */
 .bn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .bn>a{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 22px 18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));text-decoration:none;color:var(--ink);transition:border-color .3s,transform .3s}

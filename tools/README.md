@@ -102,3 +102,6 @@ An original magic wisp (not a film/book character): a glowing silver-violet core
 
 ## Removed (15.12.2026)
 Effect 40 «contact hyperspace» (full-screen space warp with «Готові позбутися рутини?» when hovering the contact card) was removed from lab_fx.html, index.html and tools/src.html. Careful: the canvas-cursor CSS (#fxcv, #fxpill, #fxrab, …) sits right after its CSS — keep it.
+
+## Cursors on the live site (15.12.2026)
+Default cursor is now 11 «Термінал» (on the site and in LAB). Picker order: Термінал, Морок, Кролик, Павутина, Паличка, Комета, Зірка, then Желе, Таблетка, Змійка, n8n, Фонтан, Куля, Звичайний. «Морок» is on the live site too; its ribbons now settle down slowly when the cursor stops. The site FX block is again generated from tools/lab_fx.html with `python3 tools/make_site_fx.py` (then `make_lab.py`) — no hand edits in index.html/src.html FX blocks any more.

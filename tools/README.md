@@ -105,3 +105,7 @@ Effect 40 «contact hyperspace» (full-screen space warp with «Готові п�
 
 ## Cursors on the live site (15.12.2026)
 Default cursor is now 11 «Термінал» (on the site and in LAB). Picker order: Термінал, Морок, Кролик, Павутина, Паличка, Комета, Зірка, then Желе, Таблетка, Змійка, n8n, Фонтан, Куля, Звичайний. «Морок» is on the live site too; its ribbons now settle down slowly when the cursor stops. The site FX block is again generated from tools/lab_fx.html with `python3 tools/make_site_fx.py` (then `make_lab.py`) — no hand edits in index.html/src.html FX blocks any more.
+
+## Fixes (15.12.2026)
+- While any custom cursor is on (body .fx7/.fx10/.fx11/.fx12/.fxcn) the system cursor is hidden on every element (`cursor:none!important`) — the steps cards had `cursor:pointer` and showed the hand on top of the custom cursor.
+- «Як я працюю»: while a step is opened by hover, its «Деталі» button fades out (the hover already is the details); when the card is pinned open the «Згорнути» button stays.

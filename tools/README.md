@@ -93,3 +93,6 @@ Steps are compact cards (number, "Крок N / 5", title, button "Деталі"/
 
 ## Cursor 35 «Зірка» (default, 14.12.2026)
 Canvas cursor: a warm glowing star point with slowly turning glints, a short golden trail and falling twinkling sparks (like the wand); hovering a card lights it with a warm spotlight and gold edge (`.zrk`), entering a card or button and clicking throw a burst of sparks. It is first in the picker and is the default in lab_fx.html, index.html and tools/src.html (visitors who picked another cursor keep their choice). Note: index.html/src.html carry their own FX block (default and storage key differ from lab_fx), so cursor changes are patched into all three files.
+
+## «Ключова експертиза» compact (14.12.2026)
+Cards show only icon, title, БУЛО and СТАЛО (the description e[2] stays in WX data but is not rendered — it repeated «Як я працюю» and the cases). Texts e[3]/e[4] shortened; cards 4–5 keep the fuller СТАЛО (they stretch to the animation height). Voice agents: "автодзвінок новому клієнту через 30 секунд після заявки. З тих самих заявок купують у 2,4 раза більше." Desktop: 3 columns, the before/after animation is the 6th tile; 2 columns ≤1000px, 1 column ≤760px.

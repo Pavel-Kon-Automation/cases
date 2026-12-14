@@ -96,3 +96,6 @@ Canvas cursor: a warm glowing star point with slowly turning glints, a short gol
 
 ## «Ключова експертиза» compact (14.12.2026)
 Cards show only icon, title, БУЛО and СТАЛО (the description e[2] stays in WX data but is not rendered — it repeated «Як я працюю» and the cases). Texts e[3]/e[4] shortened; cards 4–5 keep the fuller СТАЛО (they stretch to the animation height). Voice agents: "автодзвінок новому клієнту через 30 секунд після заявки. З тих самих заявок купують у 2,4 раза більше." Desktop: 3 columns, the before/after animation is the 6th tile; 2 columns ≤1000px, 1 column ≤760px.
+
+## LAB cursor 36 «Морок» (15.12.2026, LAB only)
+Dark obsidian arrowhead with a violet rim; black mist with a faint violet haze trails behind it and curls (pre-rendered smoke sprites on the cursor canvas). Hovering a card darkens it with a violet edge (`.mrk`); a click pushes the mist away, throws a ring of puffs and a fading violet ring, the arrowhead briefly shrinks. Picker entry «Морок» / «Mist» (after «Зірка»). Only in tools/lab_fx.html → lab.html, not on the main site yet.

@@ -110,3 +110,4 @@ Default cursor is now 11 «Термінал» (on the site and in LAB). Picker o
 - While any custom cursor is on (body .fx7/.fx10/.fx11/.fx12/.fxcn) the system cursor is hidden on every element (`cursor:none!important`) — the steps cards had `cursor:pointer` and showed the hand on top of the custom cursor.
 - «Як я працюю»: while a step is opened by hover, its «Деталі» button fades out (the hover already is the details); when the card is pinned open the «Згорнути» button stays.
 - Custom cursor layers (#fxcv, DOM cursors, sparks) now sit above the cursor picker and FX panel (z-index 10001–10002 vs 10000), so the cursor stays visible while choosing a cursor.
+- «Змінити курсор» button glows on hover / while the picker is open; the '▶ RUN · відкрити кейс' / '▶ Telegram' tag next to the cursor is switched off (#fxlb hidden).

@@ -833,6 +833,11 @@ body:not(.fx9) #fxbar{display:none}
 #cpk{position:fixed;right:16px;bottom:16px;z-index:10000;font:600 12px/1.2 Manrope,sans-serif;color:#eef1f5}
 #cpkb{display:flex;align-items:center;gap:8px;border:1px solid rgba(46,229,157,.45);background:rgba(7,9,13,.85);color:#2ee59d;border-radius:99px;padding:8px 14px;font:700 12px Manrope,sans-serif;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 0 18px -8px #2ee59d}
 #cpkb svg{width:16px;height:16px}
+#cpkb{transition:box-shadow .25s,background .25s,border-color .25s,color .25s,transform .25s}
+#cpkb:hover,#cpkb:focus-visible,#cpkb[aria-expanded=true]{border-color:#2ee59d;background:rgba(46,229,157,.12);color:#c8ffe6;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(46,229,157,.55),0 0 22px rgba(46,229,157,.45),0 0 44px -6px rgba(46,229,157,.35)}
+#cpkb:hover svg{filter:drop-shadow(0 0 4px #2ee59d)}
+/* no '▶ RUN · відкрити кейс' / '▶ Telegram' tag next to the cursor */
+#fxlb{display:none!important}
 #cpkl{position:absolute;right:0;bottom:calc(100% + 10px);display:grid;grid-template-columns:repeat(5,66px);gap:8px;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(10,13,19,.94);backdrop-filter:blur(12px);box-shadow:0 20px 60px -20px #000;
  opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}
 #cpk.open #cpkl{opacity:1;transform:none;pointer-events:auto}

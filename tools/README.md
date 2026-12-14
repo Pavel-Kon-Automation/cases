@@ -57,10 +57,13 @@ Both GIFs are rendered from the site code: `python3 tools/widgets/make_widgets.p
 `index.html` and `tools/src.html` carry the Open Graph / Twitter meta tags pointing to `https://pavel-kon-automation.github.io/cases/og.png`.
 Telegram caches previews: after changing og.png, refresh it with @WebpageBot.
 
-## Matrix rain on hover (12.12.2026)
-`tools/mtxrain.html` (canvas + CSS + JS) is pasted before `</body>` in `index.html` and `tools/src.html`.
-Hovering the "The Routine has you…" signature (`.mtx`) fades in falling green glyphs over the whole screen (0.7 s); leaving fades them out (1.8 s).
-Desktop only (hover + fine pointer), off with prefers-reduced-motion. The signature itself links to Telegram (green frame on hover).
+## Footer monitor + Matrix rain (14.12.2026)
+The footer signature sits in a small black CRT "monitor" (`.egg .mon`, scanlines, small stand), lines type in one by one:
+"The Routine has you... / Follow the automation... / Escape the routine". Line images are 508×53 WebP on a 1040-unit grid
+(Courier Prime Bold 68.23px, x0 27, advance 40.938; line 2 re-rendered on 14.12 with the same glow as the original lines).
+Rain (`tools/mtxrain.html`) is a canvas inside `.egg` only, behind the monitor, faded at the edges: ~3 s once after typing ends
+(also on phones) and again on hover over the monitor (desktop), then fades out by itself. Off with prefers-reduced-motion.
+The monitor links to Telegram. The old full-screen hover rain was removed.
 
 ## LAB page with experimental effects (12.12.2026)
 `lab.html` = `index.html` + `tools/lab_fx.html`, built by `python3 tools/make_lab.py` (rebuild after every change to index.html).

@@ -111,3 +111,4 @@ Default cursor is now 11 «Термінал» (on the site and in LAB). Picker o
 - «Як я працюю»: while a step is opened by hover, its «Деталі» button fades out (the hover already is the details); when the card is pinned open the «Згорнути» button stays.
 - Custom cursor layers (#fxcv, DOM cursors, sparks) now sit above the cursor picker and FX panel (z-index 10001–10002 vs 10000), so the cursor stays visible while choosing a cursor.
 - «Змінити курсор» button glows on hover / while the picker is open; the '▶ RUN · відкрити кейс' / '▶ Telegram' tag next to the cursor is switched off (#fxlb hidden).
+- Avatar (15.12.2026): far away it softly looks toward the pointer (3°); within ~300 px of it, it turns to the pointer more (up to +6°); on the avatar it tilts after the pointer (up to 8°, scale 1.02). The script is the `.hero-tilt` / `#top` one in index.html and tools/src.html (synced).

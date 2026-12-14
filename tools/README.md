@@ -87,3 +87,9 @@ The approved cursors from cursors.html (lens 21, jelly 25, fountain 26, constell
 
 ## Layout v2 (live since 12 Dec 2026)
 `tools/layout_v2.py` (compact hero, round avatar, «Що ви отримуєте» benefits, Work first) was applied once to index.html and tools/src.html; make_lab.py no longer runs it. The email + SLA cases are merged into `support` (tools/case_support.py): when rebuilding the case JSON with casedata.py, pass it through `case_support.merge()`.
+
+## «Як я працюю» compact steps (14.12.2026)
+Steps are compact cards (number, "Крок N / 5", title, button "Деталі"/"Details"); the text opens on hover (desktop) and the button pins it open ("Згорнути"/"Collapse") or closes it; a click anywhere on the card does the same. On desktop the 5 steps sit in the left column and fill the height of the cycle animation, which stays sticky on the right; on phones the animation goes under the steps. Code: `wkR` template + `#wk` CSS + a small click script before `#expertise` (index.html and tools/src.html).
+
+## Cursor 35 «Зірка» (default, 14.12.2026)
+Canvas cursor: a warm glowing star point with slowly turning glints, a short golden trail and falling twinkling sparks (like the wand); hovering a card lights it with a warm spotlight and gold edge (`.zrk`), entering a card or button and clicking throw a burst of sparks. It is first in the picker and is the default in lab_fx.html, index.html and tools/src.html (visitors who picked another cursor keep their choice). Note: index.html/src.html carry their own FX block (default and storage key differ from lab_fx), so cursor changes are patched into all three files.

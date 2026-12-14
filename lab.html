@@ -795,6 +795,9 @@ body.fxcn .fxs.cmt{box-shadow:0 0 0 1px rgba(205,235,255,.45),0 18px 60px -22px 
 #fxcv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
 body.fxcn,body.fxcn a,body.fxcn button,body.fxcn [role=button],body.fxcn label{cursor:none}
 body:is(.fx7,.fx10,.fx11,.fx12,.fxcn),body:is(.fx7,.fx10,.fx11,.fx12,.fxcn) *{cursor:none!important}
+/* the custom cursor and its trails draw above the cursor picker and the FX panel (z 10000) */
+#fxcv,.fxg,.fxk,.fxlt{z-index:10001!important}
+#fxcd,#fxw,#fxk2,#fxspn,#fxpill,#fxrab,#fxrdot,#fxlb,#fxlz{z-index:10002!important}
 #fxpill,#fxrab,#fxrdot{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s}
 #fxpill.v,#fxrab.v,#fxrdot.v{opacity:1}
 #fxpill{width:34px;height:15px;margin:-7.5px 0 0 -17px}

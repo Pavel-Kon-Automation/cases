@@ -144,7 +144,7 @@ CALC = r"""<section class="band" id="calc">
           <div class="m"><b id="cm">$792</b><span data-en="saved a month">економії на місяць</span></div>
           <div class="y"><b id="cy">$9 504</b><span data-en="saved a year">економії на рік</span></div>
         </div>
-        <a class="btn p" href="https://t.me/helloiampasha" data-en="I want this for my business →">Хочу так у своєму бізнесі →</a>
+        <a class="btn p" href="https://t.me/hi_write_to_me" data-en="I want this for my business →">Хочу так у своєму бізнесі →</a>
       </div>
       <p class="fine" data-en="Estimate: 22 working days a month, automation takes over about 80% of the routine. I’ll give the exact figure for your process after a short call.">Оцінка: 22 робочі дні на місяць, автоматизація забирає близько 80% рутини. Точну цифру для вашого процесу назву після короткої розмови.</p>
     </div>

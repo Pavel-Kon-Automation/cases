@@ -54,7 +54,7 @@ h1{font:700 24px/1.2 Unbounded,system-ui,sans-serif;margin-bottom:6px}
 <div class="grid" id="g">
  <div class="t" data-mode="7" data-word="KNOCK
 KNOCK"><b>A</b><span>KNOCK KNOCK · две строки</span><p>Вариант 4.2. Слово только из символов, которые падают и меняются, без заливки и сглаживания. Буквы собраны по сетке, как на матричном табло.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
- <div class="t" data-mode="7" data-word="KNOCK KNOCK"><b>B</b><span>KNOCK KNOCK · в одну строку</span><p>То же, но одной строкой, как фраза из фильма. Чтобы влезло по ширине, буквы уже и выше.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+ <div class="t" data-mode="7" data-word="KNOCK KNOCK"><b>B</b><span>KNOCK KNOCK · в одну строку</span><p>То же, но одной строкой, как фраза из фильма. Буквы узкие и компактные.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
 </div>
 <script>
 (()=>{
@@ -106,10 +106,10 @@ function Rain(mon,mode,WD){
    const lw=l=>[...l].reduce((w,ch,n)=>w+(ch===' '?SP:LW)+(n?1:0),0);if(Math.max(...LN2.map(lw))>cols-8){LW=4;SP=2}
    const FX=LW===4?F4:FT,mw=Math.max(...LN2.map(lw));
    const pw=Math.max(1,Math.floor((cols-1)/mw)),ph=Math.max(1,Math.floor((rows-1-(LN2.length-1)*2)/(7*LN2.length)));
-   const th=LN2.length*7*ph+(LN2.length-1)*2,r0=Math.floor((rows-th)/2);cov.fill(0);
-   LN2.forEach((l,n)=>{let c0=Math.floor((cols-lw(l)*pw)/2);const rr=r0+n*(7*ph+2);
+   const ph2=LW===4?Math.max(1,Math.floor(ph/2)):ph;const th=LN2.length*7*ph2+(LN2.length-1)*2,r0=Math.floor((rows-th)/2);cov.fill(0);
+   LN2.forEach((l,n)=>{let c0=Math.floor((cols-lw(l)*pw)/2);const rr=r0+n*(7*ph2+2);
     [...l].forEach((ch,j)=>{if(j)c0+=pw;const f=FX[ch];if(f)for(let y=0;y<7;y++)for(let xx=0;xx<LW;xx++)if(f[y][xx]==='X')
-     for(let a=0;a<ph;a++)for(let b=0;b<pw;b++){const R=rr+y*ph+a,K=c0+xx*pw+b;if(R>=0&&R<rows&&K>=0&&K<cols)cov[R*cols+K]=1}
+     for(let a=0;a<ph2;a++)for(let b=0;b<pw;b++){const R=rr+y*ph2+a,K=c0+xx*pw+b;if(R>=0&&R<rows&&K>=0&&K<cols)cov[R*cols+K]=1}
      c0+=(ch===' '?SP:LW)*pw})});
   }
   lit=new Float32Array(rows*cols);inN=0;for(let i=0;i<cov.length;i++)if(cov[i]>(mode===7?.3:.42))inN++;

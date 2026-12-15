@@ -118,3 +118,4 @@ Default cursor is now 11 «Термінал» (on the site and in LAB). Picker o
 On hover over the footer monitor the typed text fades out and a rain canvas plays **inside the screen only**; the word (TELEGRAM / ТЕЛЕГРАМ, Oswald 700)
 shows through the rain. Three variants: 1 silhouette (word cut from a dense bright glyph layer + glow), 2 reveal (cells light up when a drop passes and stay lit),
 3 reveal with light and shadow (emboss from the blurred mask). `?demo=1` runs all three. The chosen one goes into index.html / src.html.
+Update 15.12: variants 1 and 3 dropped. Page now shows 2 (reference), 4 "Matrix" (2 + dense dark glyph field over the whole screen, 2 streams per column; the word is lit from the bottom-right with a moving glint, glyphs change faster in the light) and 5 (same, bigger and darker background glyphs 8×10, word cells 5×6).

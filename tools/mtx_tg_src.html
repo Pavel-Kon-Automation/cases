@@ -49,13 +49,12 @@ h1{font:700 24px/1.2 Unbounded,system-ui,sans-serif;margin-bottom:6px}
 </head>
 <body>
 <h1>Матрица в мониторе — тест</h1>
-<p class="sub">Наведи курсор на экранчик: текст гаснет, внутри экрана идёт дождь из символов, и из него проступает слово. За пределами экрана дождя нет. Монитор — тот же, что внизу сайта, в реальном размере. На телефоне — кнопка «▶ показать».</p>
-<div class="bar" id="word"><button data-w="TELEGRAM" class="on">TELEGRAM</button><button data-w="ТЕЛЕГРАМ">ТЕЛЕГРАМ</button></div>
+<p class="sub">Наведи курсор на экранчик: текст гаснет, внутри экрана идёт дождь из символов, и из него проступает «KNOCK KNOCK» — продолжение фразы из фильма после «Follow the white rabbit». За пределами экрана дождя нет. Монитор — тот же, что внизу сайта, в реальном размере. На телефоне — кнопка «▶ показать».</p>
 <div class="bar" id="sz"><button data-b="0" class="on">Реальный размер</button><button data-b="1">Крупно ×2</button></div>
 <div class="grid" id="g">
- <div class="t" data-mode="4"><b>4</b><span>Матрица (как было)</span><p>Второй вариант, но весь экран плотно забит тёмными символами, по столбцам бегут потоки. Слово светлее, с бликом справа снизу; в блике символы меняются быстрее.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
- <div class="t" data-mode="6"><b>4.1</b><span>Слабый блик</span><p>Как 4, но блик и подсветка справа снизу намного слабее, само слово ярче, символы в слове меняются заметно быстрее.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
- <div class="t" data-mode="7"><b>4.2</b><span>Без блика</span><p>Как 4, но блика нет совсем: слово ровно яркое, символы в нём быстро меняются по всей площади.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+ <div class="t" data-mode="7" data-word="KNOCK
+KNOCK"><b>A</b><span>KNOCK KNOCK · две строки</span><p>Вариант 4.2. Слово в две строки — буквы крупнее, читается легче.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+ <div class="t" data-mode="7" data-word="KNOCK KNOCK"><b>B</b><span>KNOCK KNOCK · одна строка</span><p>Вариант 4.2. Одной строкой — как фраза из фильма, но буквы ниже.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
 </div>
 <script>
 (()=>{
@@ -64,10 +63,10 @@ const rc=()=>G[Math.random()*G.length|0];
 let WORD='TELEGRAM';
 const fontReady=document.fonts?document.fonts.load('700 60px Oswald',WORD+'ТЕЛЕГРАМ').catch(()=>{}):Promise.resolve();
 
-function Rain(mon,mode){
+function Rain(mon,mode,WD){
  const c=document.createElement('canvas');c.className='scr';c.setAttribute('aria-hidden','true');mon.prepend(c);
  const x=c.getContext('2d');
- const CW=5, CH=6;          // cell size, css px
+ const CW=mode===7?4:5, CH=mode===7?5:6;          // cell size, css px
  let W,H,d,cols,rows,drops,g,cov,shade,lit,mask,maskS,glow,lay,lx,inN,BW,BH,bcols,brows,bd,bg,bb,lightG,run=false,on=false,last=0,stopT=0,t0=0;
 
  function build(){
@@ -79,13 +78,13 @@ function Rain(mon,mode){
   g=Array.from({length:rows*cols},rc);
   // word mask (smooth, at device resolution)
   mask=document.createElement('canvas');mask.width=W*d;mask.height=H*d;const m=mask.getContext('2d');m.setTransform(d,0,0,d,0,0);
-  let fs=100;m.font=`700 ${fs}px Oswald,"Arial Narrow",Impact,sans-serif`;
-  try{m.letterSpacing='0.02em'}catch(e){}
-  let mt=m.measureText(WORD),tw=mt.width,th=mt.actualBoundingBoxAscent+mt.actualBoundingBoxDescent;
-  fs=fs*Math.min(W*.9/tw,H*.68/th);m.font=`700 ${fs}px Oswald,"Arial Narrow",Impact,sans-serif`;
-  mt=m.measureText(WORD);tw=mt.width;th=mt.actualBoundingBoxAscent+mt.actualBoundingBoxDescent;
-  m.fillStyle='#fff';m.textBaseline='alphabetic';
-  m.fillText(WORD,(W-tw)/2,(H-th)/2+mt.actualBoundingBoxAscent);
+  const LN=(WD||WORD).split('\n'),F=f=>`700 ${f}px Oswald,"Arial Narrow",Impact,sans-serif`;
+  try{m.letterSpacing=LN.length>1?'0.2em':'0.06em'}catch(e){}
+  m.font=F(100);const ms=LN.map(l=>m.measureText(l)),asc=Math.max(...ms.map(q=>q.actualBoundingBoxAscent)),gap=.28;
+  const tw0=Math.max(...ms.map(q=>q.width))-(LN.length>1?20:6),th0=asc*(LN.length+gap*(LN.length-1));
+  const fs=100*Math.min(W*.9/tw0,H*(LN.length>1?.7:.68)/th0);m.font=F(fs);m.fillStyle='#fff';m.textBaseline='alphabetic';
+  const a2=asc*fs/100,bh=a2*(LN.length+gap*(LN.length-1));
+  LN.forEach((l,n)=>{const w=m.measureText(l).width;m.fillText(l,(W-w)/2,(H-bh)/2+a2+n*a2*(1+gap))});
   // coverage per cell
   const sm=document.createElement('canvas');sm.width=W;sm.height=H;const s=sm.getContext('2d');s.drawImage(mask,0,0,W,H);
   const px=s.getImageData(0,0,W,H).data;cov=new Float32Array(rows*cols);
@@ -98,13 +97,13 @@ function Rain(mon,mode){
   shade=new Float32Array(rows*cols);
   const B=(r,k)=>(r<0||k<0||r>=rows||k>=cols)?0:b[r*cols+k];
   for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const e=B(r-1,k-1)-B(r+1,k+1);shade[r*cols+k]=Math.max(.2,Math.min(1,.5+e*3.2))}
-  lit=new Float32Array(rows*cols);inN=0;for(let i=0;i<cov.length;i++)if(cov[i]>.42)inN++;
+  lit=new Float32Array(rows*cols);inN=0;for(let i=0;i<cov.length;i++)if(cov[i]>(mode===7?.08:.42))inN++;
   // soft green glow behind the word
   glow=document.createElement('canvas');glow.width=W*d;glow.height=H*d;const gl=glow.getContext('2d');
   gl.filter=`blur(${7*d}px)`;gl.drawImage(mask,0,0);gl.globalCompositeOperation='source-in';gl.filter='none';gl.fillStyle='#2ee59d';gl.fillRect(0,0,glow.width,glow.height);
   // layer for mode 1 (bright glyphs cut by the word shape)
   // background field for modes 4/5: every cell holds a dim glyph, 2 streams per column
-  BW=mode===5?8:CW;BH=mode===5?10:CH;bcols=Math.ceil(W/BW);brows=Math.ceil(H/BH);
+  BW=mode===5?8:mode===7?5:CW;BH=mode===5?10:mode===7?6:CH;bcols=Math.ceil(W/BW);brows=Math.ceil(H/BH);
   const nd=()=>({y:0,py:0,v:(1.5+Math.random()*1.6)/BH,L:8+Math.random()*16|0});
   bd=Array.from({length:bcols},()=>{const a=nd(),b=nd();a.y=-Math.random()*brows*.8;b.y=a.y-brows*(.6+Math.random()*.6);a.py=a.y;b.py=b.y;return[a,b]});
   bg=Array.from({length:brows*bcols},rc);bb=new Float32Array(brows*bcols).map(()=>.05+Math.random()*.09);
@@ -134,18 +133,22 @@ function Rain(mon,mode){
      x.globalAlpha=a*bgDark;x.fillStyle=c;x.fillText(bg[i],k*BW+BW/2,r*BH+BH/2)}}
    // word: a cell lights up when a stream head sweeps over it, then stays lit
    x.font=`700 ${CH+.5}px "MS Gothic","Noto Sans Mono CJK JP",monospace`;
-   const band=(tt*.42)%1.7-.35;let litN=0;
+   const band=(tt*.42)%1.7-.35;let litN=0;const SM=mode===7;
+   if(SM){lx.globalCompositeOperation='source-over';lx.clearRect(0,0,W,H);lx.font=x.font;lx.textAlign='center';lx.textBaseline='middle'}
+   const X=SM?lx:x;
    for(let k=0;k<cols;k++){const cx=k*CW+CW/2,col=bd[Math.min(bcols-1,cx/BW|0)];
-    for(let r=0;r<rows;r++){const i=r*cols+k;if(cov[i]<=.42)continue;const cy=r*CH+CH/2;
+    for(let r=0;r<rows;r++){const i=r*cols+k;if(cov[i]<=(SM?.08:.42))continue;const cy=r*CH+CH/2;
      for(const dr of col){if(cy>=(Math.floor(dr.py)-.2)*BH&&cy<=(Math.floor(dr.y)+1.2)*BH){lit[i]=1;break}}
      if(!lit[i])continue;litN++;lit[i]=Math.max(.8,lit[i]-.015*dt);
      const sp=(cx+cy*1.3)/(W+H*1.3),q=(sp-band)/.07,gl=Math.exp(-q*q);
      const lb=Math.min(1,(P.b+P.lg*lightG[i]+P.sh*(shade[i]-.5)+P.gl*gl)*lit[i]+(lit[i]>.95?.3:0));
      if(Math.random()<P.ch+P.cl*lightG[i]+P.cg*gl)g[i]=rc();
-     x.clearRect(k*CW,r*CH,CW,CH);
-     x.globalAlpha=.1+.26*lb;x.fillStyle='#2ee59d';x.fillRect(k*CW,r*CH,CW,CH);
-     x.globalAlpha=Math.min(1,.6+lb*.6);x.fillStyle=lb>.9?'#f4fff9':lb>.72?'#b6ffd8':lb>.52?'#5ef0aa':'#2bbf80';
-     x.fillText(g[i],cx,cy)}}
+     if(!SM)x.clearRect(k*CW,r*CH,CW,CH);
+     X.globalAlpha=.1+.26*lb;X.fillStyle='#2ee59d';X.fillRect(k*CW-.5,r*CH-.5,CW+1,CH+1);
+     X.globalAlpha=Math.min(1,.6+lb*.6);X.fillStyle=lb>.9?'#f4fff9':lb>.72?'#b6ffd8':lb>.52?'#5ef0aa':'#2bbf80';
+     X.fillText(g[i],cx,cy)}}
+   if(SM){const rv=inN?litN/inN:0;lx.globalAlpha=1;lx.globalCompositeOperation='destination-in';lx.drawImage(mask,0,0,W,H);
+    x.globalCompositeOperation='destination-out';x.globalAlpha=.88*rv;x.drawImage(mask,0,0,W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(lay,0,0,W,H)}
    const rev=inN?litN/inN:0;x.globalCompositeOperation='destination-over';x.globalAlpha=rev*.5;x.drawImage(glow,0,0,W,H);x.globalCompositeOperation='source-over';
   }else   if(mode===1){
    // dim rain everywhere
@@ -186,12 +189,11 @@ function Rain(mon,mode){
  return {play,stop,get on(){return on},reset(){run=false}};
 }
 
-const R=[...document.querySelectorAll('.t')].map(t=>{const r=Rain(t.querySelector('.mon'),+t.dataset.mode);
+const R=[...document.querySelectorAll('.t')].map(t=>{const r=Rain(t.querySelector('.mon'),+t.dataset.mode,t.dataset.word&&t.dataset.word.replace(/\\n/g,'\n'));
  t.querySelector('.go').addEventListener('click',e=>{r.on?r.stop():r.play();e.target.textContent=r.on?'■ остановить':'▶ показать'});return r});
 function seg(id,fn){const b=document.getElementById(id);b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  b.querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===t));fn(t);R.forEach(r=>{r.stop();r.reset()});
  document.querySelectorAll('.go').forEach(z=>z.textContent='▶ показать')})}
-seg('word',t=>{WORD=t.dataset.w});
 seg('sz',t=>document.getElementById('g').classList.toggle('big',t.dataset.b==='1'));
 // for screenshots: ?demo=1 runs all three
 if(/demo=1/.test(location.search))R.forEach(r=>r.play());

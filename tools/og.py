@@ -23,6 +23,6 @@ def og(pill, sub):
 <div style="font-family:M;font-size:21px;color:#8f97a6;margin-top:30px;white-space:nowrap">{sub}</div>
 </div></div>''')
 
-jobs = [("og", og("n8n &amp; AI-агенти · Voice AI · CRM", "6 кейсів з цифрами · Telegram @gangalbani"), 1200, 630)]
+jobs = [("og", og("n8n &amp; AI-агенти · Voice AI · CRM", "6 кейсів з цифрами · Telegram @helloiampasha"), 1200, 630)]
 asyncio.run(render([(n, monoize(h, "ibm-plex-mono", True), w, hh) for n, h, w, hh in jobs]))
 shutil.copy(OUT / "og.png", REPO / "og.png"); print("ok", REPO / "og.png")

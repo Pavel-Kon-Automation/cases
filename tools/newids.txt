@@ -57,3 +57,4 @@ r_intro_ua.png 1iaXJb0sMcu4z-vjTpZQRDpcIYsb_mUtk
 r_intro_en.png 10JlpdBbt3crYeNzAGAqZmkhH5uexXQon
 r_contact_email_ua.png 1Zb1ENd3dupZrnNe6NJUNAY3n2bomWWLt
 r_contact_tg_ua.png 1QbTns8HkEXmU5TeB0smG0ObdbZM-cBLL
+r_contact_tg_hiwritetome.png 1fFp5Sen3Om9eH7GuMwjN3gWaUuEzdK_n

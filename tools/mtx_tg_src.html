@@ -53,8 +53,7 @@ h1{font:700 24px/1.2 Unbounded,system-ui,sans-serif;margin-bottom:6px}
 <div class="bar" id="sz"><button data-b="0" class="on">Реальный размер</button><button data-b="1">Крупно ×2</button></div>
 <div class="grid" id="g">
  <div class="t" data-mode="7" data-word="KNOCK
-KNOCK"><b>A</b><span>KNOCK KNOCK · две строки</span><p>Вариант 4.2. Слово в две строки — буквы крупнее, читается легче.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
- <div class="t" data-mode="7" data-word="KNOCK KNOCK"><b>B</b><span>KNOCK KNOCK · одна строка</span><p>Вариант 4.2. Одной строкой — как фраза из фильма, но буквы ниже.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+KNOCK"><b>A</b><span>KNOCK KNOCK · две строки</span><p>Вариант 4.2. Слово только из символов, которые падают и меняются, без заливки и сглаживания. Буквы собраны по сетке, как на матричном табло.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
 </div>
 <script>
 (()=>{
@@ -66,7 +65,7 @@ const fontReady=document.fonts?document.fonts.load('700 60px Oswald',WORD+'ТЕ�
 function Rain(mon,mode,WD){
  const c=document.createElement('canvas');c.className='scr';c.setAttribute('aria-hidden','true');mon.prepend(c);
  const x=c.getContext('2d');
- const CW=mode===7?4:5, CH=mode===7?5:6;          // cell size, css px
+ const CW=5, CH=6;          // cell size, css px
  let W,H,d,cols,rows,drops,g,cov,shade,lit,mask,maskS,glow,lay,lx,inN,BW,BH,bcols,brows,bd,bg,bb,lightG,run=false,on=false,last=0,stopT=0,t0=0;
 
  function build(){
@@ -79,9 +78,9 @@ function Rain(mon,mode,WD){
   // word mask (smooth, at device resolution)
   mask=document.createElement('canvas');mask.width=W*d;mask.height=H*d;const m=mask.getContext('2d');m.setTransform(d,0,0,d,0,0);
   const LN=(WD||WORD).split('\n'),F=f=>`700 ${f}px Oswald,"Arial Narrow",Impact,sans-serif`;
-  try{m.letterSpacing=LN.length>1?'0.2em':'0.06em'}catch(e){}
+  try{m.letterSpacing=LN.length>1?'0.12em':'0.04em'}catch(e){}
   m.font=F(100);const ms=LN.map(l=>m.measureText(l)),asc=Math.max(...ms.map(q=>q.actualBoundingBoxAscent)),gap=.28;
-  const tw0=Math.max(...ms.map(q=>q.width))-(LN.length>1?20:6),th0=asc*(LN.length+gap*(LN.length-1));
+  const tw0=Math.max(...ms.map(q=>q.width))-(LN.length>1?12:4),th0=asc*(LN.length+gap*(LN.length-1));
   const fs=100*Math.min(W*.9/tw0,H*(LN.length>1?.7:.68)/th0);m.font=F(fs);m.fillStyle='#fff';m.textBaseline='alphabetic';
   const a2=asc*fs/100,bh=a2*(LN.length+gap*(LN.length-1));
   LN.forEach((l,n)=>{const w=m.measureText(l).width;m.fillText(l,(W-w)/2,(H-bh)/2+a2+n*a2*(1+gap))});
@@ -97,13 +96,24 @@ function Rain(mon,mode,WD){
   shade=new Float32Array(rows*cols);
   const B=(r,k)=>(r<0||k<0||r>=rows||k>=cols)?0:b[r*cols+k];
   for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const e=B(r-1,k-1)-B(r+1,k+1);shade[r*cols+k]=Math.max(.2,Math.min(1,.5+e*3.2))}
-  lit=new Float32Array(rows*cols);inN=0;for(let i=0;i<cov.length;i++)if(cov[i]>(mode===7?.08:.42))inN++;
+  if(mode===7){ // dot-matrix letters: every lit pixel of a 5×7 letter is a block of grid cells
+   const FT={K:['X...X','X..X.','X.X..','XX...','X.X..','X..X.','X...X'],N:['X...X','XX..X','XX..X','X.X.X','X..XX','X..XX','X...X'],
+    O:['.XXX.','X...X','X...X','X...X','X...X','X...X','.XXX.'],C:['.XXXX','X....','X....','X....','X....','X....','.XXXX']};
+   const LN2=(WD||WORD).split('\n'),lw=l=>[...l].reduce((w,ch,n)=>w+(ch===' '?1:5)+(n?1:0),0),mw=Math.max(...LN2.map(lw));
+   const pw=Math.max(1,Math.floor((cols-1)/mw)),ph=Math.max(1,Math.floor((rows-1-(LN2.length-1)*2)/(7*LN2.length)));
+   const th=LN2.length*7*ph+(LN2.length-1)*2,r0=Math.floor((rows-th)/2);cov.fill(0);
+   LN2.forEach((l,n)=>{let c0=Math.floor((cols-lw(l)*pw)/2);const rr=r0+n*(7*ph+2);
+    [...l].forEach((ch,j)=>{if(j)c0+=pw;const f=FT[ch];if(f)for(let y=0;y<7;y++)for(let xx=0;xx<5;xx++)if(f[y][xx]==='X')
+     for(let a=0;a<ph;a++)for(let b=0;b<pw;b++){const R=rr+y*ph+a,K=c0+xx*pw+b;if(R>=0&&R<rows&&K>=0&&K<cols)cov[R*cols+K]=1}
+     c0+=(ch===' '?1:5)*pw})});
+  }
+  lit=new Float32Array(rows*cols);inN=0;for(let i=0;i<cov.length;i++)if(cov[i]>(mode===7?.3:.42))inN++;
   // soft green glow behind the word
   glow=document.createElement('canvas');glow.width=W*d;glow.height=H*d;const gl=glow.getContext('2d');
   gl.filter=`blur(${7*d}px)`;gl.drawImage(mask,0,0);gl.globalCompositeOperation='source-in';gl.filter='none';gl.fillStyle='#2ee59d';gl.fillRect(0,0,glow.width,glow.height);
   // layer for mode 1 (bright glyphs cut by the word shape)
   // background field for modes 4/5: every cell holds a dim glyph, 2 streams per column
-  BW=mode===5?8:mode===7?5:CW;BH=mode===5?10:mode===7?6:CH;bcols=Math.ceil(W/BW);brows=Math.ceil(H/BH);
+  BW=mode===5?8:CW;BH=mode===5?10:CH;bcols=Math.ceil(W/BW);brows=Math.ceil(H/BH);
   const nd=()=>({y:0,py:0,v:(1.5+Math.random()*1.6)/BH,L:8+Math.random()*16|0});
   bd=Array.from({length:bcols},()=>{const a=nd(),b=nd();a.y=-Math.random()*brows*.8;b.y=a.y-brows*(.6+Math.random()*.6);a.py=a.y;b.py=b.y;return[a,b]});
   bg=Array.from({length:brows*bcols},rc);bb=new Float32Array(brows*bcols).map(()=>.05+Math.random()*.09);
@@ -123,33 +133,34 @@ function Rain(mon,mode,WD){
   x.clearRect(0,0,W,H);
   x.font=`700 ${CH+.5}px "MS Gothic","Noto Sans Mono CJK JP",monospace`;x.textAlign='center';x.textBaseline='middle';
   if(mode>=4){
-   const tt=el,P=mode===6?{b:.64,lg:.2,sh:.3,gl:.18,ch:.13,cl:.05,cg:.2}:mode===7?{b:.7,lg:0,sh:.2,gl:0,ch:.15,cl:0,cg:0}:{b:.48,lg:.55,sh:.45,gl:.55,ch:.03,cl:.12,cg:.45};
+   const PURE=mode===7,tt=el,P=mode===6?{b:.64,lg:.2,sh:.3,gl:.18,ch:.13,cl:.05,cg:.2}:mode===7?{b:.7,lg:0,sh:.2,gl:0,ch:.15,cl:0,cg:0}:{b:.48,lg:.55,sh:.45,gl:.55,ch:.03,cl:.12,cg:.45};
    for(const col of bd)for(const dr of col){dr.py=dr.y;dr.y+=dr.v*dt;if(dr.y-dr.L>brows){dr.y=-Math.random()*brows*.5;dr.py=dr.y;dr.v=(1.5+Math.random()*1.6)/BH;dr.L=8+Math.random()*16|0}}
    for(let i=0;i<bg.length*.015;i++)bg[Math.random()*bg.length|0]=rc();
-   const bgDark=mode===5?.62:.85;
+   const bgDark=mode===5?.62:PURE?1.3:.85;
    x.font=`700 ${BH+.5}px "MS Gothic","Noto Sans Mono CJK JP",monospace`;
    for(let k=0;k<bcols;k++){const col=bd[k];for(let r=0;r<brows;r++){const i=r*bcols+k;let a=bb[i],c='#1a8a5a';
      for(const dr of col){const dd=dr.y-r;if(dd>=0&&dd<dr.L){if(dd<1){a=.6;c='#8ff5c4'}else{const v=(1-dd/dr.L)*.34;if(v>a){a=v;c='#27c985'}}}}
      x.globalAlpha=a*bgDark;x.fillStyle=c;x.fillText(bg[i],k*BW+BW/2,r*BH+BH/2)}}
+   if(PURE)for(let k=0;k<cols;k++){if(Math.random()<.18*dt){for(let r=rows-1;r>0;r--)g[r*cols+k]=g[(r-1)*cols+k];g[k]=rc()}}
    // word: a cell lights up when a stream head sweeps over it, then stays lit
-   x.font=`700 ${CH+.5}px "MS Gothic","Noto Sans Mono CJK JP",monospace`;
-   const band=(tt*.42)%1.7-.35;let litN=0;const SM=mode===7;
+   x.font=`700 ${PURE?CH+2:CH+.5}px "MS Gothic","Noto Sans Mono CJK JP",monospace`;
+   const band=(tt*.42)%1.7-.35;let litN=0;const SM=false;
    if(SM){lx.globalCompositeOperation='source-over';lx.clearRect(0,0,W,H);lx.font=x.font;lx.textAlign='center';lx.textBaseline='middle'}
    const X=SM?lx:x;
    for(let k=0;k<cols;k++){const cx=k*CW+CW/2,col=bd[Math.min(bcols-1,cx/BW|0)];
-    for(let r=0;r<rows;r++){const i=r*cols+k;if(cov[i]<=(SM?.08:.42))continue;const cy=r*CH+CH/2;
+    for(let r=0;r<rows;r++){const i=r*cols+k;if(cov[i]<=(PURE?.3:.42))continue;const cy=r*CH+CH/2;
      for(const dr of col){if(cy>=(Math.floor(dr.py)-.2)*BH&&cy<=(Math.floor(dr.y)+1.2)*BH){lit[i]=1;break}}
      if(!lit[i])continue;litN++;lit[i]=Math.max(.8,lit[i]-.015*dt);
      const sp=(cx+cy*1.3)/(W+H*1.3),q=(sp-band)/.07,gl=Math.exp(-q*q);
      const lb=Math.min(1,(P.b+P.lg*lightG[i]+P.sh*(shade[i]-.5)+P.gl*gl)*lit[i]+(lit[i]>.95?.3:0));
      if(Math.random()<P.ch+P.cl*lightG[i]+P.cg*gl)g[i]=rc();
      if(!SM)x.clearRect(k*CW,r*CH,CW,CH);
-     X.globalAlpha=.1+.26*lb;X.fillStyle='#2ee59d';X.fillRect(k*CW-.5,r*CH-.5,CW+1,CH+1);
-     X.globalAlpha=Math.min(1,.6+lb*.6);X.fillStyle=lb>.9?'#f4fff9':lb>.72?'#b6ffd8':lb>.52?'#5ef0aa':'#2bbf80';
+     if(!PURE){X.globalAlpha=.1+.26*lb;X.fillStyle='#2ee59d';X.fillRect(k*CW-.5,r*CH-.5,CW+1,CH+1)}
+     X.globalAlpha=PURE?1:Math.min(1,.6+lb*.6);X.fillStyle=PURE?(lb>.95?'#ffffff':'#c8ffe3'):lb>.9?'#f4fff9':lb>.72?'#b6ffd8':lb>.52?'#5ef0aa':'#2bbf80';
      X.fillText(g[i],cx,cy)}}
    if(SM){const rv=inN?litN/inN:0;lx.globalAlpha=1;lx.globalCompositeOperation='destination-in';lx.drawImage(mask,0,0,W,H);
     x.globalCompositeOperation='destination-out';x.globalAlpha=.88*rv;x.drawImage(mask,0,0,W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(lay,0,0,W,H)}
-   const rev=inN?litN/inN:0;x.globalCompositeOperation='destination-over';x.globalAlpha=rev*.5;x.drawImage(glow,0,0,W,H);x.globalCompositeOperation='source-over';
+   const rev=inN?litN/inN:0;x.globalCompositeOperation='destination-over';x.globalAlpha=PURE?0:rev*.5;x.drawImage(glow,0,0,W,H);x.globalCompositeOperation='source-over';
   }else   if(mode===1){
    // dim rain everywhere
    for(let k=0;k<cols;k++)for(let r=0;r<rows;r++){const a=rainA(r,k);if(!a)continue;

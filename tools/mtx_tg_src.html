@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Матрица в мониторе · тест · AI Automator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Manrope:wght@400;600;700&family=Oswald:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--green:#2ee59d}
+body{background:#07090d;color:#eef1f5;font:15px/1.5 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;padding:28px 22px 60px}
+h1{font:700 24px/1.2 Unbounded,system-ui,sans-serif;margin-bottom:6px}
+.sub{color:#8f97a6;margin-bottom:18px;max-width:62em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.bar button{font:600 13px Manrope,system-ui,sans-serif;color:#cfd5de;background:#0f131a;border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:6px 14px;cursor:pointer}
+.bar button.on{color:#07090d;background:var(--green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.t{border-radius:18px;border:1px solid rgba(255,255,255,.1);background:#0a0d13;padding:16px 14px 26px}
+.t b{font:700 14px Unbounded,system-ui,sans-serif;color:var(--green);margin-right:6px}
+.t span{font-weight:700}
+.t p{color:#8f97a6;font-size:13px;line-height:1.4;margin:4px 0 0;min-height:3.9em}
+.t .go{display:none;margin:20px auto 0;font:600 12px Manrope,system-ui;color:#cfd5de;background:none;border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:5px 12px}
+@media (hover:none){.t .go{display:block}}
+.stage{padding:34px 0 30px}
+
+/* ===== monitor: same as the site footer ===== */
+.mtx{position:relative;display:block;width:100%;aspect-ratio:1040/323;border-radius:4px;outline:none}
+.mtx img{position:absolute;left:0;display:block;pointer-events:none;user-select:none}
+.mtx .ml{width:100%}
+.mtx .mc{width:9.7117%;left:71.6346%;top:60.1269%;animation:mtxb 1.06s steps(1,end) infinite}
+@keyframes mtxb{50%{opacity:0}}
+.mon{position:relative;z-index:1;width:min(310px,78%);margin:0 auto;padding:13px 15px 15px;border-radius:12px;
+ background:radial-gradient(130% 150% at 50% 40%,#03120b 0%,#010503 65%,#000 100%);
+ box-shadow:0 0 0 5px #0b0e12,0 0 0 6px rgba(255,255,255,.07),0 18px 34px -12px rgba(0,0,0,.85),0 0 26px rgba(46,229,157,.10);transition:box-shadow .5s ease}
+.mon::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;
+ background:repeating-linear-gradient(180deg,rgba(0,0,0,.30) 0 1px,transparent 1px 3px),radial-gradient(120% 130% at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
+.mon::before{content:"";position:absolute;left:50%;bottom:-19px;width:54px;height:13px;transform:translateX(-50%);border-radius:0 0 9px 9px;background:linear-gradient(#0b0e12,#06080b);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+.mon:hover,.mon.rain{box-shadow:0 0 0 5px #0b0e12,0 0 0 6px rgba(46,229,157,.22),0 18px 34px -12px rgba(0,0,0,.85),0 0 34px rgba(46,229,157,.22)}
+/* rain lives inside the screen only */
+.mon .scr{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s ease;z-index:2}
+.mon.rain .scr{opacity:1}
+.mon .mtx{z-index:2;transition:opacity .35s ease}
+.mon.rain .mtx{opacity:0}
+.grid.big{grid-template-columns:minmax(0,760px)}
+.big .mon{width:min(620px,92%);padding:26px 30px 30px}
+</style>
+</head>
+<body>
+<h1>Матрица в мониторе — тест</h1>
+<p class="sub">Наведи курсор на экранчик: текст гаснет, внутри экрана идёт дождь из символов, и из него проступает слово. За пределами экрана дождя нет. Монитор — тот же, что внизу сайта, в реальном размере. На телефоне — кнопка «▶ показать».</p>
+<div class="bar" id="word"><button data-w="TELEGRAM" class="on">TELEGRAM</button><button data-w="ТЕЛЕГРАМ">ТЕЛЕГРАМ</button></div>
+<div class="bar" id="sz"><button data-b="0" class="on">Реальный размер</button><button data-b="1">Крупно ×2</button></div>
+<div class="grid" id="g">
+ <div class="t" data-mode="1"><b>1</b><span>Силуэт</span><p>Слово вырезано прямо из дождя: внутри букв символы ярче и гуще, по краям мягкое свечение. Буквы гладкие, читаются сразу.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+ <div class="t" data-mode="2"><b>2</b><span>Проявление</span><p>Как в фильме: символ внутри буквы загорается, когда через него пролетает капля, и остаётся гореть — дождь «прорисовывает» слово за ~1,5 с.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+ <div class="t" data-mode="3"><b>3</b><span>Объём с тенями</span><p>То же проявление, но у букв свет и тень: верхние-левые края светлее, нижние темнее — силуэт выглядит объёмным, как лица в «Матрице».</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+</div>
+<script>
+(()=>{
+const G='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789Z:=*+<>';
+const rc=()=>G[Math.random()*G.length|0];
+let WORD='TELEGRAM';
+const fontReady=document.fonts?document.fonts.load('700 60px Oswald',WORD+'ТЕЛЕГРАМ').catch(()=>{}):Promise.resolve();
+
+function Rain(mon,mode){
+ const c=document.createElement('canvas');c.className='scr';c.setAttribute('aria-hidden','true');mon.prepend(c);
+ const x=c.getContext('2d');
+ const CW=5, CH=6;          // cell size, css px
+ let W,H,d,cols,rows,drops,g,cov,shade,lit,mask,maskS,glow,lay,lx,inN,run=false,on=false,last=0,stopT=0,t0=0;
+
+ function build(){
+  d=Math.min(devicePixelRatio||1,2);W=mon.clientWidth;H=mon.clientHeight;
+  c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  cols=Math.ceil(W/CW);rows=Math.ceil(H/CH);
+  // drops: start just above the screen so every column reaches the word fast
+  drops=Array.from({length:cols},()=>({y:-Math.random()*rows*.9,v:.22+Math.random()*.22,L:6+Math.random()*9|0}));
+  g=Array.from({length:rows*cols},rc);
+  // word mask (smooth, at device resolution)
+  mask=document.createElement('canvas');mask.width=W*d;mask.height=H*d;const m=mask.getContext('2d');m.setTransform(d,0,0,d,0,0);
+  let fs=100;m.font=`700 ${fs}px Oswald,"Arial Narrow",Impact,sans-serif`;
+  try{m.letterSpacing='0.02em'}catch(e){}
+  let mt=m.measureText(WORD),tw=mt.width,th=mt.actualBoundingBoxAscent+mt.actualBoundingBoxDescent;
+  fs=fs*Math.min(W*.9/tw,H*.68/th);m.font=`700 ${fs}px Oswald,"Arial Narrow",Impact,sans-serif`;
+  mt=m.measureText(WORD);tw=mt.width;th=mt.actualBoundingBoxAscent+mt.actualBoundingBoxDescent;
+  m.fillStyle='#fff';m.textBaseline='alphabetic';
+  m.fillText(WORD,(W-tw)/2,(H-th)/2+mt.actualBoundingBoxAscent);
+  // coverage per cell
+  const sm=document.createElement('canvas');sm.width=W;sm.height=H;const s=sm.getContext('2d');s.drawImage(mask,0,0,W,H);
+  const px=s.getImageData(0,0,W,H).data;cov=new Float32Array(rows*cols);
+  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){let a=0,n=0;
+   for(let yy=r*CH;yy<Math.min(H,(r+1)*CH);yy++)for(let xx=k*CW;xx<Math.min(W,(k+1)*CW);xx++){a+=px[(yy*W+xx)*4+3];n++}
+   cov[r*cols+k]=n?a/n/255:0}
+  // light & shadow for mode 3: blurred mask, light from top-left
+  const b=new Float32Array(cov);for(let p=0;p<2;p++){const t=new Float32Array(b);
+   for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){let a=0,n=0;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const rr=r+i,kk=k+j;if(rr>=0&&rr<rows&&kk>=0&&kk<cols){a+=t[rr*cols+kk];n++}}b[r*cols+k]=a/n}}
+  shade=new Float32Array(rows*cols);
+  const B=(r,k)=>(r<0||k<0||r>=rows||k>=cols)?0:b[r*cols+k];
+  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const e=B(r-1,k-1)-B(r+1,k+1);shade[r*cols+k]=Math.max(.2,Math.min(1,.5+e*3.2))}
+  lit=new Float32Array(rows*cols);inN=0;for(let i=0;i<cov.length;i++)if(cov[i]>.42)inN++;
+  // soft green glow behind the word
+  glow=document.createElement('canvas');glow.width=W*d;glow.height=H*d;const gl=glow.getContext('2d');
+  gl.filter=`blur(${7*d}px)`;gl.drawImage(mask,0,0);gl.globalCompositeOperation='source-in';gl.filter='none';gl.fillStyle='#2ee59d';gl.fillRect(0,0,glow.width,glow.height);
+  // layer for mode 1 (bright glyphs cut by the word shape)
+  lay=document.createElement('canvas');lay.width=W*d;lay.height=H*d;lx=lay.getContext('2d');lx.setTransform(d,0,0,d,0,0);
+ }
+
+ function rainA(r,k){const dr=drops[k],dd=dr.y-r;if(dd<0||dd>=dr.L)return 0;return dd<1?1:(1-dd/dr.L)*.72}
+
+ function frame(t){
+  if(!run)return;requestAnimationFrame(frame);
+  if(t-last<24)return;const dt=Math.min((t-last)/16.7,3);last=t;
+  const el=(t-t0)/1000;
+  for(const dr of drops){dr.y+=dr.v*dt;if(dr.y-dr.L>rows){dr.y=-Math.random()*4;dr.v=.22+Math.random()*.22;dr.L=6+Math.random()*9|0}}
+  for(let i=0;i<4;i++)g[Math.random()*g.length|0]=rc();
+  x.clearRect(0,0,W,H);
+  x.font=`700 ${CH+.5}px "MS Gothic","Noto Sans Mono CJK JP",monospace`;x.textAlign='center';x.textBaseline='middle';
+  if(mode===1){
+   // dim rain everywhere
+   for(let k=0;k<cols;k++)for(let r=0;r<rows;r++){const a=rainA(r,k);if(!a)continue;
+    x.globalAlpha=a*.5;x.fillStyle=a===1?'#c9ffe4':'#2ee59d';x.fillText(g[r*cols+k],k*CW+CW/2,r*CH+CH/2)}
+   const rev=Math.min(1,Math.max(0,(el-.25)/.9));
+   if(rev>0){
+    lx.globalCompositeOperation='source-over';lx.clearRect(0,0,W,H);lx.font=x.font;lx.textAlign='center';lx.textBaseline='middle';
+    for(let k=0;k<cols;k++)for(let r=0;r<rows;r++){const a=rainA(r,k);lx.globalAlpha=Math.min(1,.7+a*.5);
+     lx.fillStyle=a>.9?'#ffffff':'#b8ffdc';lx.fillText(g[r*cols+k],k*CW+CW/2,r*CH+CH/2)}
+    lx.globalAlpha=.22;lx.globalCompositeOperation='destination-over';lx.fillStyle='#2ee59d';lx.fillRect(0,0,W,H);
+    lx.globalAlpha=1;lx.globalCompositeOperation='destination-in';lx.drawImage(mask,0,0,W,H);
+    x.globalAlpha=rev*.45;x.drawImage(glow,0,0,W,H);
+    x.globalAlpha=rev;x.drawImage(lay,0,0,W,H);
+   }
+  }else{
+   let litN=0;
+   for(let k=0;k<cols;k++)for(let r=0;r<rows;r++){const i=r*cols+k,a=rainA(r,k),inside=cov[i]>.42;
+    if(inside){
+     if(a===1)lit[i]=1;else if(lit[i]>0)lit[i]=Math.max(.78,lit[i]-.012*dt);
+     if(lit[i]>0){litN++;
+      if(mode===2){x.globalAlpha=.2*lit[i];x.fillStyle='#2ee59d';x.fillRect(k*CW,r*CH,CW,CH);x.globalAlpha=lit[i];x.fillStyle=lit[i]>.95?'#ffffff':'#c4ffe0'}
+      else{const s=shade[i]*lit[i];x.globalAlpha=.06+.26*s*s;x.fillStyle='#2ee59d';x.fillRect(k*CW,r*CH,CW,CH);x.globalAlpha=Math.min(1,.35+s*.75);
+       x.fillStyle=s>.82?'#f2fff8':s>.6?'#9dffd2':s>.42?'#3fd596':'#1d8a5e'}
+      x.fillText(g[i],k*CW+CW/2,r*CH+CH/2);continue}
+    }
+    if(!a)continue;x.globalAlpha=a*(mode===3?.4:.5);x.fillStyle=a===1?'#c9ffe4':'#2ee59d';x.fillText(g[i],k*CW+CW/2,r*CH+CH/2)}
+   const rev=inN?litN/inN:0;x.globalCompositeOperation='destination-over';x.globalAlpha=rev*(mode===3?.3:.4);x.drawImage(glow,0,0,W,H);x.globalCompositeOperation='source-over';
+  }
+  x.globalAlpha=1;
+ }
+
+ async function play(){on=true;clearTimeout(stopT);await fontReady;if(!on)return;
+  if(!run){build();run=true;last=t0=performance.now();requestAnimationFrame(frame)}
+  mon.classList.add('rain')}
+ function stop(){on=false;mon.classList.remove('rain');clearTimeout(stopT);stopT=setTimeout(()=>{if(!on){run=false;x.clearRect(0,0,W,H)}},500)}
+ mon.addEventListener('mouseenter',play);mon.addEventListener('mouseleave',stop);
+ return {play,stop,get on(){return on},reset(){run=false}};
+}
+
+const R=[...document.querySelectorAll('.t')].map(t=>{const r=Rain(t.querySelector('.mon'),+t.dataset.mode);
+ t.querySelector('.go').addEventListener('click',e=>{r.on?r.stop():r.play();e.target.textContent=r.on?'■ остановить':'▶ показать'});return r});
+function seg(id,fn){const b=document.getElementById(id);b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ b.querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===t));fn(t);R.forEach(r=>{r.stop();r.reset()});
+ document.querySelectorAll('.go').forEach(z=>z.textContent='▶ показать')})}
+seg('word',t=>{WORD=t.dataset.w});
+seg('sz',t=>document.getElementById('g').classList.toggle('big',t.dataset.b==='1'));
+// for screenshots: ?demo=1 runs all three
+if(/demo=1/.test(location.search))R.forEach(r=>r.play());
+})();
+</script>
+</body>
+</html>

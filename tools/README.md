@@ -112,3 +112,9 @@ Default cursor is now 11 «Термінал» (on the site and in LAB). Picker o
 - Custom cursor layers (#fxcv, DOM cursors, sparks) now sit above the cursor picker and FX panel (z-index 10001–10002 vs 10000), so the cursor stays visible while choosing a cursor.
 - «Змінити курсор» button glows on hover / while the picker is open; the '▶ RUN · відкрити кейс' / '▶ Telegram' tag next to the cursor is switched off (#fxlb hidden).
 - Avatar (15.12.2026): far away it softly looks toward the pointer (3°); within ~300 px of it, it turns to the pointer more (up to +6°); on the avatar it tilts after the pointer (up to 8°, scale 1.02). The script is the `.hero-tilt` / `#top` one in index.html and tools/src.html (synced).
+
+## Matrix rain inside the monitor — test page (15.12.2026)
+`matrix-tg.html` (noindex) is built by `python3 tools/make_mtx_tg.py` from `tools/mtx_tg_src.html` + the monitor markup in `index.html`.
+On hover over the footer monitor the typed text fades out and a rain canvas plays **inside the screen only**; the word (TELEGRAM / ТЕЛЕГРАМ, Oswald 700)
+shows through the rain. Three variants: 1 silhouette (word cut from a dense bright glyph layer + glow), 2 reveal (cells light up when a drop passes and stay lit),
+3 reveal with light and shadow (emboss from the blurred mask). `?demo=1` runs all three. The chosen one goes into index.html / src.html.

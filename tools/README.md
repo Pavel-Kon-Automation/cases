@@ -127,3 +127,4 @@ Notion contact card re-rendered with tools/tgcard.py (@hi_write_to_me), Drive ID
 Update 15.12 (6): variant B (KNOCK KNOCK one line) moved into index.html / src.html: canvas .scr inside .egg .mon, desktop hover only, text fades while it plays, stops 0.5 s after leave. The old rain around the monitor (.egr, once after typing + hover) was removed. matrix-tg.html stays as the test page.
 Update 15.12 (7): contact card #contact .ct joined the spotlight + tilt cards (tilt 0.8). Its Telegram button is .btn.tgb: blue flowing gradient (tgflow 8 s), Telegram plane icon, lift + scale + glow ring on hover.
 Update 15.12 (8): fast light sweep on the Telegram button removed, only the slow gradient shimmer stays.
+Update 15.12 (9): Telegram button hover is slower and smaller (0.7 s ease-out, scale 1.03, lift 2px), matching the calm pace of the site.

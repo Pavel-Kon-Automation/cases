@@ -53,9 +53,9 @@ h1{font:700 24px/1.2 Unbounded,system-ui,sans-serif;margin-bottom:6px}
 <div class="bar" id="word"><button data-w="TELEGRAM" class="on">TELEGRAM</button><button data-w="ТЕЛЕГРАМ">ТЕЛЕГРАМ</button></div>
 <div class="bar" id="sz"><button data-b="0" class="on">Реальный размер</button><button data-b="1">Крупно ×2</button></div>
 <div class="grid" id="g">
- <div class="t" data-mode="2"><b>2</b><span>Проявление (как было)</span><p>Как в фильме: символ внутри буквы загорается, когда через него пролетает капля, и остаётся гореть — дождь «прорисовывает» слово за ~1,5 с.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
- <div class="t" data-mode="4"><b>4</b><span>Матрица</span><p>Второй вариант, но весь экран плотно забит тёмными символами, по столбцам бегут потоки. Слово светлее, с бликом справа снизу; в блике символы меняются быстрее.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
- <div class="t" data-mode="5"><b>5</b><span>Матрица · крупный фон</span><p>То же, что 4, но символы фона крупнее и темнее, а слово собрано из мелких ярких символов — сильнее контраст, как на кадре из фильма.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+ <div class="t" data-mode="4"><b>4</b><span>Матрица (как было)</span><p>Второй вариант, но весь экран плотно забит тёмными символами, по столбцам бегут потоки. Слово светлее, с бликом справа снизу; в блике символы меняются быстрее.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+ <div class="t" data-mode="6"><b>4.1</b><span>Слабый блик</span><p>Как 4, но блик и подсветка справа снизу намного слабее, само слово ярче, символы в слове меняются заметно быстрее.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
+ <div class="t" data-mode="7"><b>4.2</b><span>Без блика</span><p>Как 4, но блика нет совсем: слово ровно яркое, символы в нём быстро меняются по всей площади.</p><div class="stage"><div class="mon">/*MTX*/</div></div><button class="go">▶ показать</button></div>
 </div>
 <script>
 (()=>{
@@ -124,7 +124,7 @@ function Rain(mon,mode){
   x.clearRect(0,0,W,H);
   x.font=`700 ${CH+.5}px "MS Gothic","Noto Sans Mono CJK JP",monospace`;x.textAlign='center';x.textBaseline='middle';
   if(mode>=4){
-   const tt=el;
+   const tt=el,P=mode===6?{b:.64,lg:.2,sh:.3,gl:.18,ch:.13,cl:.05,cg:.2}:mode===7?{b:.7,lg:0,sh:.2,gl:0,ch:.15,cl:0,cg:0}:{b:.48,lg:.55,sh:.45,gl:.55,ch:.03,cl:.12,cg:.45};
    for(const col of bd)for(const dr of col){dr.py=dr.y;dr.y+=dr.v*dt;if(dr.y-dr.L>brows){dr.y=-Math.random()*brows*.5;dr.py=dr.y;dr.v=(1.5+Math.random()*1.6)/BH;dr.L=8+Math.random()*16|0}}
    for(let i=0;i<bg.length*.015;i++)bg[Math.random()*bg.length|0]=rc();
    const bgDark=mode===5?.62:.85;
@@ -140,8 +140,8 @@ function Rain(mon,mode){
      for(const dr of col){if(cy>=(Math.floor(dr.py)-.2)*BH&&cy<=(Math.floor(dr.y)+1.2)*BH){lit[i]=1;break}}
      if(!lit[i])continue;litN++;lit[i]=Math.max(.8,lit[i]-.015*dt);
      const sp=(cx+cy*1.3)/(W+H*1.3),q=(sp-band)/.07,gl=Math.exp(-q*q);
-     const lb=Math.min(1,(.48+.55*lightG[i]+.45*(shade[i]-.5)+.55*gl)*lit[i]+(lit[i]>.95?.3:0));
-     if(Math.random()<.03+.12*lightG[i]+.45*gl)g[i]=rc();
+     const lb=Math.min(1,(P.b+P.lg*lightG[i]+P.sh*(shade[i]-.5)+P.gl*gl)*lit[i]+(lit[i]>.95?.3:0));
+     if(Math.random()<P.ch+P.cl*lightG[i]+P.cg*gl)g[i]=rc();
      x.clearRect(k*CW,r*CH,CW,CH);
      x.globalAlpha=.1+.26*lb;x.fillStyle='#2ee59d';x.fillRect(k*CW,r*CH,CW,CH);
      x.globalAlpha=Math.min(1,.6+lb*.6);x.fillStyle=lb>.9?'#f4fff9':lb>.72?'#b6ffd8':lb>.52?'#5ef0aa':'#2bbf80';

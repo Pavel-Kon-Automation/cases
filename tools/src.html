@@ -561,20 +561,16 @@ function wkR(l){const d=WX[l==='en'?'en':'ua'];
 .ct{text-align:center;padding:clamp(36px,6vw,72px) 20px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(120% 140% at 50% 0%,rgba(255,46,126,.18),transparent 60%),rgba(10,13,19,.75)}
 .ct h2{font-size:clamp(28px,4vw,46px);margin-bottom:14px}.ct p{color:#b9c0cc;max-width:32em;margin:0 auto 26px}
 .cl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-/* Telegram button in the contact card: blue shimmer, light sweep, glows on hover */
+/* Telegram button in the contact card: slow blue shimmer, glows on hover */
 .btn.tgb{position:relative;overflow:hidden;isolation:isolate;color:#fff;border:0;
  background:linear-gradient(115deg,#1d4ed8 0%,#22a6f2 22%,#6a8dff 42%,#22c3e6 62%,#3b6cf0 80%,#1d4ed8 100%);background-size:250% 100%;
  animation:tgflow 8s linear infinite;box-shadow:0 10px 40px -10px rgba(34,166,242,.75),inset 0 1px 0 rgba(255,255,255,.35);
  transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .3s,filter .3s}
-.btn.tgb::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);animation:tgshine 4s ease-in-out infinite}
 .btn.tgb svg{width:19px;height:19px;flex:none;margin-left:-4px}
 .btn.tgb:hover,.btn.tgb:focus-visible{transform:translateY(-3px) scale(1.05);filter:brightness(1.12) saturate(1.2);
  box-shadow:0 0 0 3px rgba(34,195,230,.28),0 16px 50px -8px rgba(34,166,242,.95),0 0 34px rgba(106,141,255,.6),inset 0 1px 0 rgba(255,255,255,.45)}
-.btn.tgb:hover::before{animation-duration:1.2s}
 @keyframes tgflow{to{background-position:-166.667% 0}}
-@keyframes tgshine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-@media(prefers-reduced-motion:reduce){.btn.tgb,.btn.tgb::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.btn.tgb{animation:none}}
 .egg{position:relative;overflow:hidden;padding:clamp(36px,6vw,64px) 0 clamp(40px,5vw,56px)}
 /* Small Matrix-style monitor: black CRT screen, the signature types inside it */
 .egg .mon{position:relative;z-index:1;width:min(310px,78%);margin:0 auto;padding:13px 15px 15px;border-radius:12px;

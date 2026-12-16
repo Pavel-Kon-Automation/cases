@@ -1,9 +1,9 @@
 <!--BTNFX-->
 <style>
 /* Hero buttons: react like the case cards — spotlight under the pointer, glowing contour, calm tilt.
-   Colour of the main button comes from variables (--pbg …), so a variant is one block of variables. */
-:root{--pbg:linear-gradient(90deg,#ff2e7e,#e0115f);--pbs:100% 100%;--pan:none;--pbd:0;--pfg:#fff;
- --gl:rgba(255,46,126,.7);--gl2:rgba(255,46,126,.45);--ring:rgba(255,46,126,.25);--hl:#fff;--sp:rgba(255,255,255,.3)}
+   Main button colour: variant «Аврора» (cyan → green shimmer), chosen 16.12.2026 on btn-lab.html. */
+:root{--pbg:linear-gradient(115deg,#0f9fb5 0%,#22c3e6 22%,#2ee59d 45%,#19b9a0 65%,#22c3e6 82%,#0f9fb5 100%);--pbs:250% 100%;--pan:bflow 9s linear infinite;--pbd:0;--pfg:#04141a;
+ --gl:rgba(34,195,230,.7);--gl2:rgba(46,229,157,.5);--ring:rgba(46,229,157,.28);--hl:#fff;--sp:rgba(255,255,255,.45)}
 .btn.p{background:var(--pbg);background-size:var(--pbs);animation:var(--pan);border:var(--pbd);color:var(--pfg);box-shadow:0 10px 40px -10px var(--gl)}
 .btn.p .lb{background:var(--ptx,none);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:var(--ptf,currentColor);animation:var(--plan,none)}
 .btn.p .ar{color:var(--par,inherit);-webkit-text-fill-color:var(--par,currentColor)}

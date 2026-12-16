@@ -14,7 +14,9 @@ def hero_markup(s):
 
 if __name__ == '__main__':
     s = (R / 'index.html').read_text(encoding='utf-8')
-    s = hero_markup(s)
+    s = re.sub(r'<!--BTNFX-->.*?<!--/BTNFX-->\n', '', s, flags=re.S)  # live copy; the test page adds its own
+    if NEW_P not in s:
+        s = hero_markup(s)
     fx = (R / 'tools' / 'btn_fx.html').read_text(encoding='utf-8')
     var = (R / 'tools' / 'btn_variants.html').read_text(encoding='utf-8')
     assert s.count('</body>') == 1 and s.count('<title>AI Automator Portfolio</title>') == 1

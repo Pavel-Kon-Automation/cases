@@ -1,0 +1,52 @@
+<!--BTNFX-->
+<style>
+/* Hero buttons: react like the case cards — spotlight under the pointer, glowing contour, calm tilt.
+   Colour of the main button comes from variables (--pbg …), so a variant is one block of variables. */
+:root{--pbg:linear-gradient(90deg,#ff2e7e,#e0115f);--pbs:100% 100%;--pan:none;--pbd:0;--pfg:#fff;
+ --gl:rgba(255,46,126,.7);--gl2:rgba(255,46,126,.45);--ring:rgba(255,46,126,.25);--hl:#fff;--sp:rgba(255,255,255,.3)}
+.btn.p{background:var(--pbg);background-size:var(--pbs);animation:var(--pan);border:var(--pbd);color:var(--pfg);box-shadow:0 10px 40px -10px var(--gl)}
+.btn.p .lb{background:var(--ptx,none);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:var(--ptf,currentColor);animation:var(--plan,none)}
+.btn.p .ar{color:var(--par,inherit);-webkit-text-fill-color:var(--par,currentColor)}
+@keyframes bflow{to{background-position:-166.667% 0}}
+@keyframes bflow2{to{background-position:0 0,-166.667% 0}}
+@keyframes tflow{to{background-position:-166.667% 0}}
+
+.hb{position:relative;isolation:isolate;will-change:transform;
+ transition:transform .7s cubic-bezier(.22,.61,.36,1),box-shadow .7s ease,background-color .7s ease,border-color .7s ease}
+.hb.hbt{transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .7s ease,background-color .7s ease,border-color .7s ease}
+.hb>*:not(.hsp){position:relative}
+.hb .lb{display:inline-block;transform:translate(calc(var(--dx,0)*2px),calc(var(--dy,0)*1.5px));transition:transform .5s ease}
+/* light that follows the pointer */
+.hb .hsp{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s ease;
+ background:radial-gradient(130px circle at var(--mx,50%) var(--my,50%),var(--sp),transparent 70%)}
+/* contour that lights up near the pointer */
+.hb::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .7s ease;
+ background:radial-gradient(110px circle at var(--mx,50%) var(--my,50%),var(--hl),transparent 72%),linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hb:hover .hsp,.hb:focus-visible .hsp,.hb:hover::before,.hb:focus-visible::before{opacity:1}
+.hb:hover,.hb:focus-visible{transform:translateY(-3px) scale(1.03)}
+.hb:active{transform:translateY(-1px) scale(.98)!important;transition-duration:.15s}
+.hb.p:hover,.hb.p:focus-visible{box-shadow:0 0 0 3px var(--ring),0 16px 50px -8px var(--gl),0 0 34px var(--gl2)}
+.hb .ar{display:inline-block;font-style:normal}
+.hb.p:hover .ar{animation:arb 1.8s ease-in-out infinite}
+@keyframes arb{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+/* Telegram button: glass that turns blue, contour, the plane lifts off a little */
+.hero .cta .btn.htg{gap:9px;background:rgba(255,255,255,.02);--hl:#8fe9ff;--sp:rgba(34,195,230,.24)}
+.htg svg{width:18px;height:18px;flex:none;margin-left:-3px;color:#5fd3f3;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.htg:hover,.htg:focus-visible{border-color:rgba(34,195,230,.55);background:rgba(34,195,230,.09);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ box-shadow:0 0 0 3px rgba(34,195,230,.14),0 14px 40px -12px rgba(34,195,230,.7),0 0 26px rgba(34,195,230,.22)}
+.htg:hover svg,.htg:focus-visible svg{transform:translate(2px,-2px) rotate(-10deg)}
+@media(prefers-reduced-motion:reduce){.hb,.hb .lb,.htg svg{transition:none}.hb:hover,.hb:focus-visible{transform:none}}
+</style>
+<script>
+(()=>{const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.hero .cta .btn').forEach(b=>{b.classList.add('hb');const s=document.createElement('span');s.className='hsp';s.setAttribute('aria-hidden','true');b.prepend(s);
+ if(!fine)return;
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  b.style.setProperty('--mx',(x*100).toFixed(1)+'%');b.style.setProperty('--my',(y*100).toFixed(1)+'%');if(calm)return;
+  b.style.setProperty('--dx',((x-.5)*2).toFixed(3));b.style.setProperty('--dy',((y-.5)*2).toFixed(3));b.classList.add('hbt');
+  b.style.transform=`perspective(520px) translateY(-3px) scale(1.04) rotateX(${((.5-y)*14).toFixed(2)}deg) rotateY(${((x-.5)*10).toFixed(2)}deg)`});
+ b.addEventListener('pointerleave',()=>{b.classList.remove('hbt');b.style.transform='';b.style.removeProperty('--dx');b.style.removeProperty('--dy')})})})();
+</script>
+<!--/BTNFX-->

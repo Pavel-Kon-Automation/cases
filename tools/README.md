@@ -128,3 +128,8 @@ Update 15.12 (6): variant B (KNOCK KNOCK one line) moved into index.html / src.h
 Update 15.12 (7): contact card #contact .ct joined the spotlight + tilt cards (tilt 0.8). Its Telegram button is .btn.tgb: blue flowing gradient (tgflow 8 s), Telegram plane icon, lift + scale + glow ring on hover.
 Update 15.12 (8): fast light sweep on the Telegram button removed, only the slow gradient shimmer stays.
 Update 15.12 (9): Telegram button hover is slower and smaller (0.7 s ease-out, scale 1.03, lift 2px), matching the calm pace of the site.
+
+## Hero buttons + colour test (16.12.2026)
+`tools/btn_fx.html` — hero buttons «Дивитись роботи» / «Написати в Telegram» react like the case cards: light under the pointer, contour lights up near it, calm tilt, label shifts a little, arrow bobs, Telegram plane lifts. Main-button colour comes from CSS variables (`--pbg`, `--gl` …).
+`tools/btn_variants.html` — 7 colour variants (0 pink now, 1 Аврора, 2 Індиго, 3 Смарагд, 4 Графіт і золото, 5 Хром, 6 Неон-контур) + test panel (bottom-left, choice in localStorage `btnv`).
+`python3 tools/make_btn_lab.py` → `btn-lab.html` (noindex). After the choice: put the variant's variables into `:root` in btn_fx.html, apply `hero_markup()` to index.html and tools/src.html, insert btn_fx before `</body>`.

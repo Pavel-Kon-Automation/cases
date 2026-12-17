@@ -443,13 +443,7 @@ d.rows.map((r,i)=>`<div class="bs-row" style="top:${146+i*102}px"><div class="bs
 <div class="bs-tx"><div class="bs-tt"><span>${r.t}</span></div><div class="bs-sb">${Array.isArray(r.sb)?`<span class="sa">${r.sb[0]}</span><span class="sz" style="opacity:0">${r.sb[1]}</span>`:`<span>${r.sb}</span>`}</div></div>
 <div class="bs-bar"><i></i></div><div class="bs-v"><span class="vb"></span><span class="vs"></span></div></div>`).join('')+`<div class="ft">${d.ft}</div>`;
  st._rows=[...st.querySelectorAll('.bs-row')];st._d=d;}
-const B={H0:3,TG:.4,GP:.25,RW:.9,RH:2.1,H1:3.1,BK:.9};
-/* highlight one row of «Було → Стало» (17.12.2026): a quick flash when it lights up, then a calm green pulse; the other rows step back */
-function bsHL(st,k,now,t0){const fl=Math.max(0,1-(now-(t0||now))/450),ph=.5+.5*Math.sin(now/1000*2.6);
- st._rows.forEach((row,i)=>{if(i!==k){row.style.opacity='.42';return}row.style.opacity='1';
-  row.style.borderColor=`rgba(46,229,157,${Math.min(1,.62+.25*ph+.3*fl)})`;
-  row.style.background=`linear-gradient(90deg,rgba(46,229,157,${.13+.05*ph+.18*fl}),rgba(255,255,255,.02))`;
-  row.style.boxShadow=`0 0 ${24+12*ph+30*fl}px -6px rgba(46,229,157,${Math.min(1,.6+.2*ph+.3*fl)}),inset 0 0 ${18*fl}px rgba(46,229,157,${.35*fl})`})}B.END=B.H0+B.TG+B.GP+5*(B.RW+B.RH)-B.RH;B.T=B.END+B.H1+B.BK;
+const B={H0:3,TG:.4,GP:.25,RW:.9,RH:2.1,H1:3.1,BK:.9};B.END=B.H0+B.TG+B.GP+5*(B.RW+B.RH)-B.RH;B.T=B.END+B.H1+B.BK;
 function bsState(t){const p=[0,0,0,0,0],g=[0,0,0,0,0];
  if(t<B.H0)return[p,0,g]; if(t<B.H0+B.TG)return[p,(t-B.H0)/B.TG,g];
  if(t>=B.END+B.H1){const q=1-cl((t-B.END-B.H1)/B.BK);return[[q,q,q,q,q],q,g]}
@@ -457,7 +451,7 @@ function bsState(t){const p=[0,0,0,0,0],g=[0,0,0,0,0];
  for(let i=0;i<5;i++){const s=t2+i*(B.RW+B.RH);p[i]=t>=s+B.RW?1:(t>=s?(t-s)/B.RW:0);
   if(t>=s&&t<s+B.RW+.6)g[i]=t<s+B.RW?cl((t-s)/.2):Math.max(0,1-(t-s-B.RW)/.6)}
  return[p,1,g]}
-function bsDraw(st,t){const [p,tog,pulse]=bsState(t),d=st._d;
+function bsDraw(st,t){const [p,tog,pulse]=bsState(t),d=st._d;(st._ov||[]).forEach(ov=>{p[ov.k]=Math.max(p[ov.k],ov.a);pulse[ov.k]=Math.max(pulse[ov.k],ov.a*(.55+.45*ov.f))});
  const k=st.querySelector('.k');k.style.left=(3+72*tog)+'px';k.style.borderColor=mx('#ff2e7e','#2ee59d',tog);k.style.background=tog<.5?'rgba(255,46,126,.14)':'rgba(46,229,157,.13)';
  st.querySelector('.t0').style.color=mx('#ff5a96','#8c94a3',tog);st.querySelector('.t1').style.color=mx('#8c94a3','#4df0ab',tog);
  d.rows.forEach((r,i)=>{const q=ez(cl(p[i])),gl=pulse[i],row=st._rows[i];
@@ -517,16 +511,14 @@ function animMount(l){AN=[];const c=document.getElementById('cyc'),b=document.ge
 (function loop(now){requestAnimationFrame(loop);AN.forEach(([w,f,T,fx])=>{
  /* a step of «Як я працюю» is under the pointer: the cycle shows that step and keeps it pulsing */
  if(w._hold!=null){try{f(w.querySelector('.stage'),w._hold*CS+.9+((now/1000)%1.2))}catch(e){}return}
- /* a «Ключова експертиза» card is under the pointer: the animation shows «Стало» and that card's row glows green */
- if(w._hl!=null){try{const st=w.querySelector('.stage');f(st,B.END+.5);bsHL(st,w._hl,now,w._hlT)}catch(e){}return}
+ /* a «Ключова експертиза» card was just hovered: its row shows «Стало» in green for a few seconds, the rest of the animation keeps its own pace */
+ if(w._hls&&w._hls.length){const st=w.querySelector('.stage');w._hls=w._hls.filter(h=>now-h.t<3300);st._ov=w._hls.map(h=>{const e=(now-h.t)/1000;return{k:h.k,a:h.off!=null?Math.min(e<2.7?1:1-(e-2.7)/.6,1-(now-h.off)/600):(e<2.7?1:1-(e-2.7)/.6),f:Math.max(0,1-e/.5)}}).filter(o=>o.a>0)}
  if(w._vis&&fx==null&&w._t0!=null){const t=Math.max(0,(now-w._t0)/1000);try{f(w.querySelector('.stage'),t%T)}catch(e){}}})})(performance.now());
 /* hovering a «Ключова експертиза» card lights its row in the «Було → Стало» animation; on leaving, the animation goes on */
-(()=>{const g=document.getElementById('exg');if(!g)return;
- g.addEventListener('mouseover',e=>{const a=e.target.closest('#exg>article[data-k]'),b=document.getElementById('bsw');if(!a||!b)return;const k=[...g.querySelectorAll(':scope>article[data-k]')].indexOf(a);
-  if(k>=0&&b._hl!==k){b._hl=k;b._hlT=performance.now()}});
- g.addEventListener('mouseout',e=>{const a=e.target.closest('#exg>article[data-k]'),b=document.getElementById('bsw');if(!a||!b||b._hl==null)return;
-  const to=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#exg>article[data-k]');if(to)return;
-  b._hl=null;b._t0=performance.now()-(B.END+.5)*1000;b.querySelectorAll('.bs-row').forEach(r=>r.style.opacity='')})})();
+(()=>{const g=document.getElementById('exg');if(!g)return;let cur=null;
+ g.addEventListener('mouseover',e=>{const a=e.target.closest('#exg>article[data-k]'),b=document.getElementById('bsw');if(!a||!b||a===cur)return;cur=a;
+  const k=[...g.querySelectorAll(':scope>article[data-k]')].indexOf(a);if(k<0)return;const now=performance.now();b._hls=(b._hls||[]).filter(h=>h.k!==k);b._hls.forEach(h=>{if(h.off==null)h.off=now});b._hls.push({k,t:now})});
+ g.addEventListener('mouseout',e=>{const a=e.target.closest('#exg>article[data-k]');if(!a)return;const to=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#exg>article[data-k]');if(to!==a)cur=to||null})})();
 /* hovering a step lights the same step in the cycle on the right (17.12.2026); on leaving, the cycle goes on from there */
 (()=>{const w=document.getElementById('wk');if(!w)return;
  w.addEventListener('mouseover',e=>{const a=e.target.closest('article.fold'),c=document.getElementById('cyc');if(!a||!c)return;const k=[...w.querySelectorAll(':scope>article.fold')].indexOf(a);if(k>=0)c._hold=k});

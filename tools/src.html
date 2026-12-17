@@ -180,6 +180,10 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 .nl>a.nfl::after{animation:navfl .75s cubic-bezier(.3,.7,.4,1) forwards}
 @keyframes navfl{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
 .nl>a:hover{color:#fff}
+/* navigation in the hero-button style (17.12.2026): Unbounded caps, a barely visible outline that gives way to the glass on hover */
+.nl{gap:8px}
+.nl>a{font:600 12px/1 Unbounded,Manrope,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:10px 15px;border:1px solid rgba(255,255,255,.09);transition:color .35s ease,border-color .45s ease}
+.nl>a:hover,.nl>a:focus-visible{border-color:transparent}
 @media(prefers-reduced-motion:reduce){.shim,.lang .lt,.nl>a.nfl::after,.lang button.nfl::after{animation:none!important}}
 @media(max-width:720px){.nl a{display:none}}
 </style>

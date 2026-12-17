@@ -1104,7 +1104,9 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.client
    if(c){c.style.removeProperty('--sc');void c.offsetWidth;c.classList.add('scan');spark(mx,my,10,true,KG);if(now-lastNs>4000){lastNs=now;const tt=document.createElement('span');tt.className='fxlt ns';tt.textContent='there is no spoon';tt.style.setProperty('--x',(mx+16)+'px');tt.style.setProperty('--y',(my-22)+'px');tt.addEventListener('animationend',()=>tt.remove());B.appendChild(tt)}}}
   const cdl=t&&t.closest('#cg .cd'),en=document.documentElement.lang==='en';lb.textContent=cdl?(en?'▶ RUN · open case':'▶ RUN · відкрити кейс'):(t&&t.closest('.mtx,.hero-tg')?'▶ Telegram':'');lb.classList.toggle('v',!!lb.textContent)}
  if((on(7)||on(10)||on(11)||on(12))&&!cRun){cRun=true;requestAnimationFrame(cLoop)}},{passive:true});
-document.addEventListener('mouseleave',()=>{cd.classList.remove('v');wd.classList.remove('v');k2.classList.remove('v');lb.classList.remove('v');spn.classList.remove('v')});
+document.addEventListener('mouseleave',()=>{cd.classList.remove('v');wd.classList.remove('v');k2.classList.remove('v');lb.classList.remove('v');spn.classList.remove('v');
+ /* forget the card under the cursor, so coming back to the same card flashes again */
+ if(scEl){scEl.classList.remove('scan');scEl=null}if(spEl){spEl.classList.remove('scan');spEl=null;spn.classList.remove('bend')}if(litEl){litEl.classList.remove('lum');litEl=null;wd.classList.remove('lumos')}});
 function cLoop(){cd.style.transform=`translate3d(${mx}px,${my}px,0)`;vx+=((mx-px)-vx)*.2;px=mx;wr+=((Math.max(-14,Math.min(14,vx*.9)))-wr)*.15;
  wd.style.transformOrigin='5.9px 5.9px';wd.style.transform=`translate3d(${mx-5.9}px,${my-5.9}px,0) rotate(${wr.toFixed(2)}deg)`;
  k2.style.transform=`translate3d(${mx}px,${my}px,0)`;lb.style.transform=`translate3d(${mx+22}px,${my+30}px,0)`;if(on(12)){SPN.step(spEl?1:0,!!spEl);spn.style.transform=`translate3d(${mx-45}px,${my-40}px,0) rotate(${(-45+wr*.6).toFixed(2)}deg) scale(1.3)`}
@@ -1138,6 +1140,8 @@ addEventListener('resize',()=>{lzDirty=true});addEventListener('hashchange',()=>
 const Q={x:-999,y:-999,in:false,tg:null,clicks:[]};
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;Q.x=e.clientX;Q.y=e.clientY;Q.in=true;Q.tg=e.target},{passive:true});
 document.addEventListener('mouseleave',()=>{Q.in=false});
+/* the page scrolls under a still cursor: replay a pointermove, so the card that is now under the cursor gets its hover flash and later moves are compared with the right card */
+let fxScr=0;addEventListener('scroll',()=>{if(fxScr||!Q.in)return;fxScr=requestAnimationFrame(()=>{fxScr=0;const el=document.elementFromPoint(Q.x,Q.y);if(el)el.dispatchEvent(new PointerEvent('pointermove',{clientX:Q.x,clientY:Q.y,pointerType:'mouse',bubbles:true}))})},{passive:true});
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')Q.clicks.push({x:e.clientX,y:e.clientY})},{passive:true});
 const hotB=()=>{const b=Q.tg&&Q.tg.closest&&Q.tg.closest('a,button,.btn,[role=button]');return b&&!b.closest('#cpk,#fxp')?b:null};
 const hotC=()=>Q.tg&&Q.tg.closest&&Q.tg.closest('.fxs');

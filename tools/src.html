@@ -344,6 +344,8 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 /* «Як я працюю»: compact steps next to the cycle animation — text opens on hover (desktop), the button pins it open / closes it */
 #wk{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 18px;align-items:stretch}
 #wk>.anim{grid-column:2;grid-row:1/span 5;position:sticky;top:96px}
+/* steady block height (17.12.2026): an empty last row takes up the space of the tallest opened step, so opening steps 4 / 5 no longer moves the animation */
+@media(hover:hover) and (pointer:fine) and (min-width:761px){#wk.wkfix{grid-template-rows:repeat(5,auto) 1fr}#wk.wkfix>.anim{grid-row:1/-1}}
 #wk>article.fold{grid-column:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"num meta btn" "num title btn" "dt dt dt";column-gap:16px;row-gap:5px;align-content:center;padding:14px 20px;cursor:pointer}
 #wk .num{grid-area:num;align-self:center;width:44px;height:44px;font-size:19px}
 #wk .meta{grid-area:meta;display:flex;align-items:center;gap:12px;align-self:end}
@@ -494,7 +496,18 @@ function wkR(l){const d=WX[l==='en'?'en':'ua'];
  document.getElementById('wk').innerHTML=d.steps.map((s,i)=>`<article class="rv fold" style="--c:${WC[i]}"><span class="num">${i+1}</span><div class="meta"><div class="lb">${d.sl} ${i+1} / 5</div><div class="dots">${[0,1,2,3,4].map(k=>`<i class="${k<=i?'f':''}${k===i?' cur':''}" style="${k<=i?'background:'+WC[k]:''}"></i>`).join('')}</div></div><h3>${s[0]}</h3><button type="button" class="nx" aria-expanded="false"><span>${d.mr}</span><span>${d.ls}</span><i aria-hidden="true">↓</i></button><div class="dt"><div><p>${s[1]}</p></div></div></article>`).join('')+'<div class="anim" id="cyc"><div class="stage"></div></div>';
  document.getElementById('exg').innerHTML=d.ex.map((e,i)=>`<article class="rv" style="--c:${WC[i]}"><div class="top"><span class="ico">${e[0]}</span><h3>${e[1]}</h3></div><div class="ba"><em>${d.bf}</em><p>${e[3]}</p></div><div class="ba af"><em>${d.af}</em><p>${e[4]}</p></div></article>`).join('')+'<div class="anim" id="bsw"><div class="stage"></div></div>';
  animMount(l==='en'?'en':'ua');
+ requestAnimationFrame(wkFix);
 }
+/* «Як я працюю»: keep the block as tall as it is with the biggest step opened, so the sticky animation on the right does not jump when the visitor moves between steps */
+function wkFix(){const wk=document.getElementById('wk');if(!wk)return;
+ const ok=matchMedia('(hover:hover) and (pointer:fine) and (min-width:761px)').matches&&!wk.closest('.fxpin');
+ wk.classList.toggle('wkfix',ok);if(!ok){wk.style.minHeight='';return}
+ const A=[...wk.querySelectorAll(':scope>article.fold')];if(!A.length)return;
+ const gap=parseFloat(getComputedStyle(wk).rowGap)||0;let base=gap*(A.length-1),mx=0;
+ A.forEach(a=>{const dt=a.querySelector('.dt'),inn=dt&&dt.firstElementChild;const cur=dt?dt.offsetHeight:0;base+=a.offsetHeight-cur;if(inn)mx=Math.max(mx,inn.scrollHeight)});
+ wk.style.minHeight=Math.ceil(base+mx)+'px'}
+addEventListener('resize',()=>requestAnimationFrame(wkFix));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAnimationFrame(wkFix));
 </script>
 
 <style>

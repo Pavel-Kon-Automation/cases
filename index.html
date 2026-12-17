@@ -1,24 +1,25 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
    <link rel="icon" type="image/png" href="./favicon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Automator Portfolio</title>
-<meta name="description" content="AI-агенти та автоматизації на n8n: голосові агенти, кваліфікація лідів, обробка звернень, контроль якості дзвінків. 6 кейсів з реальними цифрами.">
+<meta name="description" content="AI agents and automations on n8n: voice agents, lead qualification, support autopilots, call quality control. 6 case studies with real numbers.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Automator">
 <meta property="og:title" content="Pavlo Konotopets — AI Business Automation">
-<meta property="og:description" content="AI-агенти та автоматизації на n8n: голосові агенти, кваліфікація лідів, обробка звернень, контроль якості дзвінків. 6 кейсів з реальними цифрами.">
+<meta property="og:description" content="AI agents and automations on n8n: voice agents, lead qualification, support autopilots, call quality control. 6 case studies with real numbers.">
 <meta property="og:url" content="https://pavel-kon-automation.github.io/cases/">
 <meta property="og:image" content="https://pavel-kon-automation.github.io/cases/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI Business Automation — Pavlo Konotopets: n8n, AI-агенти, Voice AI, CRM">
-<meta property="og:locale" content="uk_UA">
+<meta property="og:image:alt" content="AI Business Automation — Pavlo Konotopets: n8n, AI agents, Voice AI, CRM">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="uk_UA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pavlo Konotopets — AI Business Automation">
-<meta name="twitter:description" content="AI-агенти та автоматизації на n8n. 6 кейсів з реальними цифрами.">
+<meta name="twitter:description" content="AI agents and automations on n8n. 6 case studies with real numbers.">
 <meta name="twitter:image" content="https://pavel-kon-automation.github.io/cases/og.png">
 <meta name="claude:search" content="A dark, animated portfolio website for an AI automation engineer, Pavlo Konotopets, working with n8n, voice AI agents and CRM integrations. Visitors browse six case studies, open a full page for each case with the problem, solution, workflow steps, before-and-after results and roadmap, switch between Ukrainian and English, and contact the author on Telegram. Glowing pink, cyan and green gradients over a near-black background, with an animated workflow diagram in the hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -661,12 +662,14 @@ function setL(l){
   cards();wkR(L);
   if(previousCards.length)document.querySelectorAll('#wk .rv, #exg .rv').forEach(e=>e.classList.add('on'));
   const c=C.find(x=>x.k===location.hash.slice(1));if(c){casePage(c);document.title=c[L].head+' · AI Automator'}
-  try{localStorage.setItem('pl',l)}catch(e){}
+  try{localStorage.setItem('lang',l)}catch(e){}
 }
 document.getElementById('lu').onclick=()=>setL('ua');
 document.getElementById('le').onclick=()=>setL('en');
-let saved='ua';try{saved=localStorage.getItem('pl')||'ua'}catch(e){}
-setL(saved==='en'?'en':'ua');
+/* English by default (decided 17.12.2026); ?lang=ua / ?lang=en in the link overrides; the visitor's own choice is remembered */
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+const qLang=new URLSearchParams(location.search).get('lang');if(qLang==='ua'||qLang==='en')saved=qLang;
+setL(saved==='ua'?'ua':'en');
 addEventListener('hashchange',route);route();
 
 const dots=document.getElementById('dots'),cols=['#ff2e7e','#22c3e6','#2ee59d','#ff2e7e','#22c3e6','#2ee59d'];

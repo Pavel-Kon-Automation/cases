@@ -57,6 +57,8 @@ a{color:inherit}
 .hero .lead{font-size:15px;max-width:34em}
 .hero .cta{gap:10px;margin-top:18px}
 .hero .cta .btn{padding:10px 18px;font-size:14px}
+/* hero buttons (17.12.2026): site font Unbounded, all caps, even letter spacing; main button shimmers in all the site colours like the logo */
+.hero .cta .btn{font-family:Unbounded,Manrope,sans-serif;font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
 .hero>div:first-child{justify-content:center}
 .hero-right{gap:12px!important}
 .hero-avatar-frame{width:var(--av,400px)!important;height:var(--av,400px);align-self:flex-end;border-radius:50%!important}
@@ -824,7 +826,7 @@ mon.addEventListener('mouseenter',play);mon.addEventListener('mouseleave',stop);
 <style>
 /* Hero buttons: react like the case cards — spotlight under the pointer, glowing contour, calm tilt.
    Main button colour: variant «Аврора» (cyan → green shimmer), chosen 16.12.2026 on btn-lab.html. */
-:root{--pbg:linear-gradient(90deg,#0f9fb5 0%,#22c3e6 22%,#2ee59d 45%,#19b9a0 65%,#22c3e6 82%,#0f9fb5 100%);--pbs:250% 100%;--pan:bflow 9s linear infinite;--pbd:0;--pfg:#04141a;
+:root{--pbg:linear-gradient(90deg,#ff2e7e 0%,#a35bd6 17%,#22c3e6 34%,#2ee59d 52%,#22c3e6 70%,#a35bd6 85%,#ff2e7e 100%);--pbs:250% 100%;--pan:bflow 12s linear infinite;--pbd:0;--pfg:#07090d;
  --gl:rgba(34,195,230,.7);--gl2:rgba(46,229,157,.5);--ring:rgba(46,229,157,.28);--hl:#fff;--sp:rgba(255,255,255,.45)}
 .btn.p{background:var(--pbg);background-size:var(--pbs);animation:var(--pan);border:var(--pbd);color:var(--pfg);box-shadow:0 10px 40px -10px var(--gl)}
 .btn.p .lb{background:var(--ptx,none);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:var(--ptf,currentColor);animation:var(--plan,none)}

@@ -524,7 +524,7 @@ function animMount(l){AN=[];const c=document.getElementById('cyc'),b=document.ge
  g.addEventListener('mouseover',e=>{const a=e.target.closest('#exg>article[data-k]'),b=document.getElementById('bsw');if(!a||!b||a===cur)return;cur=a;
   const k=[...g.querySelectorAll(':scope>article[data-k]')].indexOf(a);if(k<0)return;const now=performance.now();b._hls=(b._hls||[]).filter(h=>h.k!==k);b._hls.forEach(h=>{if(h.off==null)h.off=now});b._hls.push({k,t:now})});
  g.addEventListener('mouseout',e=>{const a=e.target.closest('#exg>article[data-k]');if(!a)return;const to=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#exg>article[data-k]');if(to===a)return;
-  if(!to){const b=document.getElementById('bsw'),now=performance.now();if(b&&b._hls)b._hls.forEach(h=>{if(h.off==null)h.off=now})}cur=to||null})})();
+  if(!to){const b=document.getElementById('bsw'),now=performance.now();if(b&&b._hls)b._hls.forEach(h=>{if(h.off==null)h.off=now});cur=null}})})();
 /* hovering a step lights the same step in the cycle on the right (17.12.2026); on leaving, the cycle goes on from there */
 (()=>{const w=document.getElementById('wk');if(!w)return;
  w.addEventListener('mouseover',e=>{const a=e.target.closest('article.fold'),c=document.getElementById('cyc');if(!a||!c)return;const k=[...w.querySelectorAll(':scope>article.fold')].indexOf(a);if(k>=0)c._hold=k});

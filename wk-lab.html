@@ -1425,15 +1425,29 @@ apply(true);
 </script>
 <!--/FX-->
 <style>
-/* ===== TEST: how the steps of «Як я працюю» open (wk-lab.html only) ===== */
-/* no opening on a plain hover of the step in both variants */
-@media(hover:hover) and (pointer:fine){
- [data-fv] #wk article.fold:not(.open):not(.hv):hover .dt{grid-template-rows:0fr;opacity:0}
+/* ===== TEST: «Як я працюю» — A: details in the cycle panel · C: tidy click accordion (wk-lab.html only) ===== */
+@media(hover:hover) and (pointer:fine){[data-fv] #wk article.fold:not(.open):hover .dt{grid-template-rows:0fr;opacity:0}
  [data-fv] #wk article.fold:not(.open):not(.shut):hover .nx{opacity:1;visibility:visible}}
-/* variant 1: hovering «Деталі» opens the step, it stays open while the pointer is on the step */
-[data-fv="1"] #wk article.fold.hv .dt{grid-template-rows:1fr;opacity:1}
-[data-fv="1"] #wk article.fold.hv .nx i{transform:rotate(180deg)}
-[data-fv="1"] #wk article.fold.hv{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+
+/* A — steps never open; hovering a step moves the circle up and shows the step's text under it */
+[data-fv="A"] #wk .nx{display:none}
+[data-fv="A"] #wk>article.fold{cursor:default;transition:border-color .35s ease,background-color .35s ease}
+[data-fv="A"] #wk>article.fold.act{border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 6%,transparent)}
+[data-fv="A"] #wk{min-height:0!important}
+.cyw{position:absolute;inset:0;transform-origin:360px 130px;transition:transform .55s cubic-bezier(.22,.7,.25,1)}
+.cyd{position:absolute;left:44px;right:44px;top:452px;bottom:34px;opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,.7,.25,1);pointer-events:none}
+.cyd .cdk{font:700 15px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;margin-bottom:14px}
+.cyd .cdt{font:600 24px/1.42 Manrope,sans-serif;color:#dfe4ea}
+.cyd.sw{animation:cydsw .35s ease}
+@keyframes cydsw{0%{opacity:.25;transform:translateY(6px)}100%{opacity:1;transform:none}}
+[data-fv="A"] .anim.hov .cyw{transform:scale(.6)}
+[data-fv="A"] .anim.hov .cyd{opacity:1;transform:none}
+
+/* C — the whole step opens on click, one at a time; a round arrow button of fixed size instead of «Деталі / Згорнути» */
+[data-fv="C"] #wk .nx{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}
+[data-fv="C"] #wk .nx span{display:none!important}
+[data-fv="C"] #wk .nx i{font-size:16px;line-height:1}
+
 /* test panel */
 #fvp{position:fixed;left:16px;bottom:16px;z-index:10001;max-width:min(640px,calc(100vw - 32px));padding:12px 14px 14px;border-radius:18px;
  border:1px solid rgba(255,255,255,.12);background:rgba(7,9,13,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
@@ -1447,27 +1461,34 @@ apply(true);
 .fvc[aria-pressed=true]{border-color:#2ee59d;color:#fff;background:rgba(46,229,157,.1)}
 </style>
 <div id="fvp" role="region" aria-label="Тест шагов">
- <div class="fvh"><span>ТЕСТ · блок <b>«Як я працюю»</b> — наведи на шаги и на «Деталі»</span><button type="button" id="fvx">свернуть</button></div>
+ <div class="fvh"><span>ТЕСТ · блок <b>«Як я працюю»</b> — поводи мышкой по шагам</span><button type="button" id="fvx">свернуть</button></div>
  <div class="fvl"></div>
 </div>
 <script>
-(()=>{const H=document.documentElement,P=document.getElementById('fvp'),L=P.querySelector('.fvl');
-const V=[['1','1 · Открывается от наведения на «Деталі»'],['2','2 · Только по клику, открыт один шаг']];
+(()=>{const H=document.documentElement,P=document.getElementById('fvp'),L=P.querySelector('.fvl'),w=document.getElementById('wk');
+const V=[['A','A · Подробности в круге справа'],['C','C · Классика: клик, открыт один шаг']];
 L.innerHTML=V.map(([v,t])=>`<button type="button" class="fvc" data-v="${v}">${t}</button>`).join('');
-const clear=()=>document.querySelectorAll('#wk article.fold').forEach(a=>{a.classList.remove('hv','open','shut');const b=a.querySelector('.nx');b&&b.setAttribute('aria-expanded',false)});
-const set=v=>{H.dataset.fv=v;clear();L.querySelectorAll('.fvc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));try{localStorage.setItem('fvlab',v)}catch(e){}};
-let v='1';try{v=localStorage.getItem('fvlab')||'1'}catch(e){}set(v);
+const steps=()=>[...w.querySelectorAll(':scope>article.fold')];
+const clear=()=>{steps().forEach(a=>{a.classList.remove('open','shut','act');const b=a.querySelector('.nx');b&&b.setAttribute('aria-expanded',false)});const c=document.getElementById('cyc');c&&c.classList.remove('hov')};
+const set=v=>{H.dataset.fv=v;clear();L.querySelectorAll('.fvc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));try{localStorage.setItem('fvlab2',v)}catch(e){}if(typeof wkFix==='function')requestAnimationFrame(wkFix)};
+let v='A';try{v=localStorage.getItem('fvlab2')||'A'}catch(e){}set(v);
 L.addEventListener('click',e=>{const b=e.target.closest('.fvc');if(b)set(b.dataset.v)});
-const w=document.getElementById('wk');let tm=null;
-/* variant 1: «Деталі» under the pointer for 150 ms opens the step */
-w.addEventListener('mouseover',e=>{if(H.dataset.fv!=='1')return;const b=e.target.closest('.nx');if(!b)return;const a=b.closest('article.fold');
- if(a.classList.contains('open')||a.classList.contains('hv'))return;clearTimeout(tm);tm=setTimeout(()=>{a.classList.add('hv')},150)});
-w.addEventListener('mouseout',e=>{const b=e.target.closest('.nx');if(b&&!b.contains(e.relatedTarget))clearTimeout(tm);
- const a=e.target.closest('article.fold');if(a&&!a.contains(e.relatedTarget))a.classList.remove('hv')});
-/* after the site's own click toggle: closing also drops the hover state; variant 2 keeps only one step open */
-w.addEventListener('click',e=>{const a=e.target.closest('article.fold');if(!a)return;setTimeout(()=>{const o=a.classList.contains('open');
- if(!o)a.classList.remove('hv');
- if(H.dataset.fv==='2'&&o)w.querySelectorAll('article.fold.open').forEach(x=>{if(x!==a){x.classList.remove('open');x.classList.add('shut');const b=x.querySelector('.nx');b&&b.setAttribute('aria-expanded',false)}})},0)});
+/* A: wrap the circle so it can move, add the text panel (rebuilt after a language switch) */
+const prep=()=>{const c=document.getElementById('cyc');if(!c)return null;const st=c.querySelector('.stage');if(!st.querySelector('.cyw')){const wr=document.createElement('div');wr.className='cyw';
+ [st.querySelector('.cy-svg'),st.querySelector('.cy-c')].forEach(x=>x&&wr.appendChild(x));st.appendChild(wr);const d=document.createElement('div');d.className='cyd';d.innerHTML='<div class="cdk"></div><div class="cdt"></div>';st.appendChild(d)}return c};
+let cur=null;
+w.addEventListener('mouseover',e=>{if(H.dataset.fv!=='A')return;const a=e.target.closest('article.fold');if(!a||a===cur)return;const c=prep();if(!c)return;
+ const k=steps().indexOf(a),st=c.querySelector('.stage'),d=st.querySelector('.cyd'),col=getComputedStyle(a).getPropertyValue('--c');
+ steps().forEach(x=>x.classList.toggle('act',x===a));cur=a;
+ d.querySelector('.cdk').textContent=(a.querySelector('.lb')||{}).textContent||'';d.querySelector('.cdk').style.color=col;
+ d.querySelector('.cdt').innerHTML=(a.querySelector('.dt p')||{}).innerHTML||'';
+ d.classList.remove('sw');void d.offsetWidth;if(c.classList.contains('hov'))d.classList.add('sw');c.classList.add('hov')});
+w.addEventListener('mouseout',e=>{if(H.dataset.fv!=='A')return;const to=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#wk>article.fold');if(to)return;
+ const a=e.target.closest('article.fold');if(!a)return;cur=null;steps().forEach(x=>x.classList.remove('act'));const c=document.getElementById('cyc');c&&c.classList.remove('hov')});
+/* A: no opening on click; C: one step open at a time */
+w.addEventListener('click',e=>{if(H.dataset.fv==='A'&&e.target.closest('article.fold')){e.stopPropagation();e.preventDefault()}},true);
+w.addEventListener('click',e=>{if(H.dataset.fv!=='C')return;const a=e.target.closest('article.fold');if(!a)return;setTimeout(()=>{if(!a.classList.contains('open'))return;
+ steps().forEach(x=>{if(x!==a&&x.classList.contains('open')){x.classList.remove('open');x.classList.add('shut');const b=x.querySelector('.nx');b&&b.setAttribute('aria-expanded',false)}})},0)});
 document.getElementById('fvx').addEventListener('click',()=>{const m=P.classList.toggle('min');document.getElementById('fvx').textContent=m?'показать':'свернуть'});})();
 </script>
 </body>

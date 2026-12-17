@@ -1354,7 +1354,7 @@ apply(true);
  50%{box-shadow:0 0 0 3px rgba(34,195,230,.07),0 0 20px -2px rgba(34,195,230,.38);border-color:rgba(34,195,230,.6)}}
 
 /* 1 · Аврора-контур: the outline slowly flows cyan → green → pink */
-[data-lv="1"] .lang{border:1.5px solid transparent;
+[data-lv="1"] .lang{border:2px solid transparent;box-shadow:0 0 14px -5px rgba(34,195,230,.55);
  background:linear-gradient(#0a0d13,#0a0d13) padding-box,linear-gradient(90deg,#22c3e6 0%,#2ee59d 30%,#ff2e7e 55%,#22c3e6 80%,#2ee59d 100%,#22c3e6) border-box;
  background-size:100% 100%,250% 100%;animation:lflow2 10s linear infinite}
 [data-lv="1"] .lang button[aria-pressed=true]{background:rgba(34,195,230,.12);color:#fff}
@@ -1380,7 +1380,7 @@ apply(true);
 [data-lv="4"] .lang button[aria-pressed=true]{background:rgba(34,195,230,.14);color:#fff}
 
 /* 5 · Контур + буквы: flowing outline (1) and shimmering letters (3) together */
-[data-lv="5"] .lang{border:1.5px solid transparent;
+[data-lv="5"] .lang{border:2px solid transparent;box-shadow:0 0 14px -5px rgba(34,195,230,.55);
  background:linear-gradient(#0a0d13,#0a0d13) padding-box,linear-gradient(90deg,#22c3e6 0%,#2ee59d 30%,#ff2e7e 55%,#22c3e6 80%,#2ee59d 100%,#22c3e6) border-box;
  background-size:100% 100%,250% 100%;animation:lflow2 10s linear infinite}
 [data-lv="5"] .lang button[aria-pressed=true]{background:rgba(255,255,255,.07)}

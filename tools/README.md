@@ -133,3 +133,9 @@ Update 15.12 (9): Telegram button hover is slower and smaller (0.7 s ease-out, s
 `tools/btn_fx.html` — hero buttons «Дивитись роботи» / «Написати в Telegram» react like the case cards: light under the pointer, contour lights up near it, calm tilt, label shifts a little, arrow bobs, Telegram plane lifts. Main-button colour comes from CSS variables (`--pbg`, `--gl` …).
 `tools/btn_variants.html` — 7 colour variants (0 pink now, 1 Аврора, 2 Індиго, 3 Смарагд, 4 Графіт і золото, 5 Хром, 6 Неон-контур) + test panel (bottom-left, choice in localStorage `btnv`).
 `python3 tools/make_btn_lab.py` → `btn-lab.html` (noindex). After the choice: put the variant's variables into `:root` in btn_fx.html, apply `hero_markup()` to index.html and tools/src.html, insert btn_fx before `</body>`.
+
+## English by default + LinkedIn share links (17.12.2026)
+- `index.html` opens in English unless the visitor picked UA (localStorage key `lang`); `?lang=ua` / `?lang=en` in a link overrides.
+- `go/voice.html`, `go/salon.html`, `go/support.html` — share pages for LinkedIn project media: each has its own Open Graph card
+  (`og/case-*-en.png`, made with `cards_v3.py`; support uses `notion/card4_support_en.png`) and redirects to `../?lang=en#<case>`.
+- `lang-lab.html` (noindex) — test page with 5 variants of the UA / EN switch; the chosen one moves to `index.html`.

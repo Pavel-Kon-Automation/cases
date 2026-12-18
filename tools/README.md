@@ -186,3 +186,10 @@ Update 15.12 (9): Telegram button hover is slower and smaller (0.7 s ease-out, s
 - 18.12 (2): the name is no longer a caption under the avatar — it is written in small caps along the bottom-right edge inside the round photo (`.avc`, SVG textPath inside `.hero-tilt`, hidden on phones). Workflow tiles are now: voice AI agent WF2 (Happ init + post-call → BANT → Zoho CRM, from the Notion voice case), support autopilot (HouseBox email), call QA WF1; the call-QA WF3 tile was dropped.
 - 18.12 (3): workflow tiles = the 3 most in-demand schemes: voice AI agent (WF2, Notion voice case), lead handling for the beauty salon (main workflow from the Notion salon case; the sticky note with Klaviyo list IDs and n8n's side toolbar painted over), support autopilot (HouseBox email). Call QA tiles dropped. Screenshots of every case live in the Notion case pages (bottom, «notion-file-block» images) — fetch them there, not only on Drive.
 - Contacts: LinkedIn https://www.linkedin.com/in/pavlo-konotopets/ added next to the email.
+
+## Merge test: «Як я працюю» + «Ключова експертиза» + «Що ви отримуєте» (18.12.2026)
+`python3 tools/make_merge_lab.py` → `merge-lab-1.html`, `merge-lab-2.html`, `merge-lab-3.html` (noindex, not linked; switch 1/2/3 bottom-left). Each replaces #process and #expertise with one block `#mx` (mentor's format: 5 directions, «title: one sentence of business value»; `MXD` data UA/EN, `wkR` is overridden):
+1 «Методика + напрями» — «Що ви отримуєте» stays on top as the only number block; big card «Автоматизація бізнес-процесів» = 5 steps + the cycle animation, then 4 direction cards without numbers.
+2 «Цифри в картках» — the block replaces «Що ви отримуєте» at the top: 4 direction cards carry the 6 numbers (count-up), «Як я працюю» is a 5-step track with a travelling light.
+3 «Вкладки + Було → Стало» — «Що ви отримуєте» removed (the «Роботи» header moves under the avatar); 5 tabs + one combined animation: the 5 steps run, at «результат» the area's number turns Було → Стало, then the next area.
+Page height UA desktop / phone: now 5215 / 10212 · v1 4829 / 8842 · v2 4296 / 7709 · v3 3904 / 6759.

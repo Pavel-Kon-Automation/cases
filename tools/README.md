@@ -139,3 +139,8 @@ Update 15.12 (9): Telegram button hover is slower and smaller (0.7 s ease-out, s
 - `go/voice.html`, `go/salon.html`, `go/support.html` — share pages for LinkedIn project media: each has its own Open Graph card
   (`og/case-*-en.png`, made with `cards_v3.py`; support uses `notion/card4_support_en.png`) and redirects to `../?lang=en#<case>`.
 - `lang-lab.html` (noindex) — test page with 5 variants of the UA / EN switch; the chosen one moves to `index.html`.
+
+## Cursor fixes + hold-to-fill (18.12.2026)
+- Terminal (and the green dot) stop blinking and stay lit on everything a click opens or changes: `FX_ACT` = links, buttons, `[role=link]` (expertise cards → case), `[role=button]`, «Як я працюю» step cards. `hotB()` also counts `[role=link]`.
+- Зірка (35) and Небула (36): hold the left mouse button (>0.28 s) — sparks pour out of the cursor and in ~3.4 s fill the whole screen with a soft wash in the cursor colour; release — they stream back into the cursor with a slight swirl, the core flares. Code: `HD` / `hdDraw(m)` before `const ST={}`. No text selection while holding (`body.fxhold`); the click after a long hold is swallowed so releasing over a card does not open it. Off with prefers-reduced-motion.
+- tools/lab_fx.html was re-synced from the live FX block (it had fallen behind); make_site_fx.py round-trips to the same index.html.

@@ -193,3 +193,8 @@ Update 15.12 (9): Telegram button hover is slower and smaller (0.7 s ease-out, s
 2 «Цифри в картках» — the block replaces «Що ви отримуєте» at the top: 4 direction cards carry the 6 numbers (count-up), «Як я працюю» is a 5-step track with a travelling light.
 3 «Вкладки + Було → Стало» — «Що ви отримуєте» removed (the «Роботи» header moves under the avatar); 5 tabs + one combined animation: the 5 steps run, at «результат» the area's number turns Було → Стало, then the next area.
 Page height UA desktop / phone: now 5215 / 10212 · v1 4829 / 8842 · v2 4296 / 7709 · v3 3904 / 6759.
+
+### Merge test 4 (18.12.2026, his feedback on 1–3) — merge-lab-4.html, generator tools/make_merge_lab4.py
+- Voice AI agent work card: «5% → 12%» → «+140% продажів з тих самих заявок» (EN «more sales from the same leads») — only on the test page so far.
+- «Що ви отримуєте» and the old «Ключова експертиза» cards removed. Section #process = «Ключова експертиза» (5 lines «title: what I build», mentor format, no numbers, no case links) + «Як я працюю»: live 5 steps (hover / click opens as before) and on the right one panel with the step shown on the real voice-agent case (як було → справжня причина → вигода й план → 4 воркфлоу → результат +140%). Auto-plays when nothing is hovered/open; on a phone the panel moves under the opened step.
+- Height UA desktop/phone: 4341 / 8166 (live 5215 / 10212). Test switch now 1–4 on all lab pages.

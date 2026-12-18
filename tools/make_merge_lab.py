@@ -344,7 +344,7 @@ for n, (css, html, js, where, drop_benefits) in VARIANTS.items():
     s = s.replace("const S_SEL='#contact .ct,", "const S_SEL='#mx .mxs, #contact .ct,", 1)
     # small switch between the 3 variants
     lab = ('<div id="mxlab"><span>Тест · варіант</span>' + ''.join(
-        f'<a href="merge-lab-{k}.html" class="{"on" if k == n else ""}" onclick="this.href+=location.search">{k}</a>' for k in (1, 2, 3)) + '</div><script>try{document.querySelector("#mxlab span").textContent=MXD[document.documentElement.lang==="en"?"en":"ua"].lab}catch(e){}</script>')
+        f'<a href="merge-lab-{k}.html" class="{"on" if k == n else ""}" onclick="this.href+=location.search">{k}</a>' for k in (1, 2, 3, 4)) + '</div><script>try{document.querySelector("#mxlab span").textContent=MXD[document.documentElement.lang==="en"?"en":"ua"].lab}catch(e){}</script>')
     s = s.replace('</body>', lab + '\n</body>', 1)
     (R / f'merge-lab-{n}.html').write_text(s, encoding='utf-8')
     print('merge-lab-%d.html' % n, len(s))

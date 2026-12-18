@@ -76,7 +76,7 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clie
 b.addEventListener('pointerleave',()=>{b.classList.remove('hbt');b.style.transform='';b.style.removeProperty('--dx');b.style.removeProperty('--dy')})})();
 </script>
 '''
-s, n = re.subn(r'<div class="cl"><a class="btn tgb".*?</a></div>', '<div class="cl">' + BTNS + '</div>', s, flags=re.S)
+s, n = re.subn(r'<div class="cl"><a class="btn (?:tgb|tgn)".*?</a></div>', '<div class="cl">' + BTNS + '</div>', s, flags=re.S)
 assert n == 1
 assert s.count('<title>AI Automator Portfolio</title>') == 1 and s.count('</body>') == 1
 s = s.replace('<title>AI Automator Portfolio</title>', '<title>CTA LAB · AI Automator</title>\n<meta name="robots" content="noindex, nofollow">')

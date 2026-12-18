@@ -649,16 +649,24 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAni
 .ct{text-align:center;padding:clamp(36px,6vw,72px) 20px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(120% 140% at 50% 0%,rgba(255,46,126,.18),transparent 60%),rgba(10,13,19,.75)}
 .ct h2{font-size:clamp(28px,4vw,46px);margin-bottom:14px}.ct p{color:#b9c0cc;max-width:32em;margin:0 auto 26px}
 .cl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-/* Telegram button in the contact card: slow blue shimmer, glows on hover */
-.btn.tgb{position:relative;overflow:hidden;isolation:isolate;color:#fff;border:0;
- background:linear-gradient(90deg,#1d4ed8 0%,#22a6f2 22%,#6a8dff 42%,#22c3e6 62%,#3b6cf0 80%,#1d4ed8 100%);background-size:250% 100%;
- animation:tgflow 8s linear infinite;box-shadow:0 10px 40px -10px rgba(34,166,242,.75),inset 0 1px 0 rgba(255,255,255,.35);
- transition:transform .7s cubic-bezier(.22,.61,.36,1),box-shadow .7s ease,filter .7s ease}
-.btn.tgb svg{width:19px;height:19px;flex:none;margin-left:-4px}
-.btn.tgb:hover,.btn.tgb:focus-visible{transform:translateY(-2px) scale(1.03);filter:brightness(1.12) saturate(1.2);
- box-shadow:0 0 0 3px rgba(34,195,230,.28),0 16px 50px -8px rgba(34,166,242,.95),0 0 34px rgba(106,141,255,.6),inset 0 1px 0 rgba(255,255,255,.45)}
-@keyframes tgflow{to{background-position:-166.667% 0}}
-@media(prefers-reduced-motion:reduce){.btn.tgb{animation:none}}
+/* Telegram button in the contact card (chosen 18.12.2026, «Неоновий контур»): dark glass, a light runs around the outline in the site colours,
+   the letters shimmer; reacts to the pointer like the hero buttons (light + contour under the pointer, calm tilt, label shifts, plane lifts) */
+@property --ca{syntax:'<angle>';initial-value:0deg;inherits:false}
+.cl .tgn{position:relative;isolation:isolate;min-height:60px;padding:0 34px;gap:11px;border:0;background:rgba(10,13,19,.9);color:#eef1f5;
+ font-family:Unbounded,Manrope,sans-serif;font-weight:600;font-size:14px;letter-spacing:.07em;text-transform:uppercase;--hl:#c9a2ff;--sp:rgba(163,91,214,.22)}
+.cl .tgn svg{width:20px;height:20px;flex:none;margin-left:-4px;color:#8fe9ff;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.cl .tgn .ring{position:absolute!important;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:-1;
+ background:conic-gradient(from var(--ca),#ff2e7e,#a35bd6,#22c3e6,#2ee59d,#22c3e6,#a35bd6,#ff2e7e);animation:ctspin 5s linear infinite;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.cl .tgn::after{content:"";position:absolute;inset:-6px;border-radius:inherit;z-index:-2;pointer-events:none;background:conic-gradient(from var(--ca),#ff2e7e,#a35bd6,#22c3e6,#2ee59d,#22c3e6,#a35bd6,#ff2e7e);
+ filter:blur(16px);opacity:.28;animation:ctspin 5s linear infinite;transition:opacity .7s ease}
+.cl .tgn .tx{background:linear-gradient(90deg,#ff7aa8,#c9a2ff,#8fe9ff,#7dffc0,#8fe9ff,#c9a2ff,#ff7aa8);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:bflow 9s linear infinite}
+.cl .tgn:hover::after,.cl .tgn:focus-visible::after{opacity:.6}
+.cl .tgn:hover svg,.cl .tgn:focus-visible svg{transform:translate(2px,-2px) rotate(-10deg)}
+.cl .tgn:hover,.cl .tgn:focus-visible{box-shadow:0 14px 40px -12px rgba(163,91,214,.55)}
+@keyframes ctspin{to{--ca:360deg}}
+@keyframes bflow{to{background-position:-166.667% 0}}
+@media(prefers-reduced-motion:reduce){.cl .tgn .ring,.cl .tgn::after,.cl .tgn .tx{animation:none}}
 .egg{position:relative;overflow:hidden;padding:clamp(36px,6vw,64px) 0 clamp(40px,5vw,56px)}
 /* Small Matrix-style monitor: black CRT screen, the signature types inside it */
 .egg .mon{position:relative;z-index:1;width:min(310px,78%);margin:0 auto;padding:13px 15px 15px;border-radius:12px;
@@ -877,6 +885,16 @@ document.querySelectorAll('.hero .cta .btn').forEach(b=>{b.classList.add('hb');c
   b.style.setProperty('--dx',((x-.5)*2).toFixed(3));b.style.setProperty('--dy',((y-.5)*2).toFixed(3));b.classList.add('hbt');
   b.style.transform=`perspective(520px) translateY(-3px) scale(1.04) rotateX(${((.5-y)*14).toFixed(2)}deg) rotateY(${((x-.5)*10).toFixed(2)}deg)`});
  b.addEventListener('pointerleave',()=>{b.classList.remove('hbt');b.style.transform='';b.style.removeProperty('--dx');b.style.removeProperty('--dy')})})})();
+</script>
+<script>
+/* contact Telegram button: same pointer reaction as the hero buttons (uses the .hb styles of the hero block) */
+(()=>{const b=document.querySelector('.cl .tgn');if(!b)return;const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+b.classList.add('hb');const s=document.createElement('span');s.className='hsp';s.setAttribute('aria-hidden','true');b.prepend(s);if(!fine)return;
+b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ b.style.setProperty('--mx',(x*100).toFixed(1)+'%');b.style.setProperty('--my',(y*100).toFixed(1)+'%');if(calm||b.classList.contains('erz'))return;
+ b.style.setProperty('--dx',((x-.5)*2).toFixed(3));b.style.setProperty('--dy',((y-.5)*2).toFixed(3));b.classList.add('hbt');
+ b.style.transform=`perspective(520px) translateY(-3px) scale(1.04) rotateX(${((.5-y)*14).toFixed(2)}deg) rotateY(${((x-.5)*10).toFixed(2)}deg)`});
+b.addEventListener('pointerleave',()=>{b.classList.remove('hbt');b.style.transform='';b.style.removeProperty('--dx');b.style.removeProperty('--dy')})})();
 </script>
 <!--/BTNFX-->
 <!--FX-->
@@ -1211,7 +1229,7 @@ const hdSpr=cols=>cols.map(c=>{const z=document.createElement('canvas');z.width=
  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.16,`rgba(${c},1)`);gr.addColorStop(.42,`rgba(${c},.3)`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(0,0,32,32);return z});
 const HDC={35:['255,251,230','255,241,168','255,215,106','255,224,138','255,201,77'],36:['255,255,255','233,228,255','203,188,255','216,243,255','185,162,255']};
 const HDX={35:'255,236,170',36:'215,205,255'};
-addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||(e.target.closest&&e.target.closest('#cpk,#fxp')))return;HD.on=true;HD.t0=performance.now()},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||(e.target.closest&&e.target.closest('#cpk,#fxp,[data-noholdfx]')))return;HD.on=true;HD.t0=performance.now()},{passive:true});
 const hdOff=()=>{if(HD.on&&(HD.h>0||MX.h>0))HD.eat=performance.now();HD.on=false;B.classList.remove('fxhold')};
 document.addEventListener('click',e=>{if(HD.eat&&performance.now()-HD.eat<400){e.preventDefault();e.stopPropagation()}HD.eat=0},true);
 addEventListener('pointerup',hdOff,{passive:true});addEventListener('pointercancel',hdOff,{passive:true});addEventListener('blur',hdOff);addEventListener('dragstart',hdOff);document.addEventListener('mouseleave',hdOff);
@@ -1245,7 +1263,7 @@ const mxc=document.createElement('canvas');mxc.id='fxmx';B.appendChild(mxc);cons
 function mxFit(){const d=Math.min(devicePixelRatio||1,1.5);MW=innerWidth;MH=innerHeight;mxc.width=MW*d;mxc.height=MH*d;MXX.setTransform(d,0,0,d,0,0);
  MX.cols=Math.ceil(MW/MCW);MX.rows=Math.ceil(MH/MCH);const N=MX.cols*MX.rows;MX.g=Array.from({length:N},mxr);MX.lit=new Float32Array(N);MX.br=new Float32Array(N);MX.D.length=0}
 addEventListener('resize',()=>{if(MX.run)mxFit()});
-addEventListener('pointerdown',e=>{if(HD.rm||e.pointerType!=='mouse'||e.button!==0||!on(11)||(e.target.closest&&e.target.closest('#cpk,#fxp')))return;
+addEventListener('pointerdown',e=>{if(HD.rm||e.pointerType!=='mouse'||e.button!==0||!on(11)||(e.target.closest&&e.target.closest('#cpk,#fxp,[data-noholdfx]')))return;
  if(!MX.run){if(MW!==innerWidth||MH!==innerHeight||!MX.g)mxFit();MX.run=true;MX.last=performance.now();requestAnimationFrame(mxLoop)}},{passive:true});
 function mxLoop(now){if(!MX.run)return;requestAnimationFrame(mxLoop);if(now-MX.last<30)return;const dt=Math.min((now-MX.last)/16.7,4);MX.last=now;
  const held=HD.on&&Q.in&&on(11)&&now-HD.t0>250,C=MX.cols,RW=MX.rows,N=C*RW,D=MX.D,g=MX.g,lit=MX.lit,br=MX.br;if(held)B.classList.add('fxhold');

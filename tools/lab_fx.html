@@ -328,7 +328,7 @@ const hdSpr=cols=>cols.map(c=>{const z=document.createElement('canvas');z.width=
  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.16,`rgba(${c},1)`);gr.addColorStop(.42,`rgba(${c},.3)`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(0,0,32,32);return z});
 const HDC={35:['255,251,230','255,241,168','255,215,106','255,224,138','255,201,77'],36:['255,255,255','233,228,255','203,188,255','216,243,255','185,162,255']};
 const HDX={35:'255,236,170',36:'215,205,255'};
-addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||(e.target.closest&&e.target.closest('#cpk,#fxp')))return;HD.on=true;HD.t0=performance.now()},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||(e.target.closest&&e.target.closest('#cpk,#fxp,[data-noholdfx]')))return;HD.on=true;HD.t0=performance.now()},{passive:true});
 const hdOff=()=>{if(HD.on&&(HD.h>0||MX.h>0))HD.eat=performance.now();HD.on=false;B.classList.remove('fxhold')};
 document.addEventListener('click',e=>{if(HD.eat&&performance.now()-HD.eat<400){e.preventDefault();e.stopPropagation()}HD.eat=0},true);
 addEventListener('pointerup',hdOff,{passive:true});addEventListener('pointercancel',hdOff,{passive:true});addEventListener('blur',hdOff);addEventListener('dragstart',hdOff);document.addEventListener('mouseleave',hdOff);
@@ -362,7 +362,7 @@ const mxc=document.createElement('canvas');mxc.id='fxmx';B.appendChild(mxc);cons
 function mxFit(){const d=Math.min(devicePixelRatio||1,1.5);MW=innerWidth;MH=innerHeight;mxc.width=MW*d;mxc.height=MH*d;MXX.setTransform(d,0,0,d,0,0);
  MX.cols=Math.ceil(MW/MCW);MX.rows=Math.ceil(MH/MCH);const N=MX.cols*MX.rows;MX.g=Array.from({length:N},mxr);MX.lit=new Float32Array(N);MX.br=new Float32Array(N);MX.D.length=0}
 addEventListener('resize',()=>{if(MX.run)mxFit()});
-addEventListener('pointerdown',e=>{if(HD.rm||e.pointerType!=='mouse'||e.button!==0||!on(11)||(e.target.closest&&e.target.closest('#cpk,#fxp')))return;
+addEventListener('pointerdown',e=>{if(HD.rm||e.pointerType!=='mouse'||e.button!==0||!on(11)||(e.target.closest&&e.target.closest('#cpk,#fxp,[data-noholdfx]')))return;
  if(!MX.run){if(MW!==innerWidth||MH!==innerHeight||!MX.g)mxFit();MX.run=true;MX.last=performance.now();requestAnimationFrame(mxLoop)}},{passive:true});
 function mxLoop(now){if(!MX.run)return;requestAnimationFrame(mxLoop);if(now-MX.last<30)return;const dt=Math.min((now-MX.last)/16.7,4);MX.last=now;
  const held=HD.on&&Q.in&&on(11)&&now-HD.t0>250,C=MX.cols,RW=MX.rows,N=C*RW,D=MX.D,g=MX.g,lit=MX.lit,br=MX.br;if(held)B.classList.add('fxhold');

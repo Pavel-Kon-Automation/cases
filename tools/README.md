@@ -1,3 +1,20 @@
+# START HERE — state of the site on 18.12.2026 (handoff for a new chat)
+
+Live: https://pavel-kon-automation.github.io/cases/ · repo Pavel-Kon-Automation/cases (main → GitHub Pages).
+How to work: edit `index.html` and keep `tools/src.html` identical; the FX block (<!--FX--> … <!--/FX-->) comes from `tools/lab_fx.html` via `python3 tools/make_site_fx.py` (round-trip must give the same index.html); then rebuild the test pages: `make_lab.py`, `make_cta_lab.py`, `make_eraser_lab.py`. Check pages in Chrome (Playwright) before pushing; Pages build takes ~1 min.
+
+What the site is now:
+- EN by default, UA switch; logo «AI.Automator» white + green dot; GoatCounter stats.
+- Hero: big offer line; name only as small curved text inside the round avatar (bottom-right, `.avc`).
+- Normal cursor by default; picker «Змінити курсор»; hold-to-fill effects: Термінал = Matrix rain, Зірка/Небула = sparks.
+- Sections: What you get → Work (5 cases) → «Всередині воркфлоу · n8n» (voice agent, salon leads, support autopilot; lightbox) → GoIT note → How I work → Key expertise (+ «Було → Стало» animation) → Tech stack → contact (neon Telegram button + email + LinkedIn) → footer monitor (KNOCK KNOCK).
+- Test pages: eraser-lab.html (button/avatar erase the page, release → Telegram), cta-lab.html, lab.html, btn-lab, lang-lab, nav-lab, wk-lab, matrix-tg, cursors.html.
+
+Open: maybe a professional email instead of 999dolarov@gmail.com; booking link later; cut duplicated numbers (~60% of What you get + Key expertise) per the mentor — waiting for her notes; maybe move the eraser to the live site.
+Screenshots of every case: bottom of each case page in Notion («Case Studies» database), some on Drive.
+
+---
+
 # Portfolio art tools
 
 Scripts that render the images of the AI Automator portfolio (Notion + website) in one style:

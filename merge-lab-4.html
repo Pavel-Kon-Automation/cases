@@ -370,6 +370,13 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 #wk .mxv .mgb div+div i i{background:linear-gradient(90deg,#22c3e6,#2ee59d);box-shadow:0 0 14px -2px rgba(46,229,157,.8);transition-delay:1s;transition-duration:1.6s}
 #wk .mxv .mhr.on .mgb i i{width:var(--w)}
 #wk .mxv .mgb small{grid-column:1/-1;color:var(--mut);font-size:14px}
+#wk .mxv .mpl em{display:block;font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#22c3e6;margin:0 0 8px}
+#wk .mxv .mpl ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#wk .mxv .mpl li{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:11px;row-gap:2px;align-items:center;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);transition:border-color .5s,background .5s}
+#wk .mxv .mpl li.on{border-color:rgba(34,195,230,.35);background:rgba(34,195,230,.06)}
+#wk .mxv .mpl li i{grid-row:1/3;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #22c3e6;color:#22c3e6;font:700 12px/1 Unbounded,sans-serif;font-style:normal}
+#wk .mxv .mpl li b{color:#eef1f5;font-size:15px;font-weight:700;line-height:1.3}
+#wk .mxv .mpl li span{color:var(--mut);font-size:13.5px;line-height:1.35}
 #wk .mxv .mmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
 #wk .mxv .mmt>div{display:flex;flex-direction:column;justify-content:center;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
 #wk .mxv .mmt>div.on{border-color:rgba(46,229,157,.3)}
@@ -700,19 +707,19 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAni
 const MXE={ua:{h:"Ключова експертиза",hd:"Як я працюю: наведіть або натисніть на крок, праворуч він показаний на реальному кейсі",hm:"Як я працюю: натисніть на крок, під ним він показаний на реальному кейсі",lab:"Тест · варіант"},
 en:{h:"Key expertise",hd:"How I work: hover over or click a step to see it on a real case on the right",hm:"How I work: tap a step to see it on a real case below it",lab:"Test · variant"}};
 const MV={ua:{tag:"На прикладі кейсу",cs:"Голосовий AI-агент · магазин ноутбуків",cl:"Кейс",st:"Крок",
- lb:["як було","справжня причина","вигода в цифрах","запуск","як стало"],
+ lb:["як було","справжня причина","вигода і план","запуск","як стало"],
  s1:{h:"Як було: шлях однієї заявки",r:[["Заявка з сайту","потрапляє в Zoho CRM",0],["Перший дзвінок","менеджер передзвонює через години",1],["Кваліфікація","20 хв ручної роботи на кожного ліда",1],["Розмови","ніхто не слухає й не аналізує",1],["Звіт CEO","вручну й нерегулярно",1]],k:["5%","заявок ставали продажами"]},
  s2:{sy:["Що видно","Продажів мало: лише 5% заявок стають покупками."],w:[["Чому?","Клієнт іде купувати до конкурента."],["Чому йде?","Лід холоне: між заявкою і першим дзвінком минають години."],["Чому так довго?","Менеджер дзвонить по черзі й витрачає однаково часу на гарячих і холодних."]],c:["Справжня причина","Повільний перший дзвінок і немає відбору, хто готовий купити."]},
- s3:{h:"Вигода в цифрах",hl:"Головна вигода",vs:"продажів з тих самих заявок",b:[["було","5%",5],["стало","12%",12]],cv:"заявок стають продажами",
-  m:[["Перший дзвінок","години","30 с",null],["Час менеджера на ліда","20 хв","0",null],["Розмови з AI-аналізом","0%","100%",[0,100]],["Підтверджені контакти","62,5%","100%",[62.5,100]]]},
+ s3:{h:"Вигода і план",ph:"План: що робимо",hl:"Головна вигода",vs:"продажів з тих самих заявок",b:[["було","5%",5],["стало","12%",12]],cv:"заявок стають продажами",
+  m:[["Підключаю AI-агентку до дзвінків","вона дзвонить новому ліду за 30 с"],["Автоматизую кваліфікацію","потреба, бюджет, хто вирішує, коли купує, без менеджера"],["Передаю оцінку в Zoho CRM","менеджер бере гарячих лідів першими"],["Налаштовую AI-аналіз і звіт CEO","100% розмов, звіт щоп'ятниці в Telegram"]]},
  s4:{h:"Запускаю по черзі: 4 воркфлоу",w:[["WF1","Новий лід → дзвінок агентки за 30 с"],["WF2","Після дзвінка: оцінка і статус у CRM"],["WF3","Щодня 09:00: AI-аналіз розмов → Google Sheets"],["WF4","Щоп'ятниці 17:00: звіт CEO в Telegram"]],on:"працює",n:"Перевірено на 14 реальних тестових дзвінках"},
  s5:{h:"Як стало: шлях однієї заявки",r:[["Заявка з сайту","одразу в Zoho CRM"],["AI-дзвінок","агентка Діана сама дзвонить за 30 с"],["Кваліфікація","потреба, бюджет, хто вирішує, коли купує"],["Оцінка в CRM","менеджер бере гарячих лідів першими"],["Звіт CEO","AI-аналіз щодня, звіт щоп'ятниці в Telegram"]],k:["12%","заявок стають продажами","5%"],up:"+140% продажів",go:"Хочу так само"}},
 en:{tag:"Real case example",cs:"Voice AI agent · laptop store",cl:"Case",st:"Step",
- lb:["how it was","real cause","benefit in numbers","launch","how it is now"],
+ lb:["how it was","real cause","benefit and plan","launch","how it is now"],
  s1:{h:"How it was: the path of one lead",r:[["Website lead","lands in Zoho CRM",0],["First call","a manager calls back hours later",1],["Qualification","20 min of manual work per lead",1],["Calls","nobody listens to or analyses them",1],["CEO report","by hand, irregularly",1]],k:["5%","of leads turned into sales"]},
  s2:{sy:["What you see","Few sales: only 5% of leads turn into purchases."],w:[["Why?","The client goes to buy from a competitor."],["Why do they leave?","The lead goes cold: hours pass between the request and the first call."],["Why so slow?","The manager calls in queue order and spends the same time on hot and cold leads."]],c:["The real cause","A slow first call and no screening of who is ready to buy."]},
- s3:{h:"The benefit in numbers",hl:"Main benefit",vs:"more sales from the same leads",b:[["before","5%",5],["after","12%",12]],cv:"of leads turn into sales",
-  m:[["First call","hours","30 s",null],["Manager time per lead","20 min","0",null],["Calls with AI analysis","0%","100%",[0,100]],["Confirmed contacts","62.5%","100%",[62.5,100]]]},
+ s3:{h:"Benefit and plan",ph:"The plan: what we do",hl:"Main benefit",vs:"more sales from the same leads",b:[["before","5%",5],["after","12%",12]],cv:"of leads turn into sales",
+  m:[["Connect the AI agent to calls","she calls a new lead within 30 s"],["Automate qualification","need, budget, decision maker, timing, with no manager"],["Send the score to Zoho CRM","the manager calls hot leads first"],["Set up AI analysis and the CEO report","100% of calls, a report in Telegram every Friday"]]},
  s4:{h:"Launching one by one: 4 workflows",w:[["WF1","New lead → agent call within 30 s"],["WF2","After the call: score and status in the CRM"],["WF3","Daily 09:00: AI call analysis → Google Sheets"],["WF4","Fridays 17:00: CEO report in Telegram"]],on:"running",n:"Validated on 14 real test calls"},
  s5:{h:"How it is now: the path of one lead",r:[["Website lead","goes straight into Zoho CRM"],["AI call","agent Diana calls the lead within 30 s"],["Qualification","need, budget, who decides, when to buy"],["Score in CRM","the manager calls hot leads first"],["CEO report","daily AI analysis, Friday report in Telegram"]],k:["12%","of leads turn into sales","5%"],up:"+140% sales",go:"I want the same"}}};
 
@@ -728,7 +735,7 @@ function mvPanel(l){const m=MV[l];
  const s2=`<div class="mbx msy mq" data-t=".3"><em>${m.s2.sy[0]}</em><p>${m.s2.sy[1]}</p></div><div class="mwy">${m.s2.w.map((w,i)=>`<div class="mq" data-t="${1.6+i*1.6}"><em>${w[0]}</em><p>${w[1]}</p></div>`).join('')}</div><div class="mbx mca mq" data-t="6.6"><em>${m.s2.c[0]}</em><p>${m.s2.c[1]}</p></div>`;
  const s3=`<h4 class="mq" data-t="0">${m.s3.h}</h4><div class="mhr mq" data-t=".4"><em>${m.s3.hl}</em><div class="top"><b class="mcnt" data-to="140" data-p="+" data-s="%">+0%</b><span>${m.s3.vs}</span></div>
   <div class="mgb">${m.s3.b.map(b=>`<div><span>${b[0]}</span><i><i style="--w:${b[2]/12*100}%"></i></i><b>${b[1]}</b></div>`).join('')}<small>${m.s3.cv}</small></div></div>
-  <div class="mmt">${m.s3.m.map((x,i)=>`<div class="mq" data-t="${3+i*1.4}"><small>${x[0]}</small><span class="v"><s>${x[1]}</s><i>→</i><b>${x[2]}</b></span>${x[3]?`<span class="gb" style="--a:${x[3][0]};--b:${x[3][1]}"><i></i></span>`:''}</div>`).join('')}</div>`;
+  <div class="mpl"><em class="mq" data-t="2.6">${m.s3.ph}</em><ol>${m.s3.m.map((x,i)=>`<li class="mq" data-t="${3.2+i*1.8}"><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol></div>`;
  const s4=`<h4 class="mq" data-t="0">${m.s4.h}</h4><div class="mwf">${m.s4.w.map((w,i)=>`<div class="mq" data-t="${.5+i*1.3}"><code>${w[0]}</code><span>${w[1]}</span><u><b>${m.s4.on}</b><i class="msw"></i></u></div>`).join('')}</div><div class="mnt mq" data-t="5.8">${m.s4.n}</div>`;
  const s5=mvPath(m.s5.h,m.s5.r,m.s5.k,true,m.s5.up,m.s5.go);
  return `<div class="anim mxv" id="mxv"><div class="mvh"><div><span class="mtg">${m.tag}</span><b>${m.cs}</b></div><a class="mvc" href="#voice">${m.cl}</a></div>

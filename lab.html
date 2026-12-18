@@ -1234,37 +1234,36 @@ function hdDraw(m){if(HD.rm)return;const now=performance.now(),t=now/1000,P=HD.P
   const tw=.4+.6*(.5+.5*Math.sin(t*p.w+p.ph)),z=p.r*6;CX.globalAlpha=p.a*tw;CX.drawImage(sp[p.k],p.x-z/2,p.y-z/2,z,z);
   if(p.cr&&tw>.72&&p.a>.5){const L=p.r*3.4*tw;cross.moveTo(p.x-L,p.y);cross.lineTo(p.x+L,p.y);cross.moveTo(p.x,p.y-L);cross.lineTo(p.x,p.y+L)}}
  CX.globalAlpha=1;CX.stroke(cross);CX.globalCompositeOperation='source-over'}
-/* terminal (11): hold the left button — Matrix glyphs light up in random places all over the screen and keep changing (like KNOCK KNOCK in the footer monitor, but they do not fall); let go — they blink out */
-const MX={h:0,w:0,run:false,out:0,last:0,A:[],cols:0,rows:0,occ:null,G:'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789Z:=*+<>'};
-const MCW=16,MCH=19,MFN='700 15px "MS Gothic","Noto Sans Mono CJK JP",monospace',mxr=()=>MX.G[Math.random()*MX.G.length|0];
+/* terminal (11): hold the left button — Matrix rain like KNOCK KNOCK in the footer monitor: first a few glyphs show up here and there and start falling,
+   then more and more streams, until the whole screen rains; glyphs keep changing and the cells they passed stay faintly lit; let go — it all fades in ~0.35 s.
+   Runs only while the button is held (and the short fade after), 30 fps, plain fillText on one canvas. */
+const MX={h:0,w:0,f:0,run:false,last:0,cols:0,rows:0,g:null,lit:null,br:null,D:[],G:'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789Z:=*+<>'};
+const MCW=15,MCH=18,MFN='700 15px "MS Gothic","Noto Sans Mono CJK JP",monospace',mxr=()=>MX.G[Math.random()*MX.G.length|0];
 const mxc=document.createElement('canvas');mxc.id='fxmx';B.appendChild(mxc);const MXX=mxc.getContext('2d');let MW=0,MH=0;
-function mxFit(){const d=Math.min(devicePixelRatio||1,2);MW=innerWidth;MH=innerHeight;mxc.width=MW*d;mxc.height=MH*d;MXX.setTransform(d,0,0,d,0,0);
- MX.cols=Math.ceil(MW/MCW);MX.rows=Math.ceil(MH/MCH);MX.occ=new Uint8Array(MX.cols*MX.rows);MX.A.length=0}
+function mxFit(){const d=Math.min(devicePixelRatio||1,1.5);MW=innerWidth;MH=innerHeight;mxc.width=MW*d;mxc.height=MH*d;MXX.setTransform(d,0,0,d,0,0);
+ MX.cols=Math.ceil(MW/MCW);MX.rows=Math.ceil(MH/MCH);const N=MX.cols*MX.rows;MX.g=Array.from({length:N},mxr);MX.lit=new Float32Array(N);MX.br=new Float32Array(N);MX.D.length=0}
 addEventListener('resize',()=>{if(MX.run)mxFit()});
 addEventListener('pointerdown',e=>{if(HD.rm||e.pointerType!=='mouse'||e.button!==0||!on(11)||(e.target.closest&&e.target.closest('#cpk,#fxp')))return;
- if(!MX.run){if(MW!==innerWidth||MH!==innerHeight||!MX.occ)mxFit();MX.run=true;MX.last=performance.now();requestAnimationFrame(mxLoop)}},{passive:true});
+ if(!MX.run){if(MW!==innerWidth||MH!==innerHeight||!MX.g)mxFit();MX.run=true;MX.last=performance.now();requestAnimationFrame(mxLoop)}},{passive:true});
 function mxLoop(now){if(!MX.run)return;requestAnimationFrame(mxLoop);if(now-MX.last<30)return;const dt=Math.min((now-MX.last)/16.7,4);MX.last=now;
- const held=HD.on&&Q.in&&on(11)&&now-HD.t0>280,A=MX.A,occ=MX.occ;if(held)B.classList.add('fxhold');
- MX.h=held?Math.min(1,MX.h+dt/(60*3.2)):0;const e=MX.h*MX.h*(3-2*MX.h);MX.w+=((held?.35+.65*e:0)-MX.w)*Math.min(1,(held?.05:.3)*dt);
- if(held){if(MX.out){MX.out=0;for(const g of A)g.d=0}
-  const N=MX.cols*MX.rows,target=Math.round(Math.min(2600,N*.55)*(.03+.97*e));let n=Math.min(Math.ceil(36*dt),target-A.length);
-  while(n-->0){let i,k=0;do{i=Math.random()*N|0}while(occ[i]&&++k<8);if(occ[i])break;occ[i]=1;
-   A.push({i,x:(i%MX.cols)*MCW+MCW/2,y:(i/MX.cols|0)*MCH+MCH/2,g:mxr(),a:0,fl:1,b:R(.45,.95),nx:now+R(90,600),d:0})}}
- else if(A.length&&!MX.out){MX.out=1;for(const g of A)g.d=now+R(0,240)}
- MXX.clearRect(0,0,MW,MH);
- if(MX.w>.01){MXX.fillStyle=`rgba(1,10,6,${(.32*MX.w).toFixed(3)})`;MXX.fillRect(0,0,MW,MH)}
- MXX.font=MFN;MXX.textAlign='center';MXX.textBaseline='middle';const hot=[];
- for(let j=A.length-1;j>=0;j--){const g=A[j];
-  if(g.d&&now>g.d){const k=(now-g.d)/140;if(k>=1){occ[g.i]=0;A[j]=A[A.length-1];A.pop();continue}g.a=1-k;g.fl=Math.max(g.fl,.7)}
-  else g.a=Math.min(1,g.a+.3*dt);
-  if(now>g.nx){g.g=mxr();g.nx=now+R(90,600);if(Math.random()<.25)g.fl=1}
-  g.fl=Math.max(0,g.fl-.08*dt);
-  if(g.fl>.45){hot.push(g);continue}
-  MXX.globalAlpha=g.a*g.b;MXX.fillStyle='#2ee59d';MXX.fillText(g.g,g.x,g.y)}
- MXX.fillStyle='#eafff4';MXX.shadowColor='#2ee59d';MXX.shadowBlur=8;
- for(const g of hot){MXX.globalAlpha=g.a*(.6+.4*g.fl);MXX.fillText(g.g,g.x,g.y)}
- MXX.shadowBlur=0;MXX.globalAlpha=1;
- if(!HD.on&&!A.length&&MX.w<.01){MX.run=false;MX.out=0;MXX.clearRect(0,0,MW,MH)}}
+ const held=HD.on&&Q.in&&on(11)&&now-HD.t0>250,C=MX.cols,RW=MX.rows,N=C*RW,D=MX.D,g=MX.g,lit=MX.lit,br=MX.br;if(held)B.classList.add('fxhold');
+ MX.h=held?Math.min(1,MX.h+dt/(60*3.6)):0;const e=Math.pow(MX.h,2.3);
+ MX.f=held?Math.min(1,MX.f+.12*dt):Math.max(0,MX.f-dt/(60*.35));MX.w+=((held?.3+.7*e:MX.w)-MX.w)*Math.min(1,.05*dt);
+ if(!HD.on&&MX.f<=0){MX.run=false;MX.h=MX.w=0;D.length=0;lit.fill(0);MXX.clearRect(0,0,MW,MH);return}
+ if(held){const want=Math.round(C*(.05+2.4*e));let n=Math.min(Math.ceil((.4+C*.03*e)*dt),want-D.length);
+  while(n-->0)D.push({c:Math.random()*C|0,y:Math.random()<.35+.5*e?R(-RW*.15,0):R(0,RW*.85),v:R(.22,.55),L:R(8,26)|0,a:0})}
+ const floor=held?.07+.1*e:0;for(let i=0;i<N;i++){const l=lit[i];if(l>floor)lit[i]=Math.max(floor,l-.006*dt);br[i]=lit[i]}
+ for(let j=D.length-1;j>=0;j--){const d=D[j];d.y+=d.v*dt;d.a=Math.min(1,d.a+.12*dt);
+  if(d.y-d.L>RW){if(held){d.c=Math.random()*C|0;d.y=R(-8,0);d.v=R(.22,.55);d.L=R(8,26)|0;d.a=1}else{D[j]=D[D.length-1];D.pop()}continue}
+  const hy=Math.floor(d.y);for(let t=0;t<d.L;t++){const r=hy-t;if(r<0)break;if(r>=RW)continue;const i=r*C+d.c,v=(t?(1-t/d.L)*.75:1.2)*d.a;if(v>br[i])br[i]=v;if(!t&&lit[i]<.3)lit[i]=.3}}
+ MXX.clearRect(0,0,MW,MH);const F=MX.f;
+ if(MX.w*F>.01){MXX.fillStyle=`rgba(1,10,6,${(.5*MX.w*F).toFixed(3)})`;MXX.fillRect(0,0,MW,MH)}
+ MXX.font=MFN;MXX.textAlign='center';MXX.textBaseline='middle';const hot=[],mid=[];MXX.fillStyle='#22b877';
+ for(let i=0;i<N;i++){const b=br[i]*F;if(b<.03)continue;if(Math.random()<(b>.5?.12:.01)*dt)g[i]=mxr();
+  if(b>1){hot.push(i);continue}if(b>.5){mid.push(i);continue}MXX.globalAlpha=Math.min(1,b*1.5);MXX.fillText(g[i],(i%C)*MCW+MCW/2,(i/C|0)*MCH+MCH/2)}
+ MXX.fillStyle='#7dffc0';for(const i of mid){MXX.globalAlpha=Math.min(1,br[i]*F*1.2);MXX.fillText(g[i],(i%C)*MCW+MCW/2,(i/C|0)*MCH+MCH/2)}
+ MXX.fillStyle='#f0fff8';MXX.shadowColor='#2ee59d';MXX.shadowBlur=8;MXX.globalAlpha=F;for(const i of hot)MXX.fillText(g[i],(i%C)*MCW+MCW/2,(i/C|0)*MCH+MCH/2);
+ MXX.shadowBlur=0;MXX.globalAlpha=1}
 const ST={};
 const INITC={
  21:()=>{ST[21]={t:0}},

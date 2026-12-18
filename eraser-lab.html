@@ -435,7 +435,7 @@ w.addEventListener('mouseout',e=>{const a=e.target.closest('article.fold');if(a&
   </div>
 </section>
 <script>
-const BSX={"ua": {"kick": "КЛЮЧОВА ЕКСПЕРТИЗА", "b": "Було", "s": "Стало", "tb": "БУЛО", "ts": "СТАЛО", "ft": "цифри з реальних проєктів · GoIT", "rows": [{"ic": "gear", "t": "Бізнес-процеси", "sb": ["працюють вручну", "працюють автоматично"], "v": ["8 год", "24/7"], "bw": [33, 100]}, {"ic": "mic", "t": "Голосові AI-агенти", "sb": ["менеджер дзвонить і заповнює CRM", "AI дзвонить, консультує, записує в CRM"], "v": ["20 хв", "~1,5 хв"], "bw": [18, 100]}, {"ic": "inbox", "t": "Заявки і CRM", "sb": ["потрапляють у CRM", "потрапляють у CRM автоматично"], "v": ["частина", "100%"], "bw": [50, 100], "num": [50, 100]}, {"ic": "chat", "t": "Підтримка", "sb": "закрито без менеджера", "v": ["0%", "до 80%"], "bw": [2, 80], "num": [0, 80], "pre": "до "}, {"ic": "phone", "t": "Контроль дзвінків", "sb": "перевірено якість дзвінків", "v": ["20%", "100%"], "bw": [20, 100], "num": [20, 100]}]}, "en": {"kick": "KEY EXPERTISE", "b": "Before", "s": "After", "tb": "BEFORE", "ts": "AFTER", "ft": "numbers from real projects · GoIT", "rows": [{"ic": "gear", "t": "Business processes", "sb": ["run manually", "run automatically"], "v": ["8 h", "24/7"], "bw": [33, 100]}, {"ic": "mic", "t": "Voice AI agents", "sb": ["manager calls and fills in the CRM", "AI calls, advises, logs to CRM"], "v": ["20 min", "~1.5 min"], "bw": [18, 100]}, {"ic": "inbox", "t": "Leads & CRM", "sb": ["reach the CRM", "reach the CRM automatically"], "v": ["some", "100%"], "bw": [50, 100], "num": [50, 100]}, {"ic": "chat", "t": "Support", "sb": "closed without a manager", "v": ["0%", "up to 80%"], "bw": [2, 80], "num": [0, 80], "pre": "up to "}, {"ic": "phone", "t": "Call control", "sb": "call quality checked", "v": ["20%", "100%"], "bw": [20, 100], "num": [20, 100]}]}}, CYX={"ua": {"kick": "ЯК Я ПРАЦЮЮ", "h": ["5 кроків", "1 цикл"], "lb": ["розбір", "причина", "вигода", "запуск", "результат"], "st": [["Розбираю процес", "цифри, а не здогадки"], ["Шукаю причину", "а не наслідок"], ["Рахую вигоду", "і коли окупиться"], ["Запускаю поетапно", "без ризику для клієнтів"], ["Показую результат", "було → стало в цифрах"]], "fin": ["і по колу:", "доналаштування", "за реальними даними"]}, "en": {"kick": "HOW I WORK", "h": ["5 steps", "1 cycle"], "lb": ["audit", "cause", "value", "launch", "result"], "st": [["Analyze the process", "numbers, not guesses"], ["Find the root cause", "not the symptom"], ["Calculate the value", "and the payback time"], ["Launch step by step", "no risk for clients"], ["Show the result", "before → after in numbers"]], "fin": ["and around again:", "fine-tuning", "on real data"]}};
+const BSX={"ua": {"kick": "КЛЮЧОВА ЕКСПЕРТИЗА", "b": "Було", "s": "Стало", "tb": "БУЛО", "ts": "СТАЛО", "ft": "цифри з реальних проєктів · GoIT", "rows": [{"ic": "gear", "t": "Бізнес-процеси", "sb": ["працюють вручну", "працюють автоматично"], "v": ["8 год", "24/7"], "bw": [33, 100]}, {"ic": "mic", "t": "Голосові AI-агенти", "sb": ["менеджер дзвонить і заповнює CRM", "AI дзвонить, консультує, записує в CRM"], "v": ["20 хв", "~1,5 хв"], "bw": [18, 100]}, {"ic": "inbox", "t": "Заявки і CRM", "sb": ["CRM заповнюється вручну", "потрапляють у CRM автоматично"], "v": ["частина", "100%"], "bw": [50, 100], "num": [50, 100]}, {"ic": "chat", "t": "Підтримка", "sb": "закрито без менеджера", "v": ["0%", "до 80%"], "bw": [2, 80], "num": [0, 80], "pre": "до "}, {"ic": "phone", "t": "Контроль дзвінків", "sb": "перевірено якість дзвінків", "v": ["20%", "100%"], "bw": [20, 100], "num": [20, 100]}]}, "en": {"kick": "KEY EXPERTISE", "b": "Before", "s": "After", "tb": "BEFORE", "ts": "AFTER", "ft": "numbers from real projects · GoIT", "rows": [{"ic": "gear", "t": "Business processes", "sb": ["run manually", "run automatically"], "v": ["8 h", "24/7"], "bw": [33, 100]}, {"ic": "mic", "t": "Voice AI agents", "sb": ["manager calls and fills in the CRM", "AI calls, advises, logs to CRM"], "v": ["20 min", "~1.5 min"], "bw": [18, 100]}, {"ic": "inbox", "t": "Leads & CRM", "sb": ["CRM filled in manually", "reach the CRM automatically"], "v": ["some", "100%"], "bw": [50, 100], "num": [50, 100]}, {"ic": "chat", "t": "Support", "sb": "closed without a manager", "v": ["0%", "up to 80%"], "bw": [2, 80], "num": [0, 80], "pre": "up to "}, {"ic": "phone", "t": "Call control", "sb": "call quality checked", "v": ["20%", "100%"], "bw": [20, 100], "num": [20, 100]}]}}, CYX={"ua": {"kick": "ЯК Я ПРАЦЮЮ", "h": ["5 кроків", "1 цикл"], "lb": ["розбір", "причина", "вигода", "запуск", "результат"], "st": [["Розбираю процес", "цифри, а не здогадки"], ["Шукаю причину", "а не наслідок"], ["Рахую вигоду", "і коли окупиться"], ["Запускаю поетапно", "без ризику для клієнтів"], ["Показую результат", "було → стало в цифрах"]], "fin": ["і по колу:", "доналаштування", "за реальними даними"]}, "en": {"kick": "HOW I WORK", "h": ["5 steps", "1 cycle"], "lb": ["audit", "cause", "value", "launch", "result"], "st": [["Analyze the process", "numbers, not guesses"], ["Find the root cause", "not the symptom"], ["Calculate the value", "and the payback time"], ["Launch step by step", "no risk for clients"], ["Show the result", "before → after in numbers"]], "fin": ["and around again:", "fine-tuning", "on real data"]}};
 const ICO={gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
 mic:'<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>',
 inbox:'<path d="M12 3v9m0 0-3.5-3.5M12 12l3.5-3.5"/><path d="M3.5 13.5h4.5l1.5 2.5h5l1.5-2.5h4.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/>',
@@ -1528,52 +1528,59 @@ apply(true);
 </script>
 <!--/FX-->
 <style>
-/* ===== ERASER LAB ===== */
+/* ===== ERASER LAB: the Telegram button itself is the eraser ===== */
 #erc{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9996;transition:opacity .9s ease}
 #erc.back{opacity:0}
-#erz{position:fixed;left:0;top:0;width:80px;height:34px;margin:-17px 0 0 -7px;transform-origin:7px 17px;pointer-events:none;z-index:10003;opacity:0;display:flex;
- filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));transition:opacity .25s ease}
-#erz.v{opacity:1}
-#erz i{flex:0 0 52%;border-radius:9px 0 0 9px;background:linear-gradient(180deg,#ffb0c9 0%,#ff6f9d 55%,#e2507f 100%);box-shadow:inset 0 -5px 0 rgba(120,20,60,.28),inset 0 2px 0 rgba(255,255,255,.45)}
-#erz b{flex:1;border-radius:0 8px 8px 0;background:linear-gradient(180deg,#8fe9ff 0%,#22a6f2 50%,#1d4ed8 100%);box-shadow:inset 0 -5px 0 rgba(10,20,80,.3),inset 0 2px 0 rgba(255,255,255,.4);position:relative}
-#erz b::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(255,255,255,.55)}
-.cl .tgn{transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .35s ease,box-shadow .7s ease}
-.cl .tgn.erz{transform:scale(.55) rotate(-8deg)!important;opacity:0}
+#ergh{position:fixed;left:0;top:0;margin:0;pointer-events:none;z-index:10003;display:block;will-change:transform}
+#ergh .tgn{transform:none!important;box-shadow:0 0 0 3px rgba(163,91,214,.18),0 18px 50px -10px rgba(163,91,214,.7),0 0 40px rgba(34,195,230,.35)}
+#ergh .tgn::after{opacity:.65}
+#ergh.go{transition:transform .32s cubic-bezier(.3,.7,.2,1),opacity .32s ease;opacity:0}
+.cl .tgn.erz{opacity:0!important;transition:opacity .15s ease}
 body.erasing,body.erasing *{cursor:none!important;user-select:none!important;-webkit-user-select:none!important}
 body.erasing :is(#fxk2,#fxcv,#fxmx,#fxpill,#fxrab,#fxrdot,#fxlz,#fxcd,#fxwd,#fxsp,.fxk,.fxg){opacity:0!important}
 </style>
 <script>
 (()=>{const btn=document.querySelector('.cl .tgn');if(!btn||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;btn.setAttribute('data-noholdfx','');
-const B=document.body,cv=document.createElement('canvas');cv.id='erc';B.appendChild(cv);const X=cv.getContext('2d');
+const B=document.body,HREF=btn.href,cv=document.createElement('canvas');cv.id='erc';B.appendChild(cv);const X=cv.getContext('2d');
 const M=document.createElement('canvas'),MX=M.getContext('2d'),RV=document.createElement('canvas'),RX=RV.getContext('2d');
-const er=document.createElement('div');er.id='erz';er.innerHTML='<i></i><b></b>';B.appendChild(er);
-let W=0,H=0,act=false,down=false,tm=0,x=0,y=0,lx=0,ly=0,ang=-30,sc=.3,eat=0,raf=0,ink=false,crumbs=[],lastL='';
-const rnd=(a,b)=>a+Math.random()*(b-a);
+let W=0,H=0,act=false,down=false,tm=0,x=0,y=0,lx=0,ly=0,ox=0,oy=0,ang=0,eat=0,raf=0,ink=false,sp=[],lastL='',gh=null,bw=0,bh=0;
+const rnd=(a,b)=>a+Math.random()*(b-a),PAL=['#ff2e7e','#a35bd6','#22c3e6','#2ee59d','#ffffff'];
 function fit(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const c of [cv,M,RV]){c.width=W*d;c.height=H*d}for(const g of [X,MX,RX])g.setTransform(d,0,0,d,0,0);lastL='';ink=false}
 function reveal(){const en=document.documentElement.lang==='en',L=en?'en':'ua';if(L===lastL)return;lastL=L;
  RX.fillStyle='#07090d';RX.fillRect(0,0,W,H);RX.strokeStyle='rgba(255,255,255,.04)';RX.lineWidth=1;RX.beginPath();for(let i=0;i<W;i+=48){RX.moveTo(i+.5,0);RX.lineTo(i+.5,H)}for(let j=0;j<H;j+=48){RX.moveTo(0,j+.5);RX.lineTo(W,j+.5)}RX.stroke();
- const t=en?"LET'S TALK":'НАПИШІТЬ МЕНІ',fs=Math.min(W*.085,118);RX.font=`700 ${fs}px Unbounded,Manrope,sans-serif`;RX.textAlign='center';RX.textBaseline='middle';
+ RX.textAlign='center';RX.textBaseline='middle';RX.font='600 13px "IBM Plex Mono",ui-monospace,monospace';RX.fillStyle='rgba(255,255,255,.16)';for(let k=0;k<40;k++)RX.fillText(en?'escape the routine':'втеча від рутини',rnd(0,W),rnd(0,H));
+ const t=en?"LET'S TALK":'НАПИШІТЬ МЕНІ',fs=Math.min(W*.085,118);RX.font=`700 ${fs}px Unbounded,Manrope,sans-serif`;
  const g=RX.createLinearGradient(W*.15,0,W*.85,0);['#ff2e7e','#a35bd6','#22c3e6','#2ee59d'].forEach((c,k)=>g.addColorStop(k/3,c));
  RX.shadowColor='rgba(163,91,214,.7)';RX.shadowBlur=40;RX.fillStyle=g;RX.fillText(t,W/2,H/2-fs*.25);RX.shadowBlur=0;
- RX.font=`600 ${Math.max(16,fs*.26)}px "IBM Plex Mono",ui-monospace,monospace`;RX.fillStyle='#7dffc0';RX.shadowColor='#2ee59d';RX.shadowBlur=14;RX.fillText('Telegram · @hi_write_to_me',W/2,H/2+fs*.65);RX.shadowBlur=0;
- RX.font='600 13px "IBM Plex Mono",ui-monospace,monospace';RX.fillStyle='rgba(255,255,255,.18)';for(let k=0;k<40;k++)RX.fillText(en?'escape the routine':'втеча від рутини',rnd(0,W),rnd(0,H))}
-function rub(ax,ay,bx,by){MX.lineCap='round';MX.lineJoin='round';MX.strokeStyle='#000';MX.lineWidth=44;MX.beginPath();MX.moveTo(ax,ay);MX.lineTo(bx,by);MX.stroke();
- MX.fillStyle='#000';const n=Math.max(1,Math.hypot(bx-ax,by-ay)/10|0);for(let k=0;k<n;k++){const u=k/n,a=rnd(0,6.283),r=rnd(18,26);MX.beginPath();MX.arc(ax+(bx-ax)*u+Math.cos(a)*r,ay+(by-ay)*u+Math.sin(a)*r,rnd(2,6),0,7);MX.fill()}ink=true}
-function start(){act=true;if(W!==innerWidth||H!==innerHeight||!ink)fit();cv.classList.remove('back');reveal();sc=.3;B.classList.add('erasing');btn.classList.add('erz');er.classList.add('v');lx=x;ly=y;loop()}
-function end(){act=false;eat=performance.now();B.classList.remove('erasing');btn.classList.remove('erz');er.classList.remove('v');cv.classList.add('back');
- setTimeout(()=>{if(!act){MX.clearRect(0,0,W,H);ink=false;X.clearRect(0,0,W,H)}},950)}
+ RX.font=`600 ${Math.max(16,fs*.26)}px "IBM Plex Mono",ui-monospace,monospace`;RX.fillStyle='#7dffc0';RX.shadowColor='#2ee59d';RX.shadowBlur=14;RX.fillText('Telegram · @hi_write_to_me',W/2,H/2+fs*.65);RX.shadowBlur=0}
+/* the button's own footprint rubs the page: rounded stamps along the path, a bit smaller than the button, turned with its tilt */
+function rub(ax,ay,bx,by){const w=bw*.9,h=bh*.82,n=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/6));MX.fillStyle='#000';
+ for(let k=1;k<=n;k++){const u=k/n;MX.save();MX.translate(ax+(bx-ax)*u,ay+(by-ay)*u);MX.rotate(ang*Math.PI/180);MX.beginPath();MX.roundRect(-w/2,-h/2,w,h,h/2);MX.fill();MX.restore()}ink=true}
+function start(){act=true;if(W!==innerWidth||H!==innerHeight||!ink)fit();cv.classList.remove('back');reveal();
+ const r=btn.getBoundingClientRect();bw=r.width;bh=r.height;ox=r.left+r.width/2-x;oy=r.top+r.height/2-y;ang=0;
+ gh=document.createElement('div');gh.id='ergh';gh.className='cl';const c=btn.cloneNode(true);c.classList.remove('hbt','erz');c.removeAttribute('style');c.removeAttribute('href');c.querySelectorAll('.hsp').forEach(e=>e.remove());gh.appendChild(c);B.appendChild(gh);
+ B.classList.add('erasing');btn.classList.add('erz');lx=x;ly=y;place();loop()}
+function place(){gh.style.transform=`translate3d(${(x+ox-bw/2).toFixed(1)}px,${(y+oy-bh/2).toFixed(1)}px,0) rotate(${ang.toFixed(2)}deg) scale(1.04)`}
+function end(){act=false;eat=performance.now();const g=gh;gh=null;if(g){g.classList.add('go');g.style.transform+=' scale(1.25)';setTimeout(()=>g.remove(),400)}
+ for(let k=0;k<26;k++){const a=rnd(0,6.283),v=rnd(2,6);sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:1,s:rnd(1.5,3.5),c:PAL[Math.random()*PAL.length|0]})}loop();
+ setTimeout(()=>{location.href=HREF},280);
+ setTimeout(reset,1500)}
+function reset(){B.classList.remove('erasing');btn.classList.remove('erz');cv.classList.add('back');setTimeout(()=>{if(!act){MX.clearRect(0,0,W,H);ink=false;X.clearRect(0,0,W,H)}},950)}
 function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function f(){
- if(act){sc+=(1-sc)*.2;const vx=x-lx;if(Math.hypot(x-lx,y-ly)>1.5){rub(lx,ly,x,y);if(Math.random()<.7)for(let k=0;k<2;k++)crumbs.push({x:x+rnd(-14,14),y:y+rnd(-6,10),vx:rnd(-1.4,1.4)+vx*.08,vy:rnd(-1.6,.2),a:1,s:rnd(1.5,3.6),c:Math.random()<.75?'#ff8fb3':'#9aa3b2',r:rnd(0,3)})}
-  ang+=((-30+Math.max(-16,Math.min(16,vx*1.4)))-ang)*.18;lx=x;ly=y;er.style.transform=`translate3d(${x}px,${y}px,0) rotate(${ang.toFixed(2)}deg) scale(${sc.toFixed(3)})`}
+ if(act&&gh){ox*=.82;oy*=.82;const vx=x-lx,d=Math.hypot(x-lx,y-ly);ang+=((Math.max(-14,Math.min(14,vx*.9)))-ang)*.18;
+  if(d>1.5){rub(lx,ly,x,y);if(Math.random()<.8)sp.push({x:x+rnd(-bw*.4,bw*.4),y:y+rnd(-bh*.3,bh*.5),vx:rnd(-1.2,1.2)-vx*.05,vy:rnd(-1.4,.3),a:1,s:rnd(1.2,3),c:PAL[Math.random()*PAL.length|0]})}
+  lx=x;ly=y;place()}
  X.clearRect(0,0,W,H);if(ink){X.globalCompositeOperation='source-over';X.drawImage(RV,0,0,W,H);X.globalCompositeOperation='destination-in';X.drawImage(M,0,0,W,H);X.globalCompositeOperation='source-over'}
- for(let i=crumbs.length-1;i>=0;i--){const c=crumbs[i];c.vy+=.18;c.x+=c.vx;c.y+=c.vy;c.vx*=.98;c.a-=.018;c.r+=.1;if(c.a<=0||c.y>H+10){crumbs.splice(i,1);continue}
-  X.save();X.globalAlpha=c.a;X.translate(c.x,c.y);X.rotate(c.r);X.fillStyle=c.c;X.fillRect(-c.s/2,-c.s/3,c.s,c.s*.66);X.restore()}
- if(act||crumbs.length)raf=requestAnimationFrame(f)})}
+ for(let i=sp.length-1;i>=0;i--){const c=sp[i];c.vy+=.12;c.x+=c.vx;c.y+=c.vy;c.vx*=.97;c.a-=.02;if(c.a<=0){sp.splice(i,1);continue}X.globalAlpha=c.a;X.fillStyle=c.c;X.shadowColor=c.c;X.shadowBlur=8;X.beginPath();X.arc(c.x,c.y,c.s,0,7);X.fill()}
+ X.globalAlpha=1;X.shadowBlur=0;if(act||sp.length)raf=requestAnimationFrame(f)})}
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY},{passive:true});
 btn.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;x=e.clientX;y=e.clientY;clearTimeout(tm);tm=setTimeout(()=>{if(down)start()},400)});
 btn.addEventListener('dragstart',e=>e.preventDefault());
-const up=()=>{down=false;clearTimeout(tm);if(act)end()};addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('blur',up);
-document.addEventListener('click',e=>{if(eat&&performance.now()-eat<500){e.preventDefault();e.stopPropagation()}eat=0},true);
+const up=()=>{down=false;clearTimeout(tm);if(act)end()};addEventListener('pointerup',up);
+const cancel=()=>{down=false;clearTimeout(tm);if(act){act=false;if(gh){gh.remove();gh=null}reset()}};addEventListener('pointercancel',cancel);addEventListener('blur',cancel);
+document.addEventListener('click',e=>{if(eat&&performance.now()-eat<600){e.preventDefault();e.stopPropagation()}eat=0},true);
+/* coming back from Telegram with the Back button: the page is shown as it was left, so clean it up */
+addEventListener('pageshow',e=>{if(e.persisted){act=false;down=false;if(gh){gh.remove();gh=null}sp.length=0;B.classList.remove('erasing');btn.classList.remove('erz');cv.classList.remove('back');MX.clearRect(0,0,W,H);ink=false;X.clearRect(0,0,W,H)}});
 addEventListener('resize',()=>{if(!act)fit()})})();
 </script>
 </body>

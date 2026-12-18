@@ -205,3 +205,4 @@ Page height UA desktop / phone: now 5215 / 10212 · v1 4829 / 8842 · v2 4296 / 
 - Step 3 «Вигода в цифрах»: +140% main benefit with growth bars 5% → 12%, then 4 metrics (first call, manager time, AI-analysed calls, confirmed contacts). The plan chips are gone.
 - Step 5 «Як стало»: the same path of one lead, done by the AI agent, ending 5% → 12% and +140% sales.
 - Hover or an open step stops auto-advance; the scene time keeps running so it finishes playing.
+- 18.12 later: panel no longer stretches to the steps column (align-self:start); its height follows the current scene with a smooth transition, so there is no empty space and it fits a laptop screen (≈410–540 px). Tighter rows, shorter step 1/5 texts, a «Хочу так само →» button to #contact at the end of step 5.

@@ -24,20 +24,20 @@ const MXE={ua:{h:"Ключова експертиза",hd:"Як я працюю:
 en:{h:"Key expertise",hd:"How I work: hover over or click a step to see it on a real case on the right",hm:"How I work: tap a step to see it on a real case below it",lab:"Test · variant"}};
 const MV={ua:{tag:"На прикладі кейсу",cs:"Голосовий AI-агент · магазин ноутбуків",cl:"Кейс",st:"Крок",
  lb:["як було","справжня причина","вигода в цифрах","запуск","як стало"],
- s1:{h:"Як було: шлях однієї заявки",r:[["Заявка з сайту","потрапляє в Zoho CRM",0],["Перший дзвінок","менеджер передзвонює по черзі, через години",1],["Кваліфікація","20 хв ручної роботи на кожного ліда",1],["Розмови","ніхто не слухає й не аналізує",1],["Звіт CEO","збирається вручну й нерегулярно",1]],k:["5%","заявок ставали продажами"]},
+ s1:{h:"Як було: шлях однієї заявки",r:[["Заявка з сайту","потрапляє в Zoho CRM",0],["Перший дзвінок","менеджер передзвонює через години",1],["Кваліфікація","20 хв ручної роботи на кожного ліда",1],["Розмови","ніхто не слухає й не аналізує",1],["Звіт CEO","вручну й нерегулярно",1]],k:["5%","заявок ставали продажами"]},
  s2:{sy:["Що видно","Продажів мало: лише 5% заявок стають покупками."],w:[["Чому?","Клієнт іде купувати до конкурента."],["Чому йде?","Лід холоне: між заявкою і першим дзвінком минають години."],["Чому так довго?","Менеджер дзвонить по черзі й витрачає однаково часу на гарячих і холодних."]],c:["Справжня причина","Повільний перший дзвінок і немає відбору, хто готовий купити."]},
  s3:{h:"Вигода в цифрах",hl:"Головна вигода",vs:"продажів з тих самих заявок",b:[["було","5%",5],["стало","12%",12]],cv:"заявок стають продажами",
   m:[["Перший дзвінок","години","30 с",null],["Час менеджера на ліда","20 хв","0",null],["Розмови з AI-аналізом","0%","100%",[0,100]],["Підтверджені контакти","62,5%","100%",[62.5,100]]]},
  s4:{h:"Запускаю по черзі: 4 воркфлоу",w:[["WF1","Новий лід → дзвінок агентки за 30 с"],["WF2","Після дзвінка: оцінка і статус у CRM"],["WF3","Щодня 09:00: AI-аналіз розмов → Google Sheets"],["WF4","Щоп'ятниці 17:00: звіт CEO в Telegram"]],on:"працює",n:"Перевірено на 14 реальних тестових дзвінках"},
- s5:{h:"Як стало: шлях однієї заявки",r:[["Заявка з сайту","одразу потрапляє в Zoho CRM"],["AI-дзвінок","агентка Діана сама телефонує через 30 с"],["Кваліфікація","з'ясовує потребу, бюджет, хто вирішує і коли купувати"],["Оцінка в CRM","гарячий, теплий чи холодний: менеджер бере гарячих першими"],["Звіт CEO","AI-аналіз розмов щодня, звіт щоп'ятниці в Telegram"]],k:["12%","заявок стають продажами","5%"],up:"+140% продажів"}},
+ s5:{h:"Як стало: шлях однієї заявки",r:[["Заявка з сайту","одразу в Zoho CRM"],["AI-дзвінок","агентка Діана сама дзвонить за 30 с"],["Кваліфікація","потреба, бюджет, хто вирішує, коли купує"],["Оцінка в CRM","менеджер бере гарячих лідів першими"],["Звіт CEO","AI-аналіз щодня, звіт щоп'ятниці в Telegram"]],k:["12%","заявок стають продажами","5%"],up:"+140% продажів",go:"Хочу так само"}},
 en:{tag:"Real case example",cs:"Voice AI agent · laptop store",cl:"Case",st:"Step",
  lb:["how it was","real cause","benefit in numbers","launch","how it is now"],
- s1:{h:"How it was: the path of one lead",r:[["Website lead","lands in Zoho CRM",0],["First call","a manager calls back in queue order, hours later",1],["Qualification","20 min of manual work per lead",1],["Calls","nobody listens to or analyses them",1],["CEO report","put together by hand, irregularly",1]],k:["5%","of leads turned into sales"]},
+ s1:{h:"How it was: the path of one lead",r:[["Website lead","lands in Zoho CRM",0],["First call","a manager calls back hours later",1],["Qualification","20 min of manual work per lead",1],["Calls","nobody listens to or analyses them",1],["CEO report","by hand, irregularly",1]],k:["5%","of leads turned into sales"]},
  s2:{sy:["What you see","Few sales: only 5% of leads turn into purchases."],w:[["Why?","The client goes to buy from a competitor."],["Why do they leave?","The lead goes cold: hours pass between the request and the first call."],["Why so slow?","The manager calls in queue order and spends the same time on hot and cold leads."]],c:["The real cause","A slow first call and no screening of who is ready to buy."]},
  s3:{h:"The benefit in numbers",hl:"Main benefit",vs:"more sales from the same leads",b:[["before","5%",5],["after","12%",12]],cv:"of leads turn into sales",
   m:[["First call","hours","30 s",null],["Manager time per lead","20 min","0",null],["Calls with AI analysis","0%","100%",[0,100]],["Confirmed contacts","62.5%","100%",[62.5,100]]]},
  s4:{h:"Launching one by one: 4 workflows",w:[["WF1","New lead → agent call within 30 s"],["WF2","After the call: score and status in the CRM"],["WF3","Daily 09:00: AI call analysis → Google Sheets"],["WF4","Fridays 17:00: CEO report in Telegram"]],on:"running",n:"Validated on 14 real test calls"},
- s5:{h:"How it is now: the path of one lead",r:[["Website lead","goes straight into Zoho CRM"],["AI call","agent Diana calls the lead herself within 30 s"],["Qualification","finds out the need, budget, who decides and when to buy"],["Score in CRM","hot, warm or cold: the manager calls hot leads first"],["CEO report","daily AI call analysis, a Telegram report every Friday"]],k:["12%","of leads turn into sales","5%"],up:"+140% sales"}}};
+ s5:{h:"How it is now: the path of one lead",r:[["Website lead","goes straight into Zoho CRM"],["AI call","agent Diana calls the lead within 30 s"],["Qualification","need, budget, who decides, when to buy"],["Score in CRM","the manager calls hot leads first"],["CEO report","daily AI analysis, Friday report in Telegram"]],k:["12%","of leads turn into sales","5%"],up:"+140% sales",go:"I want the same"}}};
 '''
 
 CSS = r'''
@@ -49,7 +49,7 @@ CSS = r'''
 @media(max-width:860px){#cases .sh{padding-right:0}}
 #wk article.mxon{border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent),0 14px 40px -26px var(--c)}
 #wk article.mxon .num{box-shadow:0 0 26px -2px var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-#wk .mxv{aspect-ratio:auto;display:flex;flex-direction:column;gap:14px;padding:20px 22px 22px;background:radial-gradient(110% 70% at 100% 0%,color-mix(in srgb,var(--c) 13%,transparent),transparent 62%),#08090e;border-color:color-mix(in srgb,var(--c) 30%,var(--line));cursor:default}
+#wk .mxv{aspect-ratio:auto;align-self:start;display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px;background:radial-gradient(110% 70% at 100% 0%,color-mix(in srgb,var(--c) 13%,transparent),transparent 62%),#08090e;border-color:color-mix(in srgb,var(--c) 30%,var(--line));cursor:default}
 #wk .mxv .mvh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 #wk .mxv .mtg{display:block;font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
 #wk .mxv .mvh b{display:block;font-size:15.5px;line-height:1.3;color:#eef1f5}
@@ -58,57 +58,59 @@ CSS = r'''
 #wk .mxv .mvc:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
 #wk .mxv .mvn{font:700 12px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c);transition:color .5s}
 #wk .mxv .mvn span{color:var(--mut)}
-#wk .mxv .msg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:9px}
+#wk .mxv .msg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
 #wk .mxv .msg button{padding:7px 0;border:0;background:none;cursor:pointer}
 #wk .mxv .msg button i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
 #wk .mxv .msg button i i{height:100%;width:0;background:var(--c);border-radius:3px}
-#wk .mxv .msc{display:grid;flex:1}
-#wk .mxv .msn{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column;gap:14px}
-#wk .mxv .msn>.mfl,#wk .mxv .msn>.mwy,#wk .mxv .msn>.mwf,#wk .mxv .msn>.mmt{flex:1;align-content:space-evenly}
-#wk .mxv .msn>.mwy{display:flex;flex-direction:column;justify-content:space-evenly}
+#wk .mxv .msc{display:grid;transition:height .55s cubic-bezier(.4,0,.2,1)}
+#wk .mxv .msn{align-self:start}
+#wk .mxv .msn{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column;gap:10px}
 #wk .mxv .msn.mact{opacity:1;visibility:visible}
 #wk .mxv .mq{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),border-color .5s,background-color .5s,box-shadow .5s}
 #wk .mxv .mq.on{opacity:1;transform:none}
 #wk .mxv h4{margin:0;font:700 13px/1.3 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--c)}
 #wk .mxv .mbx{padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
 #wk .mxv .mbx em{display:block;font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mut);margin-bottom:6px}
-#wk .mxv p{margin:0;color:#c9d0da;font-size:15.5px;line-height:1.5}
+#wk .mxv p{margin:0;color:#c9d0da;font-size:15px;line-height:1.5}
 /* path of one lead (steps 1 and 5): rows come one by one, the dot walks down with them */
-#wk .mxv .mfl{position:relative;list-style:none;margin:0;padding:0 0 0 24px;display:grid;gap:7px}
+#wk .mxv .mfl{position:relative;list-style:none;margin:0;padding:0 0 0 24px;display:grid;gap:6px}
 #wk .mxv .mfl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;border-radius:2px;background:rgba(255,255,255,.08)}
 #wk .mxv .mfl .ln{position:absolute;left:7px;top:6px;width:2px;height:0;border-radius:2px;background:var(--c);box-shadow:0 0 10px var(--c);transition:height .9s cubic-bezier(.4,0,.2,1)}
 #wk .mxv .mfl .dt5{position:absolute;left:3px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 16px var(--c);opacity:0;transition:top .9s cubic-bezier(.4,0,.2,1),opacity .4s}
-#wk .mxv .mfl li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
-#wk .mxv .mfl li b{font-size:15px;color:#eef1f5}
-#wk .mxv .mfl li span{font-size:15px;line-height:1.4;color:#aab2bf}
+#wk .mxv .mfl li{display:grid;grid-template-columns:122px minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+#wk .mxv .mfl li b{font-size:14.5px;color:#eef1f5}
+#wk .mxv .mfl li span{font-size:14.5px;line-height:1.4;color:#aab2bf}
 #wk .mxv .mfl li.mw span{color:#ffa3c4}
 #wk .mxv .mfl li.cur{border-color:color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 0 22px -10px var(--c)}
 #wk .mxv .mfl.good li span{color:#bdf5dc}
 #wk .mxv .mkp{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-top:2px}
-#wk .mxv .mkp b{font:700 clamp(34px,3.4vw,46px)/1 Unbounded,sans-serif;color:#ff7aa8;text-shadow:0 0 24px rgba(255,46,126,.45)}
+#wk .mxv .mkp b{font:700 clamp(32px,3vw,42px)/1 Unbounded,sans-serif;color:#ff7aa8;text-shadow:0 0 24px rgba(255,46,126,.45)}
 #wk .mxv .mkp span{color:#aab2bf;font-size:15.5px}
 #wk .mxv .mkp.good b{color:var(--green);text-shadow:0 0 24px rgba(46,229,157,.45)}
 #wk .mxv .mkp s{font:700 18px/1 Unbounded,sans-serif;color:#ff7aa8;text-decoration-color:rgba(255,122,168,.8)}
 #wk .mxv .mkp i{font-style:normal;color:var(--mut)}
+#wk .mxv .mkp .mgo2{margin-left:auto;padding:8px 14px;border-radius:99px;background:var(--green);color:#04130c;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;box-shadow:0 8px 26px -10px rgba(46,229,157,.9)}
+#wk .mxv .mkp .mgo2::after{content:" →"}
+#wk .mxv .mkp .mgo2:hover{filter:brightness(1.08)}
 #wk .mxv .mkp u{text-decoration:none;padding:5px 11px;border-radius:99px;background:rgba(46,229,157,.14);border:1px solid rgba(46,229,157,.45);color:var(--green);font-weight:700;font-size:13.5px}
 /* 2: real cause */
 #wk .mxv .msy{border-color:rgba(255,46,126,.28);background:rgba(255,46,126,.06)}
 #wk .mxv .msy em{color:#ff7aa8}
-#wk .mxv .mwy{display:grid;gap:7px;padding-left:14px;border-left:2px dashed rgba(255,255,255,.14);margin-left:8px}
+#wk .mxv .mwy{display:grid;gap:10px;padding-left:14px;border-left:2px dashed rgba(255,255,255,.14);margin-left:8px}
 #wk .mxv .mwy div{display:flex;gap:10px;align-items:baseline}
-#wk .mxv .mwy em{flex:none;font:700 12px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#22c3e6;min-width:150px}
+#wk .mxv .mwy em{flex:none;font:700 12px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#22c3e6;width:128px}
 #wk .mxv .mca{border-color:rgba(46,229,157,.4);background:rgba(46,229,157,.08)}
 #wk .mxv .mca em{color:var(--green)}
 #wk .mxv .mca p{color:#eef1f5;font-weight:600;font-size:15px}
 #wk .mxv .mca.on{animation:mvglow 1.6s .5s 2}
 @keyframes mvglow{50%{box-shadow:0 0 34px -6px rgba(46,229,157,.7)}}
 /* 3: benefit = growth */
-#wk .mxv .mhr{padding:14px 16px;border-radius:16px;border:1px solid rgba(46,229,157,.38);background:rgba(46,229,157,.07)}
+#wk .mxv .mhr{padding:12px 16px 13px;border-radius:16px;border:1px solid rgba(46,229,157,.38);background:rgba(46,229,157,.07)}
 #wk .mxv .mhr em{display:block;font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--green);margin-bottom:8px}
 #wk .mxv .mhr .top{display:flex;align-items:center;gap:14px}
 #wk .mxv .mhr .top b{font:700 clamp(34px,3.6vw,48px)/1 Unbounded,sans-serif;color:var(--green);text-shadow:0 0 28px rgba(46,229,157,.5);min-width:4.2ch}
 #wk .mxv .mhr .top span{color:#eef1f5;font-weight:600;font-size:15px;line-height:1.35}
-#wk .mxv .mgb{display:grid;gap:6px;margin-top:12px}
+#wk .mxv .mgb{display:grid;gap:6px;margin-top:10px}
 #wk .mxv .mgb div{display:grid;grid-template-columns:56px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
 #wk .mxv .mgb div b{font:700 13px/1 Unbounded,sans-serif;text-align:right;color:#ff7aa8}
 #wk .mxv .mgb div+div b{color:var(--green)}
@@ -118,7 +120,7 @@ CSS = r'''
 #wk .mxv .mhr.on .mgb i i{width:var(--w)}
 #wk .mxv .mgb small{grid-column:1/-1;color:var(--mut);font-size:14px}
 #wk .mxv .mmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
-#wk .mxv .mmt>div{display:flex;flex-direction:column;justify-content:center;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+#wk .mxv .mmt>div{display:flex;flex-direction:column;justify-content:center;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
 #wk .mxv .mmt>div.on{border-color:rgba(46,229,157,.3)}
 #wk .mxv .mmt small{display:block;color:#aab2bf;font-size:14px;line-height:1.3;margin-bottom:6px}
 #wk .mxv .mmt .v{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
@@ -131,7 +133,7 @@ CSS = r'''
 #wk .mxv .mmt .on .gb i{width:calc(var(--b)*1%)}
 /* 4: launch */
 #wk .mxv .mwf{display:grid;gap:7px}
-#wk .mxv .mwf>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+#wk .mxv .mwf>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
 #wk .mxv .mwf code{font:700 12px/1 'IBM Plex Mono',monospace;color:var(--c);padding:5px 7px;border-radius:7px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
 #wk .mxv .mwf span{font-size:15px;line-height:1.4;color:#c9d0da}
 #wk .mxv .mwf u{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:12px;color:var(--mut);white-space:nowrap}
@@ -174,8 +176,8 @@ const MVR=1.8,MVH=4;
 const MVS={k:0,t:0,last:0,hov:-1,vis:false,l:'ua'};
 const mvFine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches,mvNarrow=()=>matchMedia('(max-width:760px)').matches;
 let mvOnce=false;
-function mvPath(h,rows,k,good,tail){const T=i=>.5+i*MVR;
- return `<h4 class="mq" data-t="0">${h}</h4><ol class="mfl${good?' good':''}"><i class="ln"></i><i class="dt5"></i>${rows.map((r,i)=>`<li class="mq${r[2]?' mw':''}" data-t="${T(i)}"><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ol><div class="mkp mq${good?' good':''}" data-t="${T(rows.length)}">${k[2]?`<s>${k[2]}</s><i>→</i>`:''}<b>${k[0]}</b><span>${k[1]}</span>${tail?`<u>${tail}</u>`:''}</div>`}
+function mvPath(h,rows,k,good,tail,go){const T=i=>.5+i*MVR;
+ return `<h4 class="mq" data-t="0">${h}</h4><ol class="mfl${good?' good':''}"><i class="ln"></i><i class="dt5"></i>${rows.map((r,i)=>`<li class="mq${r[2]?' mw':''}" data-t="${T(i)}"><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ol><div class="mkp mq${good?' good':''}" data-t="${T(rows.length)}">${k[2]?`<s>${k[2]}</s><i>→</i>`:''}<b>${k[0]}</b><span>${k[1]}</span>${tail?`<u>${tail}</u>`:''}${go?`<a class="mgo2" href="#contact">${go}</a>`:''}</div>`}
 function mvPanel(l){const m=MV[l];
  const s1=mvPath(m.s1.h,m.s1.r,m.s1.k,false);
  const s2=`<div class="mbx msy mq" data-t=".3"><em>${m.s2.sy[0]}</em><p>${m.s2.sy[1]}</p></div><div class="mwy">${m.s2.w.map((w,i)=>`<div class="mq" data-t="${1.6+i*1.6}"><em>${w[0]}</em><p>${w[1]}</p></div>`).join('')}</div><div class="mbx mca mq" data-t="6.6"><em>${m.s2.c[0]}</em><p>${m.s2.c[1]}</p></div>`;
@@ -183,7 +185,7 @@ function mvPanel(l){const m=MV[l];
   <div class="mgb">${m.s3.b.map(b=>`<div><span>${b[0]}</span><i><i style="--w:${b[2]/12*100}%"></i></i><b>${b[1]}</b></div>`).join('')}<small>${m.s3.cv}</small></div></div>
   <div class="mmt">${m.s3.m.map((x,i)=>`<div class="mq" data-t="${3+i*1.4}"><small>${x[0]}</small><span class="v"><s>${x[1]}</s><i>→</i><b>${x[2]}</b></span>${x[3]?`<span class="gb" style="--a:${x[3][0]};--b:${x[3][1]}"><i></i></span>`:''}</div>`).join('')}</div>`;
  const s4=`<h4 class="mq" data-t="0">${m.s4.h}</h4><div class="mwf">${m.s4.w.map((w,i)=>`<div class="mq" data-t="${.5+i*1.3}"><code>${w[0]}</code><span>${w[1]}</span><u><b>${m.s4.on}</b><i class="msw"></i></u></div>`).join('')}</div><div class="mnt mq" data-t="5.8">${m.s4.n}</div>`;
- const s5=mvPath(m.s5.h,m.s5.r,m.s5.k,true,m.s5.up);
+ const s5=mvPath(m.s5.h,m.s5.r,m.s5.k,true,m.s5.up,m.s5.go);
  return `<div class="anim mxv" id="mxv"><div class="mvh"><div><span class="mtg">${m.tag}</span><b>${m.cs}</b></div><a class="mvc" href="#voice">${m.cl}</a></div>
  <div><div class="mvn"></div><div class="msg">${[0,1,2,3,4].map(k=>`<button type="button" aria-label="${m.st} ${k+1}: ${m.lb[k]}"><i><i></i></i></button>`).join('')}</div></div>
  <div class="msc">${[s1,s2,s3,s4,s5].map(h=>`<div class="msn">${h}</div>`).join('')}</div></div>`}
@@ -205,13 +207,16 @@ function mvShow(k){const p=document.getElementById('mxv');if(!p)return;const m=M
  p.querySelectorAll('.msn').forEach((s,i)=>{s.classList.toggle('mact',i===k);s.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));s.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
   const fl=s.querySelector('.mfl');if(fl){fl.querySelector('.ln').style.height='0';const d=fl.querySelector('.dt5');d.style.opacity='0';d.style.top='6px'}
   s.querySelectorAll('.mcnt').forEach(c=>c.textContent=(c.dataset.p||'')+'0'+(c.dataset.s||''))});
- const s=mvScene();MVS.D=mvDur(s);if(RM)MVS.t=MVS.D;mvTick();mvBar()}
+ const s=mvScene();mvFit();MVS.D=mvDur(s);if(RM)MVS.t=MVS.D;mvTick();mvBar()}
 /* shows what is due at the scene's time MVS.t */
 function mvTick(){const s=mvScene();if(!s)return;
  s.querySelectorAll('[data-t]').forEach(e=>{if(!e.classList.contains('on')&&MVS.t>=+e.dataset.t){e.classList.add('on');e.querySelectorAll('.mcnt').forEach(mvCount)}});
  const fl=s.querySelector('.mfl');if(fl){const li=[...fl.querySelectorAll('li.on')],c=li[li.length-1];
   fl.querySelectorAll('li').forEach(x=>x.classList.toggle('cur',x===c&&!s.querySelector('.mkp.on')));
   if(c){const y=c.offsetTop+c.offsetHeight/2-5,d=fl.querySelector('.dt5');d.style.opacity='1';d.style.top=y+'px';fl.querySelector('.ln').style.height=Math.max(0,y-1)+'px'}}}
+/* the panel is as tall as the current scene: no empty space under a short scene */
+function mvFit(){const p=document.getElementById('mxv'),s=mvScene();if(!p||!s)return;const sc=p.querySelector('.msc');if(mvNarrow()){sc.style.height='';return}
+ const c=[...s.children],a=c[0],z=c[c.length-1];sc.style.height=(z.offsetTop+z.offsetHeight-a.offsetTop)+'px'}
 function mvBar(){const p=document.getElementById('mxv');if(!p)return;const f=MVS.D?Math.min(1,MVS.t/MVS.D):0;p.querySelectorAll('.msg button>i>i').forEach((b,i)=>b.style.width=(i<MVS.k?100:i===MVS.k?f*100:0)+'%')}
 function mvPlace(){const wk=document.getElementById('wk'),p=document.getElementById('mxv');if(!wk||!p)return;
  const o=mvNarrow()?mvArts().find(a=>a.classList.contains('open')):null,t=o?o.querySelector('.dt>div'):wk;if(p.parentNode!==t)t.appendChild(p)}
@@ -227,7 +232,7 @@ function mvInit(){const wk=document.getElementById('wk'),p=document.getElementBy
    if(a.classList.contains('open')){const k=mvArts().indexOf(a);if(k!==MVS.k)mvShow(k)}else if(MVS.t>MVS.D-2)MVS.t=MVS.D-2;
    mvPlace()});
   if(window.IntersectionObserver)new IntersectionObserver(es=>{MVS.vis=es[es.length-1].isIntersecting},{threshold:.2}).observe(wk);else MVS.vis=true;
-  addEventListener('resize',()=>mvPlace());
+  addEventListener('resize',()=>{mvPlace();mvFit()});if(document.fonts)document.fonts.ready.then(mvFit);
   (function loop(now){requestAnimationFrame(loop);const dt=MVS.last?Math.min(.1,(now-MVS.last)/1000):0;MVS.last=now;
    if(!MVS.vis||RM)return;
    if(MVS.t<MVS.D){MVS.t+=dt;mvTick();mvBar()}else if(!mvLocked())mvShow((MVS.k+1)%5)})(performance.now())}

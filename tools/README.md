@@ -198,3 +198,10 @@ Page height UA desktop / phone: now 5215 / 10212 · v1 4829 / 8842 · v2 4296 / 
 - Voice AI agent work card: «5% → 12%» → «+140% продажів з тих самих заявок» (EN «more sales from the same leads») — only on the test page so far.
 - «Що ви отримуєте» and the old «Ключова експертиза» cards removed. Section #process = «Ключова експертиза» (5 lines «title: what I build», mentor format, no numbers, no case links) + «Як я працюю»: live 5 steps (hover / click opens as before) and on the right one panel with the step shown on the real voice-agent case (як було → справжня причина → вигода й план → 4 воркфлоу → результат +140%). Auto-plays when nothing is hovered/open; on a phone the panel moves under the opened step.
 - Height UA desktop/phone: 4341 / 8166 (live 5215 / 10212). Test switch now 1–4 on all lab pages.
+
+### Merge test 4, rework (18.12, his feedback 16:56)
+- The short «Ключова експертиза» block is removed; the steps block is now called «Ключова експертиза» / «Key expertise» («Як я працюю» moved to the subtitle).
+- Panel runs on a JS timeline: each element has data-t (seconds); a lead-path row gets ~3 s; the dot and the line walk down after the current row.
+- Step 3 «Вигода в цифрах»: +140% main benefit with growth bars 5% → 12%, then 4 metrics (first call, manager time, AI-analysed calls, confirmed contacts). The plan chips are gone.
+- Step 5 «Як стало»: the same path of one lead, done by the AI agent, ending 5% → 12% and +140% sales.
+- Hover or an open step stops auto-advance; the scene time keeps running so it finishes playing.

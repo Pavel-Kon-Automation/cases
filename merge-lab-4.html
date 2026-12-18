@@ -449,28 +449,30 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 #wk .mxv .msg button i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
 #wk .mxv .msg button i i{height:100%;width:0;background:var(--c);border-radius:3px}
 #wk .mxv .msc{display:grid;flex:1}
-#wk .mxv .msn{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column;gap:12px}
+#wk .mxv .msn{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column;gap:14px}
+#wk .mxv .msn>.mfl,#wk .mxv .msn>.mwy,#wk .mxv .msn>.mwf,#wk .mxv .msn>.mmt{flex:1;align-content:space-evenly}
+#wk .mxv .msn>.mwy{display:flex;flex-direction:column;justify-content:space-evenly}
 #wk .mxv .msn.mact{opacity:1;visibility:visible}
 #wk .mxv .mq{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),border-color .5s,background-color .5s,box-shadow .5s}
 #wk .mxv .mq.on{opacity:1;transform:none}
-#wk .mxv h4{margin:0;font:700 12px/1.3 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--c)}
+#wk .mxv h4{margin:0;font:700 13px/1.3 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--c)}
 #wk .mxv .mbx{padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
 #wk .mxv .mbx em{display:block;font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mut);margin-bottom:6px}
-#wk .mxv p{margin:0;color:#c9d0da;font-size:14.5px;line-height:1.5}
+#wk .mxv p{margin:0;color:#c9d0da;font-size:15.5px;line-height:1.5}
 /* path of one lead (steps 1 and 5): rows come one by one, the dot walks down with them */
 #wk .mxv .mfl{position:relative;list-style:none;margin:0;padding:0 0 0 24px;display:grid;gap:7px}
 #wk .mxv .mfl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;border-radius:2px;background:rgba(255,255,255,.08)}
 #wk .mxv .mfl .ln{position:absolute;left:7px;top:6px;width:2px;height:0;border-radius:2px;background:var(--c);box-shadow:0 0 10px var(--c);transition:height .9s cubic-bezier(.4,0,.2,1)}
 #wk .mxv .mfl .dt5{position:absolute;left:3px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 16px var(--c);opacity:0;transition:top .9s cubic-bezier(.4,0,.2,1),opacity .4s}
-#wk .mxv .mfl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
-#wk .mxv .mfl li b{font-size:13.5px;color:#eef1f5}
-#wk .mxv .mfl li span{font-size:13.5px;line-height:1.4;color:#aab2bf}
+#wk .mxv .mfl li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+#wk .mxv .mfl li b{font-size:15px;color:#eef1f5}
+#wk .mxv .mfl li span{font-size:15px;line-height:1.4;color:#aab2bf}
 #wk .mxv .mfl li.mw span{color:#ffa3c4}
 #wk .mxv .mfl li.cur{border-color:color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 0 22px -10px var(--c)}
 #wk .mxv .mfl.good li span{color:#bdf5dc}
 #wk .mxv .mkp{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-top:2px}
-#wk .mxv .mkp b{font:700 clamp(30px,3vw,40px)/1 Unbounded,sans-serif;color:#ff7aa8;text-shadow:0 0 24px rgba(255,46,126,.45)}
-#wk .mxv .mkp span{color:#aab2bf;font-size:14.5px}
+#wk .mxv .mkp b{font:700 clamp(34px,3.4vw,46px)/1 Unbounded,sans-serif;color:#ff7aa8;text-shadow:0 0 24px rgba(255,46,126,.45)}
+#wk .mxv .mkp span{color:#aab2bf;font-size:15.5px}
 #wk .mxv .mkp.good b{color:var(--green);text-shadow:0 0 24px rgba(46,229,157,.45)}
 #wk .mxv .mkp s{font:700 18px/1 Unbounded,sans-serif;color:#ff7aa8;text-decoration-color:rgba(255,122,168,.8)}
 #wk .mxv .mkp i{font-style:normal;color:var(--mut)}
@@ -480,7 +482,7 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 #wk .mxv .msy em{color:#ff7aa8}
 #wk .mxv .mwy{display:grid;gap:7px;padding-left:14px;border-left:2px dashed rgba(255,255,255,.14);margin-left:8px}
 #wk .mxv .mwy div{display:flex;gap:10px;align-items:baseline}
-#wk .mxv .mwy em{flex:none;font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#22c3e6;min-width:150px}
+#wk .mxv .mwy em{flex:none;font:700 12px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#22c3e6;min-width:150px}
 #wk .mxv .mca{border-color:rgba(46,229,157,.4);background:rgba(46,229,157,.08)}
 #wk .mxv .mca em{color:var(--green)}
 #wk .mxv .mca p{color:#eef1f5;font-weight:600;font-size:15px}
@@ -493,31 +495,31 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 #wk .mxv .mhr .top b{font:700 clamp(34px,3.6vw,48px)/1 Unbounded,sans-serif;color:var(--green);text-shadow:0 0 28px rgba(46,229,157,.5);min-width:4.2ch}
 #wk .mxv .mhr .top span{color:#eef1f5;font-weight:600;font-size:15px;line-height:1.35}
 #wk .mxv .mgb{display:grid;gap:6px;margin-top:12px}
-#wk .mxv .mgb div{display:grid;grid-template-columns:54px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:12.5px;color:var(--mut)}
+#wk .mxv .mgb div{display:grid;grid-template-columns:56px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
 #wk .mxv .mgb div b{font:700 13px/1 Unbounded,sans-serif;text-align:right;color:#ff7aa8}
 #wk .mxv .mgb div+div b{color:var(--green)}
 #wk .mxv .mgb i{display:block;height:10px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
 #wk .mxv .mgb i i{height:100%;width:0;border-radius:6px;background:#ff7aa8;transition:width 1.2s cubic-bezier(.2,.7,.2,1) .2s}
 #wk .mxv .mgb div+div i i{background:linear-gradient(90deg,#22c3e6,#2ee59d);box-shadow:0 0 14px -2px rgba(46,229,157,.8);transition-delay:1s;transition-duration:1.6s}
 #wk .mxv .mhr.on .mgb i i{width:var(--w)}
-#wk .mxv .mgb small{grid-column:1/-1;color:var(--mut);font-size:12.5px}
-#wk .mxv .mmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#wk .mxv .mmt>div{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+#wk .mxv .mgb small{grid-column:1/-1;color:var(--mut);font-size:14px}
+#wk .mxv .mmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+#wk .mxv .mmt>div{display:flex;flex-direction:column;justify-content:center;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
 #wk .mxv .mmt>div.on{border-color:rgba(46,229,157,.3)}
-#wk .mxv .mmt small{display:block;color:#aab2bf;font-size:12.5px;line-height:1.3;margin-bottom:6px}
+#wk .mxv .mmt small{display:block;color:#aab2bf;font-size:14px;line-height:1.3;margin-bottom:6px}
 #wk .mxv .mmt .v{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-#wk .mxv .mmt s{color:#ff7aa8;font-size:12.5px;text-decoration-color:rgba(255,122,168,.7)}
+#wk .mxv .mmt s{color:#ff7aa8;font-size:14px;text-decoration-color:rgba(255,122,168,.7)}
 #wk .mxv .mmt .v i{font-style:normal;color:var(--mut);font-size:12px}
-#wk .mxv .mmt b{color:var(--green);font:700 17px/1 Unbounded,sans-serif;opacity:0;transform:scale(.7);display:inline-block;transition:opacity .5s .9s,transform .5s cubic-bezier(.3,1.6,.5,1) .9s}
+#wk .mxv .mmt b{color:var(--green);font:700 20px/1 Unbounded,sans-serif;opacity:0;transform:scale(.7);display:inline-block;transition:opacity .5s .9s,transform .5s cubic-bezier(.3,1.6,.5,1) .9s}
 #wk .mxv .mmt .on b{opacity:1;transform:none}
 #wk .mxv .mmt .gb{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
 #wk .mxv .mmt .gb i{display:block;height:100%;width:calc(var(--a)*1%);border-radius:3px;background:linear-gradient(90deg,#22c3e6,#2ee59d);transition:width 1.4s cubic-bezier(.2,.7,.2,1) .5s}
 #wk .mxv .mmt .on .gb i{width:calc(var(--b)*1%)}
 /* 4: launch */
 #wk .mxv .mwf{display:grid;gap:7px}
-#wk .mxv .mwf>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+#wk .mxv .mwf>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
 #wk .mxv .mwf code{font:700 12px/1 'IBM Plex Mono',monospace;color:var(--c);padding:5px 7px;border-radius:7px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-#wk .mxv .mwf span{font-size:13.5px;line-height:1.4;color:#c9d0da}
+#wk .mxv .mwf span{font-size:15px;line-height:1.4;color:#c9d0da}
 #wk .mxv .mwf u{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:12px;color:var(--mut);white-space:nowrap}
 #wk .mxv .msw{position:relative;width:34px;height:20px;border-radius:12px;background:rgba(255,255,255,.13);transition:background .4s .8s}
 #wk .mxv .msw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#cfd5de;transition:left .4s .8s,background .4s .8s}
@@ -525,7 +527,7 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 #wk .mxv .mwf .on .msw::after{left:17px;background:#fff}
 #wk .mxv .mwf u b{font-weight:700;color:var(--green);opacity:0;transition:opacity .4s 1.1s}
 #wk .mxv .mwf .on u b{opacity:1}
-#wk .mxv .mnt{color:#c9d0da;font-size:14px}
+#wk .mxv .mnt{color:#c9d0da;font-size:15px}
 #wk .mxv .mnt::before{content:"✓ ";color:var(--green);font-weight:700}
 @media(prefers-reduced-motion:reduce){#wk .mxv *{transition:none!important;animation:none!important}}
 @media(max-width:760px){#wk .mxv .msn:not(.mact){display:none}#wk .mxv{margin-top:14px;padding:16px 15px 18px;border-radius:18px}
@@ -704,19 +706,19 @@ en:{tag:"Real case example",cs:"Voice AI agent · laptop store",cl:"Case",st:"St
  s5:{h:"How it is now: the path of one lead",r:[["Website lead","goes straight into Zoho CRM"],["AI call","agent Diana calls the lead herself within 30 s"],["Qualification","finds out the need, budget, who decides and when to buy"],["Score in CRM","hot, warm or cold: the manager calls hot leads first"],["CEO report","daily AI call analysis, a Telegram report every Friday"]],k:["12%","of leads turn into sales","5%"],up:"+140% sales"}}};
 
 /* each element of a scene has data-t: the second it appears; a row of the lead path gets ~3 s to be read */
-const MVR=3,MVH=4.5;
+const MVR=1.8,MVH=4;
 const MVS={k:0,t:0,last:0,hov:-1,vis:false,l:'ua'};
 const mvFine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches,mvNarrow=()=>matchMedia('(max-width:760px)').matches;
 let mvOnce=false;
-function mvPath(h,rows,k,good,tail){const T=i=>.8+i*MVR;
+function mvPath(h,rows,k,good,tail){const T=i=>.5+i*MVR;
  return `<h4 class="mq" data-t="0">${h}</h4><ol class="mfl${good?' good':''}"><i class="ln"></i><i class="dt5"></i>${rows.map((r,i)=>`<li class="mq${r[2]?' mw':''}" data-t="${T(i)}"><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ol><div class="mkp mq${good?' good':''}" data-t="${T(rows.length)}">${k[2]?`<s>${k[2]}</s><i>→</i>`:''}<b>${k[0]}</b><span>${k[1]}</span>${tail?`<u>${tail}</u>`:''}</div>`}
 function mvPanel(l){const m=MV[l];
  const s1=mvPath(m.s1.h,m.s1.r,m.s1.k,false);
- const s2=`<div class="mbx msy mq" data-t=".3"><em>${m.s2.sy[0]}</em><p>${m.s2.sy[1]}</p></div><div class="mwy">${m.s2.w.map((w,i)=>`<div class="mq" data-t="${2.6+i*2.6}"><em>${w[0]}</em><p>${w[1]}</p></div>`).join('')}</div><div class="mbx mca mq" data-t="10.6"><em>${m.s2.c[0]}</em><p>${m.s2.c[1]}</p></div>`;
+ const s2=`<div class="mbx msy mq" data-t=".3"><em>${m.s2.sy[0]}</em><p>${m.s2.sy[1]}</p></div><div class="mwy">${m.s2.w.map((w,i)=>`<div class="mq" data-t="${1.6+i*1.6}"><em>${w[0]}</em><p>${w[1]}</p></div>`).join('')}</div><div class="mbx mca mq" data-t="6.6"><em>${m.s2.c[0]}</em><p>${m.s2.c[1]}</p></div>`;
  const s3=`<h4 class="mq" data-t="0">${m.s3.h}</h4><div class="mhr mq" data-t=".4"><em>${m.s3.hl}</em><div class="top"><b class="mcnt" data-to="140" data-p="+" data-s="%">+0%</b><span>${m.s3.vs}</span></div>
   <div class="mgb">${m.s3.b.map(b=>`<div><span>${b[0]}</span><i><i style="--w:${b[2]/12*100}%"></i></i><b>${b[1]}</b></div>`).join('')}<small>${m.s3.cv}</small></div></div>
-  <div class="mmt">${m.s3.m.map((x,i)=>`<div class="mq" data-t="${4.4+i*2.4}"><small>${x[0]}</small><span class="v"><s>${x[1]}</s><i>→</i><b>${x[2]}</b></span>${x[3]?`<span class="gb" style="--a:${x[3][0]};--b:${x[3][1]}"><i></i></span>`:''}</div>`).join('')}</div>`;
- const s4=`<h4 class="mq" data-t="0">${m.s4.h}</h4><div class="mwf">${m.s4.w.map((w,i)=>`<div class="mq" data-t="${.6+i*2}"><code>${w[0]}</code><span>${w[1]}</span><u><b>${m.s4.on}</b><i class="msw"></i></u></div>`).join('')}</div><div class="mnt mq" data-t="8.8">${m.s4.n}</div>`;
+  <div class="mmt">${m.s3.m.map((x,i)=>`<div class="mq" data-t="${3+i*1.4}"><small>${x[0]}</small><span class="v"><s>${x[1]}</s><i>→</i><b>${x[2]}</b></span>${x[3]?`<span class="gb" style="--a:${x[3][0]};--b:${x[3][1]}"><i></i></span>`:''}</div>`).join('')}</div>`;
+ const s4=`<h4 class="mq" data-t="0">${m.s4.h}</h4><div class="mwf">${m.s4.w.map((w,i)=>`<div class="mq" data-t="${.5+i*1.3}"><code>${w[0]}</code><span>${w[1]}</span><u><b>${m.s4.on}</b><i class="msw"></i></u></div>`).join('')}</div><div class="mnt mq" data-t="5.8">${m.s4.n}</div>`;
  const s5=mvPath(m.s5.h,m.s5.r,m.s5.k,true,m.s5.up);
  return `<div class="anim mxv" id="mxv"><div class="mvh"><div><span class="mtg">${m.tag}</span><b>${m.cs}</b></div><a class="mvc" href="#voice">${m.cl}</a></div>
  <div><div class="mvn"></div><div class="msg">${[0,1,2,3,4].map(k=>`<button type="button" aria-label="${m.st} ${k+1}: ${m.lb[k]}"><i><i></i></i></button>`).join('')}</div></div>

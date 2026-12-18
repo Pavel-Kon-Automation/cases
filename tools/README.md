@@ -201,7 +201,7 @@ Page height UA desktop / phone: now 5215 / 10212 · v1 4829 / 8842 · v2 4296 / 
 
 ### Merge test 4, rework (18.12, his feedback 16:56)
 - The short «Ключова експертиза» block is removed; the steps block is now called «Ключова експертиза» / «Key expertise» («Як я працюю» moved to the subtitle).
-- Panel runs on a JS timeline: each element has data-t (seconds); a lead-path row gets ~3 s; the dot and the line walk down after the current row.
+- Panel runs on a JS timeline: each element has data-t (seconds); a lead-path row gets ~1.8 s (was 3 s, sped up on his ask); content and fonts stretched to fill the panel; the dot and the line walk down after the current row.
 - Step 3 «Вигода в цифрах»: +140% main benefit with growth bars 5% → 12%, then 4 metrics (first call, manager time, AI-analysed calls, confirmed contacts). The plan chips are gone.
 - Step 5 «Як стало»: the same path of one lead, done by the AI agent, ending 5% → 12% and +140% sales.
 - Hover or an open step stops auto-advance; the scene time keeps running so it finishes playing.

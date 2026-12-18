@@ -166,7 +166,7 @@ const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const DESK_ONLY={5:1,6:1,7:1,8:1,10:1,11:1,12:1,21:1,25:1,26:1,27:1,28:1,30:1,31:1,32:1,33:1,34:1,35:1,36:1};
 const ok=n=>!DESK_ONLY[n]||FINE;
 let S={};try{S=JSON.parse(localStorage.getItem('fxlab')||'{}')}catch(e){}
-const CUR=[11,25,26,27,28,30,31,32,33,34,35,36,10];const curSel=()=>{for(const c of CUR)if(S[c]===true)return c;return CUR.every(c=>S[c]===false)?0:11};
+const CUR=[11,25,26,27,28,30,31,32,33,34,35,36,10];const curSel=()=>{for(const c of CUR)if(S[c]===true)return c;return 0};
 const on=n=>n!==2&&n!==4&&n!==5&&n!==7&&n!==8&&n!==12&&n!==21&&ok(n)&&(CUR.includes(n)?curSel()===n:S[n]!==false);
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const B=document.body,IO=window.IntersectionObserver;

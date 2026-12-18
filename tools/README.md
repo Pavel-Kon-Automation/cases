@@ -158,3 +158,11 @@ Update 15.12 (9): Telegram button hover is slower and smaller (0.7 s ease-out, s
 - 18.12: «Було → Стало» row «Заявки і CRM»: before = «CRM заповнюється вручну» / «CRM filled in manually» (after stays «потрапляють у CRM автоматично»). The Notion GIFs in assets/ still have the old text.
 - 18.12 (2): eraser-lab — the hero avatar is an eraser too: hold it ~0.4 s → the photo lifts off as a circle, shrinks to 180 px and follows the cursor; neon light (spinning conic ring + blurred glow in the site colours) pours out from under it and grows the further it is dragged (full at ~500 px); it rubs the page with its circle; release → burst and t.me/hi_write_to_me. Both erasers share one script (`SRC` = btn / av).
 - 18.12 (3): avatar eraser tuned — shrinks only to 97%, glides after the cursor (position eased 0.14 per frame, calmer tilt ±7°), the neon is a thin contour from under it (ring 2.5% + soft glow 4.5% of its size) that brightens as it is dragged; it rubs the page along its own eased path.
+
+## Selling-site fixes (18.12.2026, after the review)
+- Default cursor is the normal system cursor (`curSel` returns 0 unless the visitor picked one in «Змінити курсор»).
+- «Video demo soon» tags removed from case cards (`c.v` is ignored).
+- «Як я працюю» step 1 no longer mentions a free 15-minute call (UA/EN WX data). The Notion step image ua_st_0 / en_st_0 may still have it.
+- Hero: the offer line is the biggest text (Unbounded 24–36 px); the name moved from above it to a small caption under the avatar (`.avn`, «AI automation · n8n»); hero CSS sits at the end of `#v2css` so it wins over the old compact rules.
+- «Всередині воркфлоу · n8n»: 3 real n8n screenshots (2:1 tiles under the case cards, `assets/wf/*.webp`, full views `*-full.webp` from the owner's Drive): support autopilot (HouseBox email), call QA WF1, call QA WF3. Click → lightbox with «Відкрити кейс →» to `#support` / `#callqa`.
+- Contact card: email under the Telegram button (`.cl2`, currently 999dolarov@gmail.com). LinkedIn link waits for the profile URL.

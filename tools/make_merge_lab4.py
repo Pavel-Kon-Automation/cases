@@ -64,17 +64,14 @@ CSS = r'''
 #wk .mxv .mvc{flex:none;padding:6px 13px;border-radius:99px;border:1.5px solid var(--c);color:var(--c);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .25s,color .5s,border-color .5s}
 #wk .mxv .mvc::after{content:" →"}
 #wk .mxv .mvc:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
-#wk .mxv .mvn{font:700 12px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c);transition:color .5s}
-#wk .mxv .mvn span{color:var(--mut)}
-#wk .mxv .msg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
-#wk .mxv .msg button{padding:7px 0;border:0;background:none;cursor:pointer}
-#wk .mxv .msg button i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
-#wk .mxv .msg button i i{height:100%;width:0;background:var(--c);border-radius:3px}
-#wk .mxv .msc{display:grid;transition:height .55s cubic-bezier(.4,0,.2,1)}
+#wk>article.fold{cursor:pointer}
+#wk .mxv .mdl{height:3px;margin:2px 0 4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 10px,transparent 10px 16px)}
+#wk .mxv .mdl i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 16px);filter:drop-shadow(0 0 4px var(--c))}
+#wk .mxv .msc{display:grid;transition:height .3s cubic-bezier(.4,0,.2,1)}
 #wk .mxv .msn{align-self:start}
-#wk .mxv .msn{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;display:flex;flex-direction:column;gap:10px}
+#wk .mxv .msn{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;display:flex;flex-direction:column;gap:10px}
 #wk .mxv .msn.mact{opacity:1;visibility:visible}
-#wk .mxv .mq{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),border-color .5s,background-color .5s,box-shadow .5s}
+#wk .mxv .mq{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.7,.2,1),border-color .5s,background-color .5s,box-shadow .5s}
 #wk .mxv .mq.on{opacity:1;transform:none}
 #wk .mxv h4{margin:0;font:700 13px/1.3 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--c)}
 #wk .mxv .mbx{padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
@@ -83,8 +80,8 @@ CSS = r'''
 /* path of one lead (steps 1 and 5): rows come one by one, the dot walks down with them */
 #wk .mxv .mfl{position:relative;list-style:none;margin:0;padding:0 0 0 24px;display:grid;gap:6px}
 #wk .mxv .mfl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;border-radius:2px;background:rgba(255,255,255,.08)}
-#wk .mxv .mfl .ln{position:absolute;left:7px;top:6px;width:2px;height:0;border-radius:2px;background:var(--c);box-shadow:0 0 10px var(--c);transition:height .9s cubic-bezier(.4,0,.2,1)}
-#wk .mxv .mfl .dt5{position:absolute;left:3px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 16px var(--c);opacity:0;transition:top .9s cubic-bezier(.4,0,.2,1),opacity .4s}
+#wk .mxv .mfl .ln{position:absolute;left:7px;top:6px;width:2px;height:0;border-radius:2px;background:var(--c);box-shadow:0 0 10px var(--c);transition:height .3s cubic-bezier(.4,0,.2,1)}
+#wk .mxv .mfl .dt5{position:absolute;left:3px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 16px var(--c);opacity:0;transition:top .3s cubic-bezier(.4,0,.2,1),opacity .2s}
 #wk .mxv .mfl li{display:grid;grid-template-columns:122px minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
 #wk .mxv .mfl li b{font-size:14.5px;color:#eef1f5}
 #wk .mxv .mfl li span{font-size:14.5px;line-height:1.4;color:#aab2bf}
@@ -178,14 +175,14 @@ HTML = '''<section class="band" id="process">
 </section>
 <script>
 (()=>{const w=document.getElementById('wk');if(!w)return;
-w.addEventListener('click',e=>{const b=e.target.closest('.nx'),a=b&&b.closest('article.fold');if(!a)return;
- const o=!a.classList.contains('open');a.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+w.addEventListener('click',e=>{if(e.target.closest('a')||e.target.closest('.mxv'))return;const a=e.target.closest('article.fold');if(!a)return;
+ const o=!a.classList.contains('open'),b=a.querySelector('.nx');a.classList.toggle('open',o);b&&b.setAttribute('aria-expanded',o)});
 })();
 </script>'''
 
 JS = r'''
 /* each element of a scene has data-t: the second it appears; a row of the lead path gets ~3 s to be read */
-const MVR=1.8,MVH=4;
+const MVR=1.8,MVH=4,MVF=.5,MVD=7;
 const MVS={k:0,t:0,last:0,hov:-1,vis:false,l:'ua'};
 const mvFine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches,mvNarrow=()=>matchMedia('(max-width:760px)').matches;
 let mvOnce=false;
@@ -195,12 +192,12 @@ function mvPanel(l){const m=MV[l];
  const s1=mvPath(m.s1.h,m.s1.r,m.s1.k,false);
  const s2=`<div class="mbx msy mq" data-t=".3"><em>${m.s2.sy[0]}</em><p>${m.s2.sy[1]}</p></div><div class="mwy">${m.s2.w.map((w,i)=>`<div class="mq" data-t="${1.6+i*1.6}"><em>${w[0]}</em><p>${w[1]}</p></div>`).join('')}</div><div class="mbx mca mq" data-t="6.6"><em>${m.s2.c[0]}</em><p>${m.s2.c[1]}</p></div>`;
  const s3=`<h4 class="mq" data-t="0">${m.s3.h}</h4><div class="mhr mq" data-t=".4"><em>${m.s3.hl}</em><div class="top"><b class="mcnt" data-to="140" data-p="+" data-s="%">+0%</b><span>${m.s3.vs}</span></div>
-  <div class="mgb">${m.s3.b.map(b=>`<div><span>${b[0]}</span><i><i style="--w:${b[2]/12*100}%"></i></i><b>${b[1]}</b></div>`).join('')}<small>${m.s3.cv}</small></div></div>
+</div>
   <div class="mpl"><em class="mq" data-t="2.6">${m.s3.ph}</em><ol>${m.s3.m.map((x,i)=>`<li class="mq" data-t="${3.2+i*1.8}"><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol></div>`;
  const s4=`<h4 class="mq" data-t="0">${m.s4.h}</h4><div class="mwf">${m.s4.w.map((w,i)=>`<div class="mq" data-t="${.5+i*1.3}"><code>${w[0]}</code><span>${w[1]}</span><u><b>${m.s4.on}</b><i class="msw"></i></u></div>`).join('')}</div><div class="mnt mq" data-t="5.8">${m.s4.n}</div>`;
  const s5=mvPath(m.s5.h,m.s5.r,m.s5.k,true,m.s5.up,m.s5.go);
  return `<div class="anim mxv" id="mxv"><div class="mvh"><div><span class="mtg">${m.tag}</span><b>${m.cs}</b></div><a class="mvc" href="#voice">${m.cl}</a></div>
- <div><div class="mvn"></div><div class="msg">${[0,1,2,3,4].map(k=>`<button type="button" aria-label="${m.st} ${k+1}: ${m.lb[k]}"><i><i></i></i></button>`).join('')}</div></div>
+ <div class="mdl" aria-hidden="true"><i></i></div>
  <div class="msc">${[s1,s2,s3,s4,s5].map(h=>`<div class="msn">${h}</div>`).join('')}</div></div>`}
 function wkR(l){l=l==='en'?'en':'ua';const d=WX[l],e=MXE[l];MVS.l=l;
  document.getElementById('wkh').textContent=e.h;document.getElementById('wks').textContent=!mvNarrow()?e.hd:e.hm;
@@ -211,32 +208,34 @@ function wkR(l){l=l==='en'?'en':'ua';const d=WX[l],e=MXE[l];MVS.l=l;
  AN=[];mvInit();requestAnimationFrame(wkFix)}
 function mvArts(){return [...document.querySelectorAll('#wk article.fold')]}
 function mvScene(){const p=document.getElementById('mxv');return p&&p.querySelectorAll('.msn')[MVS.k]}
-function mvDur(s){let mx=0;s.querySelectorAll('[data-t]').forEach(e=>mx=Math.max(mx,+e.dataset.t));return mx+MVH}
+/* fast mode: whatever the scene holds comes in, in order, within MVF s; the scene then stays MVD s (the dashed line fills) */
+function mvFast(s){const E=[...s.querySelectorAll('[data-t]')].sort((a,b)=>a.dataset.t-b.dataset.t),n=E.length;E.forEach((e,i)=>e.dataset.f=n>1?(MVF*i/(n-1)).toFixed(3):0)}
+function mvDur(s){return MVD}
 function mvCount(el){const to=+el.dataset.to,p=el.dataset.p||'',s=el.dataset.s||'';if(RM){el.textContent=p+to+s;return}const k=MVS.k,t0=performance.now();
- (function f(n){if(MVS.k!==k)return;const q=Math.min(1,(n-t0)/1400);el.textContent=p+Math.round(to*ez(q))+s;if(q<1)requestAnimationFrame(f)})(t0)}
+ (function f(n){if(MVS.k!==k)return;const q=Math.min(1,(n-t0)/500);el.textContent=p+Math.round(to*ez(q))+s;if(q<1)requestAnimationFrame(f)})(t0)}
 function mvShow(k){const p=document.getElementById('mxv');if(!p)return;const m=MV[MVS.l];MVS.k=k;MVS.t=0;
- p.style.setProperty('--c',WC[k]);p.querySelector('.mvn').innerHTML=`${m.st} ${k+1} / 5 <span>· ${m.lb[k]}</span>`;
+ p.style.setProperty('--c',WC[k]);
  mvArts().forEach((a,i)=>a.classList.toggle('mxon',i===k));
  p.querySelectorAll('.msn').forEach((s,i)=>{s.classList.toggle('mact',i===k);s.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));s.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
   const fl=s.querySelector('.mfl');if(fl){fl.querySelector('.ln').style.height='0';const d=fl.querySelector('.dt5');d.style.opacity='0';d.style.top='6px'}
   s.querySelectorAll('.mcnt').forEach(c=>c.textContent=(c.dataset.p||'')+'0'+(c.dataset.s||''))});
- const s=mvScene();mvFit();MVS.D=mvDur(s);if(RM)MVS.t=MVS.D;mvTick();mvBar()}
+ const s=mvScene();mvFast(s);mvFit();MVS.D=mvDur(s);if(RM)MVS.t=MVS.D;mvTick();mvBar()}
 /* shows what is due at the scene's time MVS.t */
 function mvTick(){const s=mvScene();if(!s)return;
- s.querySelectorAll('[data-t]').forEach(e=>{if(!e.classList.contains('on')&&MVS.t>=+e.dataset.t){e.classList.add('on');e.querySelectorAll('.mcnt').forEach(mvCount)}});
+ s.querySelectorAll('[data-t]').forEach(e=>{if(!e.classList.contains('on')&&MVS.t>=+(e.dataset.f??e.dataset.t)){e.classList.add('on');e.querySelectorAll('.mcnt').forEach(mvCount)}});
  const fl=s.querySelector('.mfl');if(fl){const li=[...fl.querySelectorAll('li.on')],c=li[li.length-1];
   fl.querySelectorAll('li').forEach(x=>x.classList.toggle('cur',x===c&&!s.querySelector('.mkp.on')));
   if(c){const y=c.offsetTop+c.offsetHeight/2-5,d=fl.querySelector('.dt5');d.style.opacity='1';d.style.top=y+'px';fl.querySelector('.ln').style.height=Math.max(0,y-1)+'px'}}}
 /* the panel is as tall as the current scene: no empty space under a short scene */
 function mvFit(){const p=document.getElementById('mxv'),s=mvScene();if(!p||!s)return;const sc=p.querySelector('.msc');if(mvNarrow()){sc.style.height='';return}
  const c=[...s.children],a=c[0],z=c[c.length-1];sc.style.height=(z.offsetTop+z.offsetHeight-a.offsetTop)+'px'}
-function mvBar(){const p=document.getElementById('mxv');if(!p)return;const f=MVS.D?Math.min(1,MVS.t/MVS.D):0;p.querySelectorAll('.msg button>i>i').forEach((b,i)=>b.style.width=(i<MVS.k?100:i===MVS.k?f*100:0)+'%')}
+function mvBar(){const p=document.getElementById('mxv');if(!p)return;const f=MVS.D?Math.min(1,MVS.t/MVS.D):0;const b=p.querySelector('.mdl>i');if(b)b.style.width=f*100+'%'}
 function mvPlace(){const wk=document.getElementById('wk'),p=document.getElementById('mxv');if(!wk||!p)return;
  const o=mvNarrow()?mvArts().find(a=>a.classList.contains('open')):null,t=o?o.querySelector('.dt>div'):wk;if(p.parentNode!==t)t.appendChild(p)}
 /* the scene stays (no auto next) while a step is hovered or opened */
 function mvLocked(){return MVS.hov>=0||mvArts().some(a=>a.classList.contains('open'))}
 function mvInit(){const wk=document.getElementById('wk'),p=document.getElementById('mxv');if(!wk||!p)return;
- p.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('.msg button');if(b)mvShow([...p.querySelectorAll('.msg button')].indexOf(b))});
+ p.addEventListener('click',e=>e.stopPropagation());
  if(!wk._mv){wk._mv=1;
   wk.addEventListener('mouseover',e=>{if(!mvFine()||mvNarrow())return;const a=e.target.closest('article.fold');if(!a)return;const k=mvArts().indexOf(a);if(k<0||k===MVS.hov)return;MVS.hov=k;if(k!==MVS.k)mvShow(k)});
   wk.addEventListener('mouseleave',()=>{if(MVS.hov<0)return;MVS.hov=-1;if(MVS.t>MVS.D-2)MVS.t=MVS.D-2});

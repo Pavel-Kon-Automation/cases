@@ -214,3 +214,4 @@ Page height UA desktop / phone: now 5215 / 10212 · v1 4829 / 8842 · v2 4296 / 
 - No coloured frames on cards (hover or static): every card has the neutral `--line` border like «Як я працюю» — benefits, cases, workflow tiles, expertise incl. БУЛО / СТАЛО, note, case pages. The custom cursors' card flash / glow no longer draws a ring.
 - «Як я працюю»: steps do not open on hover or on a click on the card, only with the «Деталі» button (`.shut` class is gone). merge-lab-4 works the same way.
 - Dec 22 (round 8): right panel is quick: on each step the scene fills in about 0.5 s, then stays 7 s while a dashed line on top fills (it replaces «Крок N / 5» and the 5 segments); step 3 has no 5% / 12% bars under +140% (they are in step 5); a step on the left opens with «Деталі» or a click anywhere on its card.
+- Dec 22 (round 9): dashed line on top of the right panel removed from all scenes; subtitle under «Ключова експертиза» is white like the heading.

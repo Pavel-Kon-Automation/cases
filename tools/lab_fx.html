@@ -19,7 +19,7 @@ body.fx5 #process{overflow-x:clip}
 #process.fxpin #wk{display:flex;gap:22px;width:max-content;transform:translate3d(var(--px,0px),0,0);will-change:transform}
 #process.fxpin #wk>article,#process.fxpin #wk>.anim{flex:none;width:380px;grid-column:auto;justify-self:auto}
 #process.fxpin #wk>article.solo{width:380px}
-/* 6 — spotlight + tilt */
+/* 6 — spotlight under the pointer (no tilt, no coloured frames since 22.12.2026) */
 body.fx6 .fxs{overflow:hidden}
 body #cvw .sf>div.fxs{overflow:visible}
 fx-sp,fx-sc{display:block}
@@ -27,7 +27,6 @@ fx-sp,fx-sc{display:block}
  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(46,229,157,.14),rgba(34,195,230,.06) 35%,transparent 62%)}
 body.fx6 .fxs:hover>.fxsp{opacity:1}
 body:not(.fx6):not(.fx10):not(.fx11):not(.fx12):not(.fx35) .fxsp{display:none}
-body.fx6 .fxs.fxt{transition:transform .12s linear,border-color .3s,box-shadow .3s}
 /* 7 — cursor: green dot */
 body.fx7,body.fx7 a,body.fx7 button,body.fx7 [role=button],body.fx10,body.fx10 a,body.fx10 button,body.fx10 [role=button]{cursor:none}
 #fxcd{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#2ee59d;box-shadow:0 0 12px #2ee59d;transition:opacity .3s}
@@ -50,7 +49,7 @@ body.fx10 #fxw.v{opacity:1}
 body.fx10 .fxs{overflow:hidden}
 body.fx10 .fxs:hover>.fxsp{opacity:1;mix-blend-mode:screen;
  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,252,232,.30),rgba(200,255,228,.14) 28%,rgba(46,229,157,.06) 46%,transparent 66%)}
-body.fx10 .fxs.lum{box-shadow:0 0 0 1px rgba(255,248,215,.28),0 18px 60px -24px rgba(255,244,200,.45)}
+body.fx10 .fxs.lum{box-shadow:0 18px 60px -24px rgba(255,244,200,.45)}
 /* 11 — Matrix / n8n cursor: terminal caret, falling glyphs, card scan */
 #fxk2{position:fixed;left:0;top:0;width:14px;height:17px;margin:-9px 0 0 -2px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s}
 /* block like the one in the footer monitor (17.12.2026): squarer, rounded corners, bright mint with a soft green rim and faint scanlines */
@@ -64,7 +63,7 @@ body.fx11,body.fx11 a,body.fx11 button,body.fx11 [role=button],body.fx12,body.fx
 @keyframes fxg{0%{opacity:.95}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 34px))}}
 .fxscan{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;
  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--sc,46,229,157),.16),rgba(var(--sc,46,229,157),.05) 45%,transparent 70%);
- box-shadow:inset 0 0 0 1px rgba(var(--sc,46,229,157),.45),inset 0 0 36px rgba(var(--sc,46,229,157),.14)}
+ box-shadow:inset 0 0 36px rgba(var(--sc,46,229,157),.14)}
 .fxs.scan>.fxscan{animation:fxpulse .75s cubic-bezier(.3,.7,.4,1) forwards}
 @keyframes fxpulse{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
 body:not(.fx10):not(.fx11):not(.fx12):not(.fxcn) .fxscan{display:none}
@@ -80,11 +79,11 @@ body.fx12 #fxspn.v{opacity:1}
 #fxlz{position:fixed;left:0;top:0;width:124px;height:124px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:9997;opacity:0;transition:opacity .2s,width .25s,height .25s;background:#07090d;
  box-shadow:0 0 0 1.5px rgba(240,245,255,.95),0 0 16px rgba(225,232,255,.75),0 0 44px rgba(190,205,255,.35),0 10px 30px rgba(0,0,0,.6)}
 #fxlz.v{opacity:1}#fxlz.hot{box-shadow:0 0 0 2px #fff,0 0 22px rgba(240,245,255,.95),0 0 60px rgba(200,215,255,.55),0 10px 30px rgba(0,0,0,.6)}
-body.fxcn .fxs.mrk{box-shadow:0 0 0 1px rgba(200,185,255,.42),0 18px 60px -22px rgba(150,120,235,.5),inset 0 0 60px -24px rgba(150,120,235,.35)}
-body.fxcn .fxs.zrk{box-shadow:0 0 0 1px rgba(255,226,140,.45),0 18px 60px -22px rgba(255,205,90,.5)}
+body.fxcn .fxs.mrk{box-shadow:0 18px 60px -22px rgba(150,120,235,.5),inset 0 0 60px -24px rgba(150,120,235,.35)}
+body.fxcn .fxs.zrk{box-shadow:0 18px 60px -22px rgba(255,205,90,.5)}
 body.fx35 .fxs{overflow:hidden}
 body.fx35 .fxs:hover>.fxsp{opacity:1;mix-blend-mode:screen;background:radial-gradient(250px circle at var(--mx,50%) var(--my,50%),rgba(255,244,200,.26),rgba(255,214,110,.12) 30%,rgba(255,190,60,.05) 48%,transparent 66%)}
-body.fxcn .fxs.cmt{box-shadow:0 0 0 1px rgba(205,235,255,.45),0 18px 60px -22px rgba(170,220,255,.55)}
+body.fxcn .fxs.cmt{box-shadow:0 18px 60px -22px rgba(170,220,255,.55)}
 #fxmx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9997}
 body.fxhold,body.fxhold *{user-select:none!important;-webkit-user-select:none!important}
 #fxcv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
@@ -116,7 +115,7 @@ body:is(.fx7,.fx10,.fx11,.fx12,.fxcn),body:is(.fx7,.fx10,.fx11,.fx12,.fxcn) *{cu
 #fxrdot{width:18px;height:18px;margin:-1px 0 0 -1px;transform-origin:1px 1px;filter:drop-shadow(0 0 4px rgba(255,150,60,.75));transition:opacity .2s,filter .2s}
 #fxrdot svg{display:block}
 #fxrdot.hot{filter:drop-shadow(0 0 7px rgba(255,170,80,1)) drop-shadow(0 0 14px rgba(255,140,40,.6))}
-body.fxcn .fxs.crt{box-shadow:0 0 0 1px rgba(255,170,90,.45),0 18px 60px -22px rgba(255,150,60,.55)}
+body.fxcn .fxs.crt{box-shadow:0 18px 60px -22px rgba(255,150,60,.55)}
 .fxlt.ns{font:600 12px/1 "IBM Plex Mono",monospace;font-style:normal;color:#c8ffe6;letter-spacing:.06em;text-shadow:0 0 8px rgba(46,229,157,.95),0 0 18px rgba(46,229,157,.6)}
 /* 8 — magnetic buttons (calm) */
 body.fx8 .fxm{transition:translate .65s cubic-bezier(.22,.9,.3,1),transform .2s,box-shadow .2s,color .2s,background .2s}
@@ -161,7 +160,7 @@ body:not(.fx9) #fxbar{display:none}
 <div id="fxp"><div id="fxpl"></div><button id="fxpb" type="button">FX · эффекты</button></div>
 <script>
 (()=>{
-const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time',34:'Курсор: комета',35:'Курсор: зірка',36:'Курсор: небула'},ORDER=[1,3,6,11,25,26,27,28,30,31,32,33,34,10,9];
+const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time',34:'Курсор: комета',35:'Курсор: зірка',36:'Курсор: небула'},ORDER=[1,3,6,11,25,26,27,28,30,31,32,33,34,10,9];
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const DESK_ONLY={5:1,6:1,7:1,8:1,10:1,11:1,12:1,21:1,25:1,26:1,27:1,28:1,30:1,31:1,32:1,33:1,34:1,35:1,36:1};
 const ok=n=>!DESK_ONLY[n]||FINE;
@@ -240,17 +239,14 @@ function layoutPin(){if(!sec||!wk)return;sec.classList.remove('fxpin');const sp0
  start=sec.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(sec).paddingTop)||0)-84;pin()}
 function pin(){if(!sec||!sec.classList.contains('fxpin'))return;const p=Math.min(1,Math.max(0,(scrollY-start)/(X||1)));wk.style.setProperty('--px',(-p*X).toFixed(1)+'px')}
 
-/* ---------- 6. spotlight + tilt ---------- */
-/* everything a click opens or changes: links, buttons, expertise cards (role=link → case), «Як я працюю» steps (click opens the text) */
-const FX_ACT='a,button,label,summary,select,input,textarea,[role=link],[role=button],#wk>article.fold';
+/* ---------- 6. spotlight ---------- */
+/* everything a click opens or changes: links, buttons, expertise cards (role=link → case) */
+const FX_ACT='a,button,label,summary,select,input,textarea,[role=link],[role=button]';
 const S_SEL='#contact .ct, #cg .cd, #wk>article, #exg>article, #tl>div, #home .st, #cvw .pn, #cvw .cms>div, #cvw .sf>div, #cvw .wfl>div, #cvw .ba, #bn>a, #calc .cc';
 function tagS(){if(!on(6)&&!on(10)&&!on(11)&&!on(12)&&!on(35))return;$$(S_SEL).forEach(el=>{if(el._fxS)return;el._fxS=1;el.classList.add('fxs');if(getComputedStyle(el).position==='static')el.style.position='relative';
  const sp=document.createElement('fx-sp');sp.className='fxsp';el.prepend(sp);const sc=document.createElement('fx-sc');sc.className='fxscan';el.append(sc);
  el.addEventListener('pointermove',e=>{if(!on(6)&&!on(10)&&!on(11)&&!on(12)&&!on(35))return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
-  if(el.classList.contains('fxa')||!on(6))return;const M=el.matches('.st,#tl>div,.cms>div,.sf>div')?6:el.matches('#calc .cc,#contact .ct')?.8:el.matches('.wfl>div,.ba')?1.5:3.5;el.classList.add('fxt');
-  el.style.transform=`perspective(900px) rotateX(${((.5-y)*2*M).toFixed(2)}deg) rotateY(${((x-.5)*2*M).toFixed(2)}deg)`+(el.matches('.cd')?' translateY(-4px)':'')});
- el.addEventListener('pointerleave',()=>{el.classList.remove('fxt');el.style.transform=''})})}
+  el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');})})}
 
 /* ---------- 7 / 10. cursor: dot or magic wand ---------- */
 const SPN={step(){}};

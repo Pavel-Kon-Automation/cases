@@ -178,10 +178,8 @@ HTML = '''<section class="band" id="process">
 </section>
 <script>
 (()=>{const w=document.getElementById('wk');if(!w)return;
-w.addEventListener('click',e=>{const a=e.target.closest('article.fold');if(!a||e.target.closest('a')||e.target.closest('.mxv'))return;
- const o=!a.classList.contains('open');a.classList.toggle('open',o);a.classList.toggle('shut',!o);
- const b=a.querySelector('.nx');b&&b.setAttribute('aria-expanded',o)});
-w.addEventListener('mouseout',e=>{const a=e.target.closest('article.fold');if(a&&!a.contains(e.relatedTarget))a.classList.remove('shut')});
+w.addEventListener('click',e=>{const b=e.target.closest('.nx'),a=b&&b.closest('article.fold');if(!a)return;
+ const o=!a.classList.contains('open');a.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
 })();
 </script>'''
 

@@ -65,9 +65,7 @@ a{color:inherit}
 .hero-right{gap:12px!important}
 .hero-avatar-frame{width:var(--av,400px)!important;height:var(--av,400px);align-self:flex-end;border-radius:50%!important}
 .hero-avatar-frame::before{display:block;left:18%;right:18%;bottom:-38px;height:34px;animation:hovs 7s ease-in-out infinite}
-.hero-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))!important}
-.hero-avatar-frame,.hero-tilt,.hero-avatar{will-change:transform}
-.hero-avatar{transition:box-shadow .35s,transform .35s;transform:translate(var(--px,0px),var(--py,0px))}
+.hero-avatar{transition:box-shadow .35s}
 .hero-tilt.hot .hero-avatar{box-shadow:0 44px 70px -24px rgba(0,0,0,.9),0 16px 30px -14px rgba(0,0,0,.65)!important}
 .hero-tilt::after{opacity:.0}.hero-tilt.look::after{opacity:1}
 .hero-tilt,.hero-tg,.hero-tilt::after{border-radius:50%!important}
@@ -86,7 +84,7 @@ a{color:inherit}
 /* --- benefits --- */
 .bn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .bn>a{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 22px 18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));text-decoration:none;color:var(--ink);transition:border-color .3s,transform .3s}
-.bn>a:hover{border-color:var(--c);transform:translateY(-3px)}
+.bn>a:hover{transform:translateY(-3px)}
 .bn b{font:700 clamp(24px,2.6vw,32px)/1.1 Unbounded,sans-serif;color:var(--c);white-space:nowrap}
 .bn span{color:#c9d0da;font-size:15px;line-height:1.35}
 .bn small{margin-top:auto;padding-top:10px;color:var(--mut);font-size:12.5px;letter-spacing:.02em}
@@ -246,10 +244,8 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 .hero-avatar-frame{position:relative;width:100%;flex:none;border-radius:28px;animation:hov 7s ease-in-out infinite;will-change:transform}
 .hero-avatar{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:520/400;object-fit:cover;object-position:50% 22%;border-radius:28px;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 2px 4px rgba(0,0,0,.35),0 14px 28px -8px rgba(0,0,0,.55),0 40px 80px -24px rgba(0,0,0,.75)}
 .hero-avatar-frame::before{content:"";position:absolute;z-index:0;left:12%;right:12%;bottom:-34px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);animation:hovs 7s ease-in-out infinite;pointer-events:none}
-.hero-tilt{position:relative;z-index:1;border-radius:28px;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
-.hero-tilt.on{transition:transform .12s linear}
+.hero-tilt{position:relative;z-index:1;border-radius:28px}
 .hero-tilt::after{content:"";position:absolute;z-index:2;inset:0;border-radius:28px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.05),transparent 40%);opacity:0;transition:opacity .4s ease}
-.hero-tilt.on::after{opacity:1}
 .hero-tg{display:block;border-radius:28px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes hov{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes hovs{0%,100%{transform:translateY(0) scale(1);opacity:1}50%{transform:translateY(8px) scale(.9);opacity:.7}}
@@ -306,21 +302,15 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 </section>
 
 <script>
-(()=>{const t=document.querySelector('.hero-tilt'),top=document.getElementById('top');if(!t||!top||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-/* far away: a soft look towards the pointer (M); near the avatar (NEAR px from its edge): it turns to the pointer more (MN);
-   on the avatar: it tilts after the pointer (MH) */
-let r=0;const M=3,MN=6,MH=8,NEAR=300;const cl=v=>Math.max(-1,Math.min(1,v));
-addEventListener('pointermove',e=>{cancelAnimationFrame(r);r=requestAnimationFrame(()=>{const b=t.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
- const dx=cl((e.clientX-cx)/(innerWidth*.45)),dy=cl((e.clientY-cy)/(innerHeight*.5));
+/* avatar: stands still, only the soft light follows the pointer (tilt removed 22.12.2026) */
+(()=>{const t=document.querySelector('.hero-tilt');if(!t||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+let r=0;const cl=v=>Math.max(-1,Math.min(1,v));
+addEventListener('pointermove',e=>{cancelAnimationFrame(r);r=requestAnimationFrame(()=>{const b=t.getBoundingClientRect();
  const on=e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom;
- t.classList.add('look','on');t.classList.toggle('hot',on);
- let ry,rx;if(on){ry=((e.clientX-b.left)/b.width-.5)*2*MH;rx=(.5-(e.clientY-b.top)/b.height)*2*MH}
- else{const ex=Math.max(0,Math.abs(e.clientX-cx)-b.width/2),ey=Math.max(0,Math.abs(e.clientY-cy)-b.height/2),d=Math.hypot(ex,ey),k0=Math.max(0,1-d/NEAR),k=k0*k0*(3-2*k0);
-  ry=dx*M+cl((e.clientX-cx)/(b.width/2+NEAR*.5))*MN*k;rx=-dy*M-cl((e.clientY-cy)/(b.height/2+NEAR*.5))*MN*k}
- t.style.setProperty('--ry',ry.toFixed(2)+'deg');t.style.setProperty('--rx',rx.toFixed(2)+'deg');t.style.setProperty('--sc',on?'1.02':'1');
- t.style.setProperty('--px',(-dx*2).toFixed(1)+'px');t.style.setProperty('--py',(-dy*2).toFixed(1)+'px');
- t.style.setProperty('--gx',(50+dx*40).toFixed(1)+'%');t.style.setProperty('--gy',(50+dy*40).toFixed(1)+'%')})},{passive:true});
-document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on');['--rx','--ry','--sc','--px','--py'].forEach(p=>t.style.removeProperty(p))});})();
+ t.classList.add('look');t.classList.toggle('hot',on);
+ const gx=on?(e.clientX-b.left)/b.width*100:50+cl((e.clientX-b.left-b.width/2)/(innerWidth*.45))*40,gy=on?(e.clientY-b.top)/b.height*100:50+cl((e.clientY-b.top-b.height/2)/(innerHeight*.5))*40;
+ t.style.setProperty('--gx',gx.toFixed(1)+'%');t.style.setProperty('--gy',gy.toFixed(1)+'%')})},{passive:true});
+document.addEventListener('mouseleave',()=>t.classList.remove('look','hot'))})();
 </script>
 
 <style>
@@ -328,7 +318,7 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 .sh h2{font-size:clamp(28px,3.6vw,42px)}.sh p{color:var(--mut);max-width:30em;margin:0}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
 .cd{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));text-decoration:none;transition:border-color .3s,transform .3s,box-shadow .3s}
-.cd:hover{border-color:rgba(255,46,126,.5);transform:translateY(-4px);box-shadow:0 20px 60px -30px rgba(255,46,126,.6)}
+.cd:hover{transform:translateY(-4px);box-shadow:0 20px 50px -28px rgba(0,0,0,.9)}
 .tg{display:flex;flex-wrap:wrap;gap:6px}.tg span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(34,195,230,.1);color:var(--cyan)}
 .tg .v{background:rgba(46,229,157,.12);color:var(--green)}
 .cd h3{font-size:18px;line-height:1.3}
@@ -338,7 +328,7 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 .mt div:nth-child(1) b{color:var(--pink)}.mt div:nth-child(2) b{color:var(--green)}
 .stk{font-size:13px;color:var(--mut)}
 .go{margin-top:auto;font-weight:700;color:var(--ink)}
-.note{margin-top:26px;padding:16px 20px;border-radius:18px;border:1px dashed rgba(46,229,157,.35);color:#b9c0cc;font-size:14.5px;background:rgba(46,229,157,.04)}
+.note{margin-top:26px;padding:16px 20px;border-radius:18px;border:1px solid var(--line);color:#b9c0cc;font-size:14.5px;background:rgba(46,229,157,.04)}
 </style>
 <style>
 .wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -353,8 +343,8 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 .wk h3{font-size:clamp(18px,1.9vw,22px);line-height:1.2;color:var(--c)}
 .wk p{margin:0;color:#c9d0da;font-size:15.5px;line-height:1.55}
 .wk .nx{margin-top:auto;align-self:flex-end;padding:7px 15px;border-radius:99px;border:1.5px solid var(--n);color:var(--n);font-size:13px;font-weight:700;text-decoration:none}
-.wk .ba{padding:14px 16px;border-radius:16px;border:1px solid rgba(255,122,168,.32);background:rgba(255,46,126,.06)}
-.wk .ba.af{border-color:rgba(46,229,157,.38);background:rgba(46,229,157,.07);flex:1}
+.wk .ba{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,46,126,.06)}
+.wk .ba.af{background:rgba(46,229,157,.07);flex:1}
 .wk .ba em{display:block;font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;font-style:normal;color:#ff7aa8;margin-bottom:7px}
 .wk .ba.af em{color:var(--green)}.wk .ba p{font-size:15px}.wk .ba b{color:#6ff0b6}
 .wk .ba:not(.af) p{color:#aab2bf}
@@ -383,12 +373,12 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 .cy-n{font:700 76px/1 Unbounded,sans-serif}.cy-t{font:700 29px/1.18 Unbounded,sans-serif;margin-top:14px}.cy-s{font-size:25px;line-height:1.25;color:#b3bac6;margin-top:10px;white-space:nowrap}
 @media(max-width:760px){.wk .anim{width:100%}}
 @media(max-width:760px){.wk{grid-template-columns:minmax(0,1fr)}.wk>article.solo{width:auto;justify-self:stretch}}
-/* «Як я працюю»: compact steps next to the cycle animation — text opens on hover (desktop), the button pins it open / closes it */
+/* «Як я працюю»: compact steps next to the cycle animation — the text opens and closes only with the «Деталі» button */
 #wk{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 18px;align-items:stretch}
 #wk>.anim{grid-column:2;grid-row:1/span 5;position:sticky;top:96px}
 /* steady block height (17.12.2026): an empty last row takes up the space of the tallest opened step, so opening steps 4 / 5 no longer moves the animation */
 @media(hover:hover) and (pointer:fine) and (min-width:761px){#wk.wkfix{grid-template-rows:repeat(5,auto) 1fr}#wk.wkfix>.anim{grid-row:1/-1}}
-#wk>article.fold{grid-column:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"num meta btn" "num title btn" "dt dt dt";column-gap:16px;row-gap:5px;align-content:center;padding:14px 20px;cursor:pointer}
+#wk>article.fold{grid-column:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"num meta btn" "num title btn" "dt dt dt";column-gap:16px;row-gap:5px;align-content:center;padding:14px 20px}
 #wk .num{grid-area:num;align-self:center;width:44px;height:44px;font-size:19px}
 #wk .meta{grid-area:meta;display:flex;align-items:center;gap:12px;align-self:end}
 #wk .meta .dots{margin-top:0}
@@ -405,14 +395,12 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 #wk .dt>div{overflow:hidden;min-height:0}
 #wk .dt p{padding-top:10px}
 #wk article.open .dt{grid-template-rows:1fr;opacity:1}
-@media(hover:hover) and (pointer:fine){#wk article.fold:not(.shut):hover .dt{grid-template-rows:1fr;opacity:1}}
-#wk article.open{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
 @media(prefers-reduced-motion:reduce){#wk .dt,#wk .nx i{transition:none}}
 @media(max-width:760px){#wk{grid-template-columns:minmax(0,1fr)}#wk>.anim{grid-column:1;grid-row:auto;position:relative;top:auto}
  #wk>article.fold{grid-template-areas:"num meta btn" "title title title" "dt dt dt";row-gap:10px;padding:16px 18px}
  #wk .meta{align-self:center;flex-wrap:wrap;gap:6px 10px}}
-#wk .nx{transition:background .25s,opacity .25s,visibility .25s}
-@media(hover:hover) and (pointer:fine){#wk article.fold:not(.open):not(.shut):hover .nx{opacity:0;visibility:hidden}}
+/* bigger tap area around the button */
+#wk .nx{position:relative}#wk .nx::after{content:"";position:absolute;inset:-10px -14px}
 #process.fxpin #wk{align-items:flex-start}
 
 /* «Ключова експертиза»: no repeated description — title + short БУЛО / СТАЛО; 3 columns with the animation as the 6th tile */
@@ -424,8 +412,8 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 #exg .ba em{margin-bottom:5px}
 #exg .ba p{font-size:14.5px;line-height:1.5}
 #exg .ba.af{flex:1}
-#exg>article[data-k]{cursor:pointer;transition:border-color .3s}
-#exg>article[data-k]:hover,#exg>article[data-k]:focus-visible{border-color:var(--c)}
+#exg>article[data-k]{cursor:pointer}
+#exg>article[data-k]:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 #exg .exc{color:var(--mut);font-size:12.5px;letter-spacing:.02em;margin-top:2px}
 #exg .exc::after{content:" →";color:var(--c)}
 @media(max-width:1000px){#exg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -481,10 +469,8 @@ document.addEventListener('mouseleave',()=>{t.classList.remove('look','hot','on'
 </section>
 <script>
 (()=>{const w=document.getElementById('wk');if(!w)return;
-w.addEventListener('click',e=>{const a=e.target.closest('article.fold');if(!a||e.target.closest('a'))return;
- const o=!a.classList.contains('open');a.classList.toggle('open',o);a.classList.toggle('shut',!o);
- const b=a.querySelector('.nx');b&&b.setAttribute('aria-expanded',o)});
-w.addEventListener('mouseout',e=>{const a=e.target.closest('article.fold');if(a&&!a.contains(e.relatedTarget))a.classList.remove('shut')});
+w.addEventListener('click',e=>{const b=e.target.closest('.nx'),a=b&&b.closest('article.fold');if(!a)return;
+ const o=!a.classList.contains('open');a.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
 })();
 </script>
 
@@ -726,7 +712,7 @@ function mxR(l){const d=MXD[l],s=document.getElementById('mx');if(!s)return;
 .ul li{position:relative;padding-left:22px;color:#c3c9d3}
 .ul li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
 .pb{display:grid;gap:12px}
-.pb div{padding:14px 16px;border-radius:16px;background:rgba(255,46,126,.06);border:1px solid rgba(255,46,126,.2)}
+.pb div{padding:14px 16px;border-radius:16px;background:rgba(255,46,126,.06);border:1px solid var(--line)}
 .pb b{display:block;color:#ffd0e1}.pb span{color:#b9c0cc;font-size:15px}
 .sol{color:#c3c9d3;font-size:17px;max-width:46em;margin:0 0 18px}
 .wfl{display:grid;gap:10px;counter-reset:w}
@@ -736,7 +722,7 @@ function mxR(l){const d=MXD[l],s=document.getElementById('mx');if(!s)return;
 .ba .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:16px;padding:14px 20px;border-top:1px solid var(--line)}
 .ba .r:first-child{border-top:0;color:var(--mut);font-size:13px;font-weight:700}
 .ba .r>span:first-child{font-weight:700}.ba .r>span:nth-child(2){color:#9aa2b1}.ba .r>span:nth-child(3){color:var(--green);font-weight:600}
-.main{margin-top:16px;padding:18px 22px;border-radius:20px;background:linear-gradient(90deg,rgba(255,46,126,.14),rgba(34,195,230,.08));border:1px solid rgba(255,46,126,.3);font-size:17px}
+.main{margin-top:16px;padding:18px 22px;border-radius:20px;background:linear-gradient(90deg,rgba(255,46,126,.14),rgba(34,195,230,.08));border:1px solid var(--line);font-size:17px}
 .main b{color:var(--pink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
@@ -745,7 +731,6 @@ function mxR(l){const d=MXD[l],s=document.getElementById('mx');if(!s)return;
 .end .pn p{color:#b9c0cc;margin:0 0 18px}
 .nx{display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-decoration:none}
 .nx small{color:var(--mut);font-weight:700}.nx strong{font:700 18px/1.3 Unbounded,sans-serif}.nx em{font-style:normal;color:var(--cyan);font-weight:700}
-.nx:hover{border-color:rgba(34,195,230,.5)}
 @media(max-width:900px){.sf{grid-template-columns:minmax(0,1fr)}.sf div:not(:last-child)::after{top:auto;bottom:-14px;right:auto;left:34px;width:2px;height:14px;background:repeating-linear-gradient(180deg,var(--cyan) 0 4px,transparent 4px 8px);background-size:2px 16px;animation:none}.cms{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.end{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ba .r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:14px 16px}.ba .r>span:first-child{grid-column:1/-1}.ba .r:first-child>span:first-child{display:none}}
 </style>
@@ -889,12 +874,6 @@ document.querySelectorAll('.rv').forEach(e=>revealObserver?revealObserver.observ
 }
 </script>
 <script>
-(()=>{const t=document.querySelector('.hero-tilt');if(!t||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const M=2;let r=0;
-t.addEventListener('pointermove',e=>{const b=t.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;cancelAnimationFrame(r);r=requestAnimationFrame(()=>{t.classList.add('on');t.style.setProperty('--ry',((x-.5)*2*M).toFixed(2)+'deg');t.style.setProperty('--rx',((.5-y)*2*M).toFixed(2)+'deg');t.style.setProperty('--gx',(x*100).toFixed(1)+'%');t.style.setProperty('--gy',(y*100).toFixed(1)+'%')})});
-t.addEventListener('pointerleave',()=>{cancelAnimationFrame(r);t.classList.remove('on');['--rx','--ry'].forEach(p=>t.style.removeProperty(p))});})();
-</script>
-<script>
 (()=>{const m=document.querySelector('.mtx');if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const C={"W": 1040, "H": 323, "adv": 40.938, "x0": 27, "tops": [17, 106, 196], "hs": [109, 109, 109], "n": [22, 24, 18], "base": [86.5, 176.26, 266.02], "cdx": -19.181, "cdy": -71.81},L=[...m.querySelectorAll('.ml')],cur=m.querySelector('.mc');m.classList.add('js');
 const clip=(k,i)=>{L[k].style.clipPath=i>=C.n[k]?'none':'inset(0 '+(100-(C.x0+i*C.adv+1)/C.W*100)+'% 0 0)'};
@@ -1033,7 +1012,7 @@ b.addEventListener('pointerleave',()=>{b.classList.remove('hbt');b.style.transfo
 .wf{display:flex;flex-direction:column;gap:9px;padding:8px 8px 12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));color:#c9d0da;font:500 13px/1.35 Manrope,sans-serif;text-align:left;cursor:zoom-in;transition:border-color .4s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
 .wf img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:11px;border:1px solid rgba(255,255,255,.06)}
 .wf span{padding:0 6px}
-.wf:hover,.wf:focus-visible{border-color:rgba(46,229,157,.45);transform:translateY(-3px)}
+.wf:hover,.wf:focus-visible{transform:translateY(-3px)}
 @media(max-width:760px){.wfg{grid-template-columns:minmax(0,1fr)}}
 #wfbox{position:fixed;inset:0;z-index:9990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(4,6,9,.88);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s ease}
 #wfbox.on{opacity:1;pointer-events:auto}
@@ -1075,7 +1054,7 @@ body.fx5 #process{overflow-x:clip}
 #process.fxpin #wk{display:flex;gap:22px;width:max-content;transform:translate3d(var(--px,0px),0,0);will-change:transform}
 #process.fxpin #wk>article,#process.fxpin #wk>.anim{flex:none;width:380px;grid-column:auto;justify-self:auto}
 #process.fxpin #wk>article.solo{width:380px}
-/* 6 — spotlight + tilt */
+/* 6 — spotlight under the pointer (no tilt, no coloured frames since 22.12.2026) */
 body.fx6 .fxs{overflow:hidden}
 body #cvw .sf>div.fxs{overflow:visible}
 fx-sp,fx-sc{display:block}
@@ -1083,7 +1062,6 @@ fx-sp,fx-sc{display:block}
  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(46,229,157,.14),rgba(34,195,230,.06) 35%,transparent 62%)}
 body.fx6 .fxs:hover>.fxsp{opacity:1}
 body:not(.fx6):not(.fx10):not(.fx11):not(.fx12):not(.fx35) .fxsp{display:none}
-body.fx6 .fxs.fxt{transition:transform .12s linear,border-color .3s,box-shadow .3s}
 /* 7 — cursor: green dot */
 body.fx7,body.fx7 a,body.fx7 button,body.fx7 [role=button],body.fx10,body.fx10 a,body.fx10 button,body.fx10 [role=button]{cursor:none}
 #fxcd{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#2ee59d;box-shadow:0 0 12px #2ee59d;transition:opacity .3s}
@@ -1106,7 +1084,7 @@ body.fx10 #fxw.v{opacity:1}
 body.fx10 .fxs{overflow:hidden}
 body.fx10 .fxs:hover>.fxsp{opacity:1;mix-blend-mode:screen;
  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,252,232,.30),rgba(200,255,228,.14) 28%,rgba(46,229,157,.06) 46%,transparent 66%)}
-body.fx10 .fxs.lum{box-shadow:0 0 0 1px rgba(255,248,215,.28),0 18px 60px -24px rgba(255,244,200,.45)}
+body.fx10 .fxs.lum{box-shadow:0 18px 60px -24px rgba(255,244,200,.45)}
 /* 11 — Matrix / n8n cursor: terminal caret, falling glyphs, card scan */
 #fxk2{position:fixed;left:0;top:0;width:14px;height:17px;margin:-9px 0 0 -2px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s}
 /* block like the one in the footer monitor (17.12.2026): squarer, rounded corners, bright mint with a soft green rim and faint scanlines */
@@ -1120,7 +1098,7 @@ body.fx11,body.fx11 a,body.fx11 button,body.fx11 [role=button],body.fx12,body.fx
 @keyframes fxg{0%{opacity:.95}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 34px))}}
 .fxscan{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;
  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--sc,46,229,157),.16),rgba(var(--sc,46,229,157),.05) 45%,transparent 70%);
- box-shadow:inset 0 0 0 1px rgba(var(--sc,46,229,157),.45),inset 0 0 36px rgba(var(--sc,46,229,157),.14)}
+ box-shadow:inset 0 0 36px rgba(var(--sc,46,229,157),.14)}
 .fxs.scan>.fxscan{animation:fxpulse .75s cubic-bezier(.3,.7,.4,1) forwards}
 @keyframes fxpulse{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
 body:not(.fx10):not(.fx11):not(.fx12):not(.fxcn) .fxscan{display:none}
@@ -1136,11 +1114,11 @@ body.fx12 #fxspn.v{opacity:1}
 #fxlz{position:fixed;left:0;top:0;width:124px;height:124px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:9997;opacity:0;transition:opacity .2s,width .25s,height .25s;background:#07090d;
  box-shadow:0 0 0 1.5px rgba(240,245,255,.95),0 0 16px rgba(225,232,255,.75),0 0 44px rgba(190,205,255,.35),0 10px 30px rgba(0,0,0,.6)}
 #fxlz.v{opacity:1}#fxlz.hot{box-shadow:0 0 0 2px #fff,0 0 22px rgba(240,245,255,.95),0 0 60px rgba(200,215,255,.55),0 10px 30px rgba(0,0,0,.6)}
-body.fxcn .fxs.mrk{box-shadow:0 0 0 1px rgba(200,185,255,.42),0 18px 60px -22px rgba(150,120,235,.5),inset 0 0 60px -24px rgba(150,120,235,.35)}
-body.fxcn .fxs.zrk{box-shadow:0 0 0 1px rgba(255,226,140,.45),0 18px 60px -22px rgba(255,205,90,.5)}
+body.fxcn .fxs.mrk{box-shadow:0 18px 60px -22px rgba(150,120,235,.5),inset 0 0 60px -24px rgba(150,120,235,.35)}
+body.fxcn .fxs.zrk{box-shadow:0 18px 60px -22px rgba(255,205,90,.5)}
 body.fx35 .fxs{overflow:hidden}
 body.fx35 .fxs:hover>.fxsp{opacity:1;mix-blend-mode:screen;background:radial-gradient(250px circle at var(--mx,50%) var(--my,50%),rgba(255,244,200,.26),rgba(255,214,110,.12) 30%,rgba(255,190,60,.05) 48%,transparent 66%)}
-body.fxcn .fxs.cmt{box-shadow:0 0 0 1px rgba(205,235,255,.45),0 18px 60px -22px rgba(170,220,255,.55)}
+body.fxcn .fxs.cmt{box-shadow:0 18px 60px -22px rgba(170,220,255,.55)}
 #fxmx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9997}
 body.fxhold,body.fxhold *{user-select:none!important;-webkit-user-select:none!important}
 #fxcv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
@@ -1172,7 +1150,7 @@ body:is(.fx7,.fx10,.fx11,.fx12,.fxcn),body:is(.fx7,.fx10,.fx11,.fx12,.fxcn) *{cu
 #fxrdot{width:18px;height:18px;margin:-1px 0 0 -1px;transform-origin:1px 1px;filter:drop-shadow(0 0 4px rgba(255,150,60,.75));transition:opacity .2s,filter .2s}
 #fxrdot svg{display:block}
 #fxrdot.hot{filter:drop-shadow(0 0 7px rgba(255,170,80,1)) drop-shadow(0 0 14px rgba(255,140,40,.6))}
-body.fxcn .fxs.crt{box-shadow:0 0 0 1px rgba(255,170,90,.45),0 18px 60px -22px rgba(255,150,60,.55)}
+body.fxcn .fxs.crt{box-shadow:0 18px 60px -22px rgba(255,150,60,.55)}
 .fxlt.ns{font:600 12px/1 "IBM Plex Mono",monospace;font-style:normal;color:#c8ffe6;letter-spacing:.06em;text-shadow:0 0 8px rgba(46,229,157,.95),0 0 18px rgba(46,229,157,.6)}
 /* 8 — magnetic buttons (calm) */
 body.fx8 .fxm{transition:translate .65s cubic-bezier(.22,.9,.3,1),transform .2s,box-shadow .2s,color .2s,background .2s}
@@ -1217,7 +1195,7 @@ body:not(.fx9) #fxbar{display:none}
 <div id="fxp"><div id="fxpl"></div><button id="fxpb" type="button">FX · эффекты</button></div>
 <script>
 (()=>{
-const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка и наклон карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time',34:'Курсор: комета',35:'Курсор: зірка',36:'Курсор: небула'},ORDER=[1,3,6,11,25,26,27,28,30,31,32,33,34,10,9];
+const NAMES={1:'Сборка карточек при прокрутке',2:'Расшифровка заголовков',3:'Схема n8n рисуется',4:'Цифры прокручиваются',6:'Подсветка карточек',7:'Курсор: зелёная точка',10:'Курсор: волшебная палочка',12:'Курсор: ложка из Матрицы («there is no spoon»)',11:'Курсор: Матрица / n8n (каретка, символы, вспышка карточки)',8:'Кнопки-магниты',9:'Фон двигается + полоса прокрутки',21:'Курсор: лупа (увеличивает, серебристое свечение)',25:'Курсор: желе',26:'Курсор: фонтан частиц',27:'Курсор: павутина',28:'Курсор: змейка из кода',30:'Курсор: красная / синяя таблетка',31:'Курсор: белый кролик',32:'Курсор: цепочка n8n',33:'Курсор: bullet time',34:'Курсор: комета',35:'Курсор: зірка',36:'Курсор: небула'},ORDER=[1,3,6,11,25,26,27,28,30,31,32,33,34,10,9];
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const DESK_ONLY={5:1,6:1,7:1,8:1,10:1,11:1,12:1,21:1,25:1,26:1,27:1,28:1,30:1,31:1,32:1,33:1,34:1,35:1,36:1};
 const ok=n=>!DESK_ONLY[n]||FINE;
@@ -1296,17 +1274,14 @@ function layoutPin(){if(!sec||!wk)return;sec.classList.remove('fxpin');const sp0
  start=sec.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(sec).paddingTop)||0)-84;pin()}
 function pin(){if(!sec||!sec.classList.contains('fxpin'))return;const p=Math.min(1,Math.max(0,(scrollY-start)/(X||1)));wk.style.setProperty('--px',(-p*X).toFixed(1)+'px')}
 
-/* ---------- 6. spotlight + tilt ---------- */
-/* everything a click opens or changes: links, buttons, expertise cards (role=link → case), «Як я працюю» steps (click opens the text) */
-const FX_ACT='a,button,label,summary,select,input,textarea,[role=link],[role=button],#wk>article.fold';
+/* ---------- 6. spotlight ---------- */
+/* everything a click opens or changes: links, buttons, expertise cards (role=link → case) */
+const FX_ACT='a,button,label,summary,select,input,textarea,[role=link],[role=button]';
 const S_SEL='#mx .mxs, #contact .ct, #cg .cd, #wk>article, #exg>article, #tl>div, #home .st, #cvw .pn, #cvw .cms>div, #cvw .sf>div, #cvw .wfl>div, #cvw .ba, #bn>a, #calc .cc';
 function tagS(){if(!on(6)&&!on(10)&&!on(11)&&!on(12)&&!on(35))return;$$(S_SEL).forEach(el=>{if(el._fxS)return;el._fxS=1;el.classList.add('fxs');if(getComputedStyle(el).position==='static')el.style.position='relative';
  const sp=document.createElement('fx-sp');sp.className='fxsp';el.prepend(sp);const sc=document.createElement('fx-sc');sc.className='fxscan';el.append(sc);
  el.addEventListener('pointermove',e=>{if(!on(6)&&!on(10)&&!on(11)&&!on(12)&&!on(35))return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
-  if(el.classList.contains('fxa')||!on(6))return;const M=el.matches('.st,#tl>div,.cms>div,.sf>div')?6:el.matches('#calc .cc,#contact .ct')?.8:el.matches('.wfl>div,.ba')?1.5:3.5;el.classList.add('fxt');
-  el.style.transform=`perspective(900px) rotateX(${((.5-y)*2*M).toFixed(2)}deg) rotateY(${((x-.5)*2*M).toFixed(2)}deg)`+(el.matches('.cd')?' translateY(-4px)':'')});
- el.addEventListener('pointerleave',()=>{el.classList.remove('fxt');el.style.transform=''})})}
+  el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');})})}
 
 /* ---------- 7 / 10. cursor: dot or magic wand ---------- */
 const SPN={step(){}};

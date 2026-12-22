@@ -44,9 +44,9 @@ CSS = r'''
 <style>/* ===== MERGE LAB 4 ===== */
 /* expertise right after the hero: its header keeps clear of the round avatar */
 #process{padding-top:clamp(22px,3vw,40px)!important}
-#process>.wrap>.sh{flex-direction:column;align-items:flex-start;gap:10px;padding-right:calc(var(--av,400px) + 40px);margin-bottom:72px}
-@media(max-width:1280px){#process>.wrap>.sh{padding-right:360px;margin-bottom:40px}}
-@media(max-width:1060px){#process>.wrap>.sh{padding-right:290px;margin-bottom:32px}}
+#process>.wrap>.sh{flex-direction:column;align-items:flex-start;gap:10px;padding-right:calc(var(--av,400px) + 40px);margin-bottom:30px}
+@media(max-width:1280px){#process>.wrap>.sh{padding-right:360px;margin-bottom:28px}}
+@media(max-width:1060px){#process>.wrap>.sh{padding-right:290px;margin-bottom:24px}}
 @media(max-width:860px){#process>.wrap>.sh{padding-right:0}}
 /* compact stack: info only, so small chips in groups */
 .tl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 14px!important}
@@ -55,9 +55,9 @@ CSS = r'''
 .tl .tg2 i{display:inline-block;margin:0 5px 6px 0;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);font-style:normal;font-size:13.5px;font-weight:600;color:#e6eaf0;white-space:nowrap}
 @media(max-width:1060px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:620px){.tl{grid-template-columns:minmax(0,1fr)!important}}
-#wk article.mxon{border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent),0 14px 40px -26px var(--c)}
+#wk article.mxon{border-color:rgba(255,255,255,.2);box-shadow:0 14px 40px -26px rgba(0,0,0,.9)}
 #wk article.mxon .num{box-shadow:0 0 26px -2px var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-#wk .mxv{aspect-ratio:auto;align-self:start;display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px;background:radial-gradient(110% 70% at 100% 0%,color-mix(in srgb,var(--c) 13%,transparent),transparent 62%),#08090e;border-color:color-mix(in srgb,var(--c) 30%,var(--line));cursor:default}
+#wk .mxv{aspect-ratio:auto;align-self:start;display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px;background:radial-gradient(110% 70% at 100% 0%,color-mix(in srgb,var(--c) 13%,transparent),transparent 62%),#08090e;border-color:var(--line);cursor:default}
 #wk .mxv .mvh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 #wk .mxv .mtg{display:block;font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
 #wk .mxv .mvh b{display:block;font-size:15.5px;line-height:1.3;color:#eef1f5}
@@ -250,46 +250,66 @@ function mvInit(){const wk=document.getElementById('wk'),p=document.getElementBy
 '''
 
 
-s = SRC
-s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
-# voice AI agent work card: +140% instead of 5% → 12% (test page only)
-for a, b in (('"card":[["5% → 12%","заявок стають продажами"]', '"card":[["+140%","продажів з тих самих заявок"]'),
-             ('"card":[["5% → 12%","leads turn into sales"]', '"card":[["+140%","more sales from the same leads"]')):
-    assert s.count(a) == 1, a
-    s = s.replace(a, b)
-a, b = cut_section(s, 'expertise'); s = a + b
-a, b = cut_section(s, 'benefits'); s = a + b
-a, b = cut_section(s, 'process')
-# drop the original click script that followed #process (re-added in HTML with the panel excluded)
-k = b.find('</script>'); assert b.lstrip().startswith('<script>') and k >= 0
-b = b[k + len('</script>'):]
-s = a + b
-# hero headline without the tool name, simpler and about the result (his ask, test only)
-h_old = '<span data-en=" on n8n that handle leads, calls and support on their own — your team stops doing it by hand"> на n8n, які самі обробляють заявки, дзвінки й підтримку — ваша команда більше не робить це вручну</span>'
-assert s.count(h_old) == 1, 'hero'
-s = s.replace(h_old, '<span data-en=" that take over leads, calls and support, so you sell more">, які забирають на себе заявки, дзвінки й підтримку, щоб ви продавали більше</span>')
-# the expertise block goes right after the hero, before the works
-h = s.find('<header class="band" id="top"'); assert h >= 0
-h = s.find('</header>', h) + len('</header>')
-s = s[:h] + '\n' + CSS + '\n' + HTML + s[h:]
-# nav: expertise first, then works
-nav_a = '<a href="#cases" data-en="Work">Роботи</a>\n    <a href="#process" data-en="How I work">Як працюю</a>'
-assert s.count(nav_a) == 1
-s = s.replace(nav_a, '<a href="#process" data-en="Expertise">Експертиза</a>\n    <a href="#cases" data-en="Work">Роботи</a>')
-# stack: grouped small chips, tools taken from the cases (+ Zapier, Notion, ngrok he uses)
-t0 = s.find("const T=[['n8n'"); t1 = s.find('];', t0) + 2; assert t0 >= 0
-s = s[:t0] + """const T=[['Автоматизація','Automation',['n8n','Zapier','Webhooks']],['AI та LLM','AI and LLM',['OpenAI','Claude','OpenRouter','AI Agent']],['Голос і мова','Voice and speech',['Happ.tools','Zadarma SIP','Deepgram','AssemblyAI']],['CRM і маркетинг','CRM and marketing',['Zoho CRM','Klaviyo','Wix']],['Дані й повідомлення','Data and messages',['Google Sheets','Google Drive','Gmail','Telegram Bot','Notion']],['Інфраструктура','Infrastructure',['Docker','ngrok']]];""" + s[t1:]
-r_old = "tl.innerHTML=T.map(t=>`<div><b>${esc(t[0])}</b><span>${esc(L==='en'?t[2]:t[1])}</span></div>`).join('');"
-assert s.count(r_old) == 1
-s = s.replace(r_old, "tl.innerHTML=T.map(t=>`<div class=\"tg2\"><em>${esc(L==='en'?t[1]:t[0])}</em>${t[2].map(x=>`<i>${esc(x)}</i>`).join('')}</div>`).join('');")
-key = "addEventListener('resize',()=>requestAnimationFrame(wkFix));"
-i = s.find(key); assert i >= 0
-j = s.find('</script>', i) + len('</script>')
-s = s[:j] + f'\n<script>{DATA}{JS}</script>' + s[j:]
-s = s.replace("const S_SEL='#contact .ct,", "const S_SEL='#contact .ct,", 1)
-lab = ('<div id="mxlab"><span>Тест · варіант</span>' + ''.join(
-    f'<a href="merge-lab-{k}.html" class="{"on" if k == 4 else ""}" onclick="this.href+=location.search">{k}</a>' for k in (1, 2, 3, 4))
-    + '</div><script>try{document.querySelector("#mxlab span").textContent=MXE[document.documentElement.lang==="en"?"en":"ua"].lab}catch(e){}</script>')
-s = s.replace('</body>', lab + '\n</body>', 1)
-(R / 'merge-lab-4.html').write_text(s, encoding='utf-8')
-print('merge-lab-4.html', len(s))
+
+def build(s, live=False):
+    """live=True: the working site (index.html / tools/src.html) — no noindex, no test switcher."""
+    if not live:
+        s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+    # voice AI agent work card: +140% instead of 5% → 12% (tools/src.html has no case data: /*CASES*/)
+    for a, b in (('"card":[["5% → 12%","заявок стають продажами"]', '"card":[["+140%","продажів з тих самих заявок"]'),
+                 ('"card":[["5% → 12%","leads turn into sales"]', '"card":[["+140%","more sales from the same leads"]')):
+        assert s.count(a) == (0 if '/*CASES*/' in s else 1), a
+        s = s.replace(a, b)
+    a, b = cut_section(s, 'expertise'); s = a + b
+    a, b = cut_section(s, 'benefits'); s = a + b
+    a, b = cut_section(s, 'process')
+    # drop the original click script that followed #process (re-added in HTML with the panel excluded)
+    k = b.find('</script>'); assert b.lstrip().startswith('<script>') and k >= 0
+    b = b[k + len('</script>'):]
+    s = a + b
+    # hero headline without the tool name, simpler and about the result (his ask, test only)
+    h_old = '<span data-en=" on n8n that handle leads, calls and support on their own — your team stops doing it by hand"> на n8n, які самі обробляють заявки, дзвінки й підтримку — ваша команда більше не робить це вручну</span>'
+    assert s.count(h_old) == 1, 'hero'
+    s = s.replace(h_old, '<span data-en=" that take over leads, calls and support, so you sell more">, які забирають на себе заявки, дзвінки й підтримку, щоб ви продавали більше</span>')
+    # the expertise block goes right after the hero, before the works
+    h = s.find('<header class="band" id="top"'); assert h >= 0
+    h = s.find('</header>', h) + len('</header>')
+    s = s[:h] + '\n' + CSS + '\n' + HTML + s[h:]
+    # nav: expertise first, then works
+    nav_a = '<a href="#cases" data-en="Work">Роботи</a>\n    <a href="#process" data-en="How I work">Як працюю</a>'
+    assert s.count(nav_a) == 1
+    s = s.replace(nav_a, '<a href="#process" data-en="Expertise">Експертиза</a>\n    <a href="#cases" data-en="Cases">Кейси</a>')
+    # «Роботи» is now «Кейси» (his ask 22.12.2026): section title and the hero button
+    for a, b in (('<h2 data-en="Work">Роботи</h2>', '<h2 data-en="Cases">Кейси</h2>'),
+                 ('<span class="lb" data-en="View work">Дивитись роботи</span>', '<span class="lb" data-en="View cases">Дивитись кейси</span>')):
+        assert s.count(a) == 1, a
+        s = s.replace(a, b)
+    # stack: grouped small chips, tools taken from the cases (+ Zapier, Notion, ngrok he uses)
+    t0 = s.find("const T=[['n8n'"); t1 = s.find('];', t0) + 2; assert t0 >= 0
+    s = s[:t0] + """const T=[['Автоматизація','Automation',['n8n','Zapier','Webhooks']],['AI та LLM','AI and LLM',['OpenAI','Claude','OpenRouter','AI Agent']],['Голос і мова','Voice and speech',['Happ.tools','Zadarma SIP','Deepgram','AssemblyAI']],['CRM і маркетинг','CRM and marketing',['Zoho CRM','Klaviyo','Wix']],['Дані й повідомлення','Data and messages',['Google Sheets','Google Drive','Gmail','Telegram Bot','Notion']],['Інфраструктура','Infrastructure',['Docker','ngrok']]];""" + s[t1:]
+    r_old = "tl.innerHTML=T.map(t=>`<div><b>${esc(t[0])}</b><span>${esc(L==='en'?t[2]:t[1])}</span></div>`).join('');"
+    assert s.count(r_old) == 1
+    s = s.replace(r_old, "tl.innerHTML=T.map(t=>`<div class=\"tg2\"><em>${esc(L==='en'?t[1]:t[0])}</em>${t[2].map(x=>`<i>${esc(x)}</i>`).join('')}</div>`).join('');")
+    key = "addEventListener('resize',()=>requestAnimationFrame(wkFix));"
+    i = s.find(key); assert i >= 0
+    j = s.find('</script>', i) + len('</script>')
+    s = s[:j] + f'\n<script>{DATA}{JS}</script>' + s[j:]
+    s = s.replace("const S_SEL='#contact .ct,", "const S_SEL='#contact .ct,", 1)
+    lab = ('<div id="mxlab"><span>Тест · варіант</span>' + ''.join(
+        f'<a href="merge-lab-{k}.html" class="{"on" if k == 4 else ""}" onclick="this.href+=location.search">{k}</a>' for k in (1, 2, 3, 4))
+        + '</div><script>try{document.querySelector("#mxlab span").textContent=MXE[document.documentElement.lang==="en"?"en":"ua"].lab}catch(e){}</script>')
+    if not live:
+        s = s.replace('</body>', lab + '\n</body>', 1)
+    return s
+
+
+if __name__ == '__main__':
+    import sys
+    if 'id="expertise"' not in SRC:
+        sys.exit('index.html already has the merged layout (rolled out 22.12.2026): nothing to build from')
+    (R / 'merge-lab-4.html').write_text(build(SRC), encoding='utf-8')
+    print('merge-lab-4.html')
+    if '--live' in sys.argv:  # roll out to the working site: index.html and tools/src.html
+        for f in (R / 'index.html', R / 'tools' / 'src.html'):
+            f.write_text(build(f.read_text(encoding='utf-8'), live=True), encoding='utf-8')
+            print(f.name)

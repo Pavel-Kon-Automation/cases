@@ -19,7 +19,7 @@ r=""
 for i,(w,a,b) in enumerate(rows):
     r+=f'''<div style="display:grid;grid-template-columns:262px 338px 1fr;align-items:center;gap:22px;padding:9px 0;{'border-top:1.5px solid rgba(255,255,255,.08);' if i else ''}">
 <div style="font-family:U;font-weight:600;font-size:24px;color:#eef1f5;line-height:1.2;white-space:nowrap">{w}</div>
-<div style="font-size:24px;white-space:nowrap;color:#ff7aa8;text-decoration:line-through;text-decoration-color:rgba(255,122,168,.5);line-height:1.25">{a}</div>
+<div style="font-size:24px;white-space:nowrap;color:#ff7aa8;line-height:1.25">{a}</div>
 <div class="grad" style="font-family:U;font-weight:700;font-size:25px;line-height:1.2;white-space:nowrap">{b}</div></div>'''
 body=f'''<div style="padding:40px 46px 40px">
 <div style="display:grid;grid-template-columns:262px 338px 1fr;gap:22px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding-bottom:10px"><span style="color:#8a93a3">Що</span><span style="color:#ff7aa8">Було</span><span style="color:#2ee59d">Стало</span></div>

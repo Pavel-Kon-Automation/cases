@@ -210,7 +210,7 @@ function mvScene(){const p=document.getElementById('mxv');return p&&p.querySelec
 function mvFast(s){const E=[...s.querySelectorAll('[data-t]')].sort((a,b)=>a.dataset.t-b.dataset.t),n=E.length;E.forEach((e,i)=>e.dataset.f=n>1?(MVF*i/(n-1)).toFixed(3):0)}
 function mvDur(s){return MVD}
 function mvCount(el){const to=+el.dataset.to,p=el.dataset.p||'',s=el.dataset.s||'';if(RM){el.textContent=p+to+s;return}const k=MVS.k,t0=performance.now();
- (function f(n){if(MVS.k!==k)return;const q=Math.min(1,(n-t0)/500);el.textContent=p+Math.round(to*ez(q))+s;if(q<1)requestAnimationFrame(f)})(t0)}
+ (function f(n){if(MVS.k!==k)return;const q=Math.max(0,Math.min(1,(n-t0)/500));el.textContent=p+Math.round(to*ez(q))+s;if(q<1)requestAnimationFrame(f)})(t0)}
 function mvShow(k){const p=document.getElementById('mxv');if(!p)return;const m=MV[MVS.l];MVS.k=k;MVS.t=0;
  p.style.setProperty('--c',WC[k]);
  mvArts().forEach((a,i)=>a.classList.toggle('mxon',i===k));

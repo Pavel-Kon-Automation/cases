@@ -23,11 +23,11 @@ META = {
                 stack='n8n · Wix · Zoho CRM · Klaviyo · Telegram'),
  'voice':  dict(tags=['Voice AI', 'Lead Gen'], u='41d3c2c1c2db81e1b890f4b422388831', ue='42d3c2c1c2db817da104ceac21ca3d63', v=1,
                 stack='Happ.tools · n8n · Zoho CRM · OpenAI · Telegram'),
- 'email':  dict(tags=['Support', 'AI Analyst'], u='4263c2c1c2db81dbb198e87cb500d417', ue='42d3c2c1c2db815b9e2ed9f7c60f3746', v=1,
+ 'email':  dict(tags=['Support', 'AI Analyst'], u='4393c2c1c2db8116b67af139b611d246', ue='43f3c2c1c2db816e9209c193feb48c02', v=1,
                 stack='n8n · OpenAI · Gmail · Google Sheets'),
  'callqa': dict(tags=['Call QA', 'Telegram'], u='4273c2c1c2db81ab8637dd801fc053eb', ue='42d3c2c1c2db81779b21ffc0dfc4b559', v=0,
                 stack='n8n · Deepgram · OpenAI · Telegram · Gmail'),
- 'sla':    dict(tags=['Support', 'SLA'], u='4283c2c1c2db81e89fe3cab63ffea5b0', ue='42d3c2c1c2db81c69e21ed604444bae8', v=0,
+ 'sla':    dict(tags=['Support', 'SLA'], u='4393c2c1c2db8116b67af139b611d246', ue='43f3c2c1c2db816e9209c193feb48c02', v=0,
                 stack='n8n · OpenAI · Gmail · Google Sheets · Telegram'),
 }
 

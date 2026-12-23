@@ -4,7 +4,7 @@ Used by layout_v2.py for the LAB page."""
 
 SUPPORT = {
     "k": "support", "tags": ["Support", "AI Agent", "SLA"],
-    "u": "4263c2c1c2db81dbb198e87cb500d417", "ue": "42d3c2c1c2db815b9e2ed9f7c60f3746", "v": 1,
+    "u": "4393c2c1c2db8116b67af139b611d246", "ue": "43f3c2c1c2db816e9209c193feb48c02", "v": 1,
     "s": "n8n · OpenAI · Gmail · Google Sheets · Telegram",
     "ua": {
         "head": "AI-автопілот підтримки для інтернет-магазину",

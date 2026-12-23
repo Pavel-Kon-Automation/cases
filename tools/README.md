@@ -228,3 +228,4 @@ Test page `avatar-lab.html` (noindex, live site untouched), built by `python3 to
 
 ## Font lab (23.12.2026)
 Test page `font-lab.html` (noindex, live untouched), built by `python3 tools/make_font_lab.py` from index.html: two fonts instead of three. Everything set in IBM Plex Mono (small caps labels: «КРОК 1 / 5», «НА ПРИКЛАДІ КЕЙСУ», «ЩО ВИДНО», «ЧОМУ?», WF1–WF4, stack group names, case-page labels and animations, cursor tags) uses Unbounded; letter spacing ×0.55 and size ×0.92 because Unbounded is wider; IBM Plex Mono is no longer loaded. Body text stays Manrope.
+- Dec 23, his OK: rolled out to the working site with `python3 tools/make_font_lab.py --live` (index.html + tools/src.html). The site now uses two fonts: Unbounded and Manrope. Older generators still write IBM Plex Mono; if one of them ever rebuilds index.html, run `make_font_lab.py --live` again.

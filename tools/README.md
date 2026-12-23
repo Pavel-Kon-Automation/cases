@@ -219,3 +219,6 @@ Page height UA desktop / phone: now 5215 / 10212 · v1 4829 / 8842 · v2 4296 / 
 
 ## Live rollout of merge-lab-4 (22.12.2026)
 His OK: merge-lab-4 is now the working site (index.html + tools/src.html), applied with `python3 tools/make_merge_lab4.py --live` (one time: the script stops once index.html has no `#expertise`). Also: «Роботи» → «Кейси» (nav, section title, hero button «Дивитись кейси»; EN Cases / View cases), less space under the «Ключова експертиза» subtitle, steps open with «Деталі» or a click anywhere on the card. Calmer cards stay: the active step and the panel have neutral frames (the step number keeps its glow). casedata.py now gives the voice card «+140% продажів з тих самих заявок». lab.html rebuilt; cta-lab / eraser-lab were not rebuilt.
+
+## Avatar lab (23.12.2026)
+Test page `avatar-lab.html` (noindex, live site untouched), built by `python3 tools/make_avatar_lab.py` from index.html: calm darker ring around the round avatar (dark teal → dark plum, no glow); name (Unbounded) and role (Manrope, muted, short gradient line above) under the photo instead of the name curved inside it; circle a bit smaller (400/320/250 → 330/280/220 px) so the caption fits above the case panel; on a phone only the name in two lines under the 96 px avatar. Photo unchanged (a dark polo needs a new photo).

@@ -222,3 +222,4 @@ His OK: merge-lab-4 is now the working site (index.html + tools/src.html), appli
 
 ## Avatar lab (23.12.2026)
 Test page `avatar-lab.html` (noindex, live site untouched), built by `python3 tools/make_avatar_lab.py` from index.html: calm darker ring around the round avatar (dark teal → dark plum, no glow); name (Unbounded) and role (Manrope, muted, short gradient line above) under the photo instead of the name curved inside it; circle a bit smaller (400/320/250 → 330/280/220 px) so the caption fits above the case panel; on a phone only the name in two lines under the 96 px avatar. Photo unchanged (a dark polo needs a new photo).
+- Dec 23: step 3 panel compact: no «Вигода і план» label, smaller +140% box (panel ≈443 px, like the other scenes 380–460 px) — live index.html, tools/src.html, make_merge_lab4.py.

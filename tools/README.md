@@ -225,3 +225,6 @@ Test page `avatar-lab.html` (noindex, live site untouched), built by `python3 to
 - Dec 23: step 3 panel compact: no «Вигода і план» label, smaller +140% box (panel ≈443 px, like the other scenes 380–460 px) — live index.html, tools/src.html, make_merge_lab4.py.
 - Dec 23: subtitles next to «Кейси» and «Стек» are white like the headings (same as the expertise subtitle).
 - Dec 23, his OK: rolled out to the working site with `python3 tools/make_avatar_lab.py --live` (index.html + tools/src.html; the script stops if the caption is already there). His changes: no short line between name and role; role white, a bit larger, same font and style as the name (Unbounded, caps); caption 40 px wider than the circle on each side so the role stays on one line; non-breaking hyphen in «AI‑автоматизації».
+
+## Font lab (23.12.2026)
+Test page `font-lab.html` (noindex, live untouched), built by `python3 tools/make_font_lab.py` from index.html: two fonts instead of three. Everything set in IBM Plex Mono (small caps labels: «КРОК 1 / 5», «НА ПРИКЛАДІ КЕЙСУ», «ЩО ВИДНО», «ЧОМУ?», WF1–WF4, stack group names, case-page labels and animations, cursor tags) uses Unbounded; letter spacing ×0.55 and size ×0.92 because Unbounded is wider; IBM Plex Mono is no longer loaded. Body text stays Manrope.

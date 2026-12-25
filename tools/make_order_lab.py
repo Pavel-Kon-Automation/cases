@@ -51,6 +51,7 @@ CSS = '''
 @media(max-width:1060px){#help .sh{padding-right:280px}#help ul{grid-template-columns:repeat(2,minmax(0,1fr))}
  #help li+li{border-left:0}#help li:nth-child(even){border-left:1px solid var(--line)}#help li:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:860px){#help .sh{padding-right:0;margin-bottom:18px}.hero h1{font-size:clamp(22px,6.3vw,30px)!important}}
+@media(min-width:701px) and (max-width:860px){.hero .lead.hl{padding-right:112px}}
 @media(max-width:700px){.hero h1{min-height:148px}}
 @media(max-width:620px){#help ul{grid-template-columns:minmax(0,1fr)}#help li,#help li:nth-child(even){border-left:0}#help li+li{border-top:1px solid var(--line)}
  #help li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:14px;padding:15px 16px}

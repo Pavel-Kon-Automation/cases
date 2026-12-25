@@ -345,7 +345,7 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 #wk .mxv .mvc::after{content:" →"}
 #wk .mxv .mvc:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
 #wk>article.fold{cursor:pointer}
-#process>.wrap>.sh p,#cases>.wrap>.sh p,.wrap>.sh:has(+#tl) p{color:#f2f4f7}
+#process>.wrap>.sh p,#cases>.wrap>.sh p{color:#f2f4f7}
 #wk .mxv .msc{display:grid;transition:height .3s cubic-bezier(.4,0,.2,1)}
 #wk .mxv .msn{align-self:start}
 #wk .mxv .msn{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;display:flex;flex-direction:column;gap:10px}
@@ -831,11 +831,29 @@ function mvInit(){const wk=document.getElementById('wk'),p=document.getElementBy
 .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
 .tl div{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 .tl b{display:block;font-size:16px}.tl span{color:var(--mut);font-size:13px}
+/* «Стек»: one line, the full list opens with «Деталі» (26.12.2026) */
+#stack{padding-top:0}
+#stack details{border:1px solid var(--line);border-radius:22px;background:var(--card)}
+#stack summary{display:flex;align-items:center;gap:20px;padding:16px 20px 16px 24px;cursor:pointer;list-style:none;border-radius:22px}
+#stack summary::-webkit-details-marker{display:none}
+#stack summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#stack h2{font-size:22px;line-height:1.2;margin:0;flex:none}
+#stack .sm{color:#b6bdc9;font-size:16px;white-space:nowrap}
+#stack .sb{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1.5px solid var(--cyan);border-radius:99px;color:var(--cyan);font-size:13px;font-weight:700;white-space:nowrap;transition:background .25s}
+#stack summary:hover .sb{background:color-mix(in srgb,var(--cyan) 14%,transparent)}
+#stack .sl{display:inline-grid}#stack .sl>span{grid-area:1/1;text-align:center}#stack .sl>span+span,#stack [open] .sl>span:first-child{visibility:hidden}#stack [open] .sl>span+span{visibility:visible}
+#stack .sb i{font-style:normal;transition:transform .3s}#stack [open] .sb i{transform:rotate(180deg)}
+#stack .sx{padding:2px 24px 24px}#stack .sx p{margin:0 0 16px;color:#b6bdc9;font-size:15px}
+@media(max-width:620px){#stack summary{gap:12px;padding:13px 14px 13px 16px}#stack h2{font-size:17px}#stack .sm{font-size:13.5px}#stack .sb{padding:6px 10px;font-size:12px;gap:5px}#stack .sx{padding:2px 16px 16px}}
+@media(max-width:375px){#stack summary{gap:9px;padding-left:14px}#stack h2{font-size:16px}#stack .sm{font-size:12.5px}}
+@media(max-width:350px){#stack summary{flex-wrap:wrap;gap:6px 10px}#stack .sm{order:3;flex-basis:100%}}
 </style>
-<section class="band">
+<section class="band" id="stack">
   <div class="wrap">
-    <div class="sh"><h2 data-en="Tech stack">Стек</h2><p data-en="Tools I use across projects — I pick the platform to fit your budget and task.">Інструменти, з якими працюю — підбираю платформу під ваш бюджет і задачу.</p></div>
-    <div class="tl" id="tl"></div>
+    <details class="rv">
+      <summary><h2 data-en="Stack">Стек</h2><span class="sm" data-en="LLM · n8n · CRM &amp; more">LLM · n8n · CRM та інше</span><span class="sb"><span class="sl"><span data-en="Details">Деталі</span><span data-en="Hide">Згорни</span></span><i aria-hidden="true">↓</i></span></summary>
+      <div class="sx"><p data-en="I pick the tools to fit your budget and task.">Інструменти підбираю під ваш бюджет і задачу.</p><div class="tl" id="tl"></div></div>
+    </details>
   </div>
 </section>
 

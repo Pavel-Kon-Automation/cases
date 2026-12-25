@@ -3,7 +3,7 @@ Both were built for the same store (HouseBox); together they read as one strong 
 Used by layout_v2.py for the LAB page."""
 
 SUPPORT = {
-    "k": "support", "tags": ["Support", "AI Agent", "SLA"],
+    "k": "support",
     "u": "4393c2c1c2db8116b67af139b611d246", "ue": "43f3c2c1c2db816e9209c193feb48c02", "v": 1,
     "s": "n8n · OpenAI · Gmail · Google Sheets · Telegram",
     "ua": {

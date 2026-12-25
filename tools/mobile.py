@@ -63,7 +63,8 @@ def summary_m(lb, la, rows, main, W=1000):
 <div style="font-size:40px;line-height:1.35;color:#eef1f5;margin-top:12px">{main[1]}</div></div></div>'''
     return page(W, 3000, 120, GL, body)  # height trimmed by full-page screenshot of content
 
-def cover_m(tags, W=1800, H=360):
+def cover_m(tags=(), W=1800, H=360):
+    # 25.12.2026: no tag pills on the case covers any more (his ask) — call it without tags; result = notion/cover-case.png
     # all content inside central safe zone (~600 x 240) so phones (which crop to centre) see everything
     t = "".join(f'<span style="font-size:24px;font-weight:700;padding:9px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);color:#e6eaf0;white-space:nowrap">{x}</span>' for x in tags)
     return page(W, H, 110, [

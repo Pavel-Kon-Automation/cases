@@ -17,17 +17,17 @@ for k in ('mets', 'rows', 'main'):
 ORDER = ['calls', 'salon', 'voice', 'email', 'callqa', 'sla']
 
 META = {
- 'calls':  dict(tags=['Analytics', 'Voice'], u='3bb3c2c1c2db80b79918ea644d0883a9', ue='42d3c2c1c2db81039da0f3c45bf814a4', v=0,
+ 'calls':  dict(u='3bb3c2c1c2db80b79918ea644d0883a9', ue='42d3c2c1c2db81039da0f3c45bf814a4', v=0,
                 stack='n8n · AssemblyAI · OpenRouter · Google Sheets'),
- 'salon':  dict(tags=['Lead Gen', 'CRM'], u='3d53c2c1c2db8079bc6af33a185f76d4', ue='42d3c2c1c2db8153a697e8ad56daad58', v=1,
+ 'salon':  dict(u='3d53c2c1c2db8079bc6af33a185f76d4', ue='42d3c2c1c2db8153a697e8ad56daad58', v=1,
                 stack='n8n · Wix · Zoho CRM · Klaviyo · Telegram'),
- 'voice':  dict(tags=['Voice AI', 'Lead Gen'], u='41d3c2c1c2db81e1b890f4b422388831', ue='42d3c2c1c2db817da104ceac21ca3d63', v=1,
+ 'voice':  dict(u='41d3c2c1c2db81e1b890f4b422388831', ue='42d3c2c1c2db817da104ceac21ca3d63', v=1,
                 stack='Happ.tools · n8n · Zoho CRM · OpenAI · Telegram'),
- 'email':  dict(tags=['Support', 'AI Analyst'], u='4393c2c1c2db8116b67af139b611d246', ue='43f3c2c1c2db816e9209c193feb48c02', v=1,
+ 'email':  dict(u='4393c2c1c2db8116b67af139b611d246', ue='43f3c2c1c2db816e9209c193feb48c02', v=1,
                 stack='n8n · OpenAI · Gmail · Google Sheets'),
- 'callqa': dict(tags=['Call QA', 'Telegram'], u='4273c2c1c2db81ab8637dd801fc053eb', ue='42d3c2c1c2db81779b21ffc0dfc4b559', v=0,
+ 'callqa': dict(u='4273c2c1c2db81ab8637dd801fc053eb', ue='42d3c2c1c2db81779b21ffc0dfc4b559', v=0,
                 stack='n8n · Deepgram · OpenAI · Telegram · Gmail'),
- 'sla':    dict(tags=['Support', 'SLA'], u='4393c2c1c2db8116b67af139b611d246', ue='43f3c2c1c2db816e9209c193feb48c02', v=0,
+ 'sla':    dict(u='4393c2c1c2db8116b67af139b611d246', ue='43f3c2c1c2db816e9209c193feb48c02', v=0,
                 stack='n8n · OpenAI · Gmail · Google Sheets · Telegram'),
 }
 
@@ -322,7 +322,7 @@ TXT = {'ua': {
 out = []
 for k in ORDER:
     m = META[k]
-    c = {'k': k, 'tags': m['tags'], 'u': m['u'], 'ue': m['ue'], 'v': m['v'], 's': m['stack']}
+    c = {'k': k, 'u': m['u'], 'ue': m['ue'], 'v': m['v'], 's': m['stack']}
     for l, T in (('ua', TU), ('en', TE)):
         head, _, tail = T[k].partition(': ')
         st = ST[l][k]

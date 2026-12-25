@@ -511,7 +511,6 @@ document.addEventListener('mouseleave',()=>t.classList.remove('look','hot'))})()
 .mt{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .mt div b{display:block;font:700 22px Unbounded,sans-serif;white-space:nowrap}.mt div span{font-size:13px;color:var(--mut)}
 .mt div:nth-child(1) b{color:var(--pink)}.mt div:nth-child(2) b{color:var(--green)}
-.stk{font-size:13px;color:var(--mut)}
 .go{margin-top:auto;font-weight:700;color:var(--ink)}
 .note{margin-top:26px;padding:16px 20px;border-radius:18px;border:1px solid var(--line);color:#b9c0cc;font-size:14.5px;background:rgba(46,229,157,.04)}
 </style>
@@ -979,7 +978,7 @@ function cards(){
   cg.innerHTML=C.map(c=>{const d=c[L];return `<a class="cd" href="#${c.k}">
    <h3>${esc(d.head)}</h3><p>${esc(cap(d.tail))}</p>
    <div class="mt">${d.card.map(m=>`<div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')}</div>
-   <div class="stk">${esc(c.s)}</div><span class="go">${u.open}</span></a>`}).join('');
+   <span class="go">${u.open}</span></a>`}).join('');
   tl.innerHTML=T.map(t=>`<div class="tg2"><em>${esc(L==='en'?t[1]:t[0])}</em>${t[2].map(x=>`<i>${esc(x)}</i>`).join('')}</div>`).join('');
 }
 const li=(a,cls='')=>`<ul class="ul ${cls}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;

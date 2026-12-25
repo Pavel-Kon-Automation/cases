@@ -1,5 +1,5 @@
 """New order of the main page (25.12.2026, his ask after the headline review). Test page order-lab.html (noindex).
-- Hero (his choice 25.12): «Будую AI-агентів, які самі ведуть ваших клієнтів 24/7» is the big line, what the agents do is the small line under it.
+- Hero (his choice 25.12): one big line with everything, no small line: «Будую AI-агентів, які самі ведуть ваших клієнтів 24/7: відповідають, обробляють заявки, заносять у CRM і збільшують продажі».
 - New short block #help «Чим допоможу вашому бізнесу» right under the hero: 4 directions in the mentor's format
   (title + one sentence of business value, no numbers: the numbers live in the cases).
 - Then the cases; «Ключова експертиза» (#process, the 5 steps with the panel) moves under them, unchanged.
@@ -12,9 +12,8 @@ import pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 
 H1 = ('<h1><span data-en="I build">Будую</span> <span class="shim" data-en="AI agents">AI-агентів</span>'
-      '<span data-en=" that handle your clients on their own, 24/7">, які самі ведуть ваших клієнтів\u00a024/7</span></h1>')
-LEAD = ('<p class="lead hl" data-en="They reply, process leads, log them in your CRM and keep everything under control">'
-        'Відповідають, обробляють заявки, заносять їх у CRM і тримають усе під контролем</p>')
+      '<span data-en=" that handle your clients on their own 24/7: they reply, process leads, update your CRM and grow your sales">'
+      ', які самі ведуть ваших клієнтів 24/7: відповідають, обробляють заявки, заносять у\u00a0CRM і\u00a0збільшують продажі</span></h1>')
 
 HEAD = ('Чим допоможу вашому бізнесу', 'How I help your business')
 D = [
@@ -33,9 +32,8 @@ D = [
 ]
 
 CSS = '''
-<style>/* ===== ORDER: headline + small line, short «how I help» block, cases before the expertise (25.12.2026) ===== */
-.hero h1{font-size:clamp(28px,3.15vw,48px)!important;line-height:1.14!important;max-width:17em}
-.hero .lead.hl{margin:0 0 6px!important;font-size:clamp(16px,1.25vw,18.5px);line-height:1.55;max-width:none;text-wrap:balance;color:#d3d9e2}
+<style>/* ===== ORDER: headline, short «how I help» block, cases before the expertise (25.12.2026) ===== */
+.hero h1{font-size:clamp(24px,2.3vw,35.5px)!important;line-height:1.2!important;max-width:none}
 .hero h1 .shim{white-space:nowrap}
 #help{padding-top:clamp(22px,3vw,40px)!important}
 #help .sh{flex-direction:column;align-items:flex-start;gap:10px;padding-right:calc(var(--av,330px) + 40px);margin-bottom:20px}
@@ -50,9 +48,9 @@ CSS = '''
 @media(max-width:1280px){#help .sh{padding-right:340px}}
 @media(max-width:1060px){#help .sh{padding-right:280px}#help ul{grid-template-columns:repeat(2,minmax(0,1fr))}
  #help li+li{border-left:0}#help li:nth-child(even){border-left:1px solid var(--line)}#help li:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:860px){#help .sh{padding-right:0;margin-bottom:18px}.hero h1{font-size:clamp(22px,6.3vw,30px)!important}}
-@media(min-width:701px) and (max-width:860px){.hero .lead.hl{padding-right:112px}}
-@media(max-width:700px){.hero h1{min-height:148px}}
+@media(max-width:860px){#help .sh{padding-right:0;margin-bottom:18px}
+ /* the text flows around the small photo with the name, then takes the full width */
+ .hero h1{font-size:clamp(20px,5.6vw,28px)!important;padding-right:0!important;text-wrap:wrap}.hero h1::before{content:"";float:right;width:104px;height:152px}}
 @media(max-width:620px){#help ul{grid-template-columns:minmax(0,1fr)}#help li,#help li:nth-child(even){border-left:0}#help li+li{border-top:1px solid var(--line)}
  #help li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:14px;padding:15px 16px}
  #help svg{grid-row:1/3;margin:0}#help h3{font-size:15px;margin-bottom:5px}}
@@ -68,7 +66,7 @@ def build(s, live):
     if 'id="help"' in s:
         sys.exit('already has the new order: nothing to do')
     ico = dict(re.findall(r"(mic|inbox|chat|phone):'(<.*?)'", s[s.index('const ICO={'):][:6000]))
-    s, n = re.subn(r'<h1><span data-en="I build">.*?</h1>', lambda m: H1 + '\n      ' + LEAD, s, count=1, flags=re.S)
+    s, n = re.subn(r'<h1><span data-en="I build">.*?</h1>', lambda m: H1, s, count=1, flags=re.S)
     assert n == 1, 'h1'
     li = ''.join(f'\n      <li><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:{c}">{ico[k]}</svg>'
                  f'<h3 data-en="{esc(e)}">{u}</h3><p data-en="{esc(te)}">{tu}</p></li>' for k, c, u, e, tu, te in D)

@@ -161,9 +161,8 @@ a{color:inherit}
  .avcap i{display:none}
 }
 </style>
-<style>/* ===== ORDER: headline + small line, short «how I help» block, cases before the expertise (25.12.2026) ===== */
-.hero h1{font-size:clamp(28px,3.15vw,48px)!important;line-height:1.14!important;max-width:17em}
-.hero .lead.hl{margin:0 0 6px!important;font-size:clamp(16px,1.25vw,18.5px);line-height:1.55;max-width:none;text-wrap:balance;color:#d3d9e2}
+<style>/* ===== ORDER: headline, short «how I help» block, cases before the expertise (25.12.2026) ===== */
+.hero h1{font-size:clamp(24px,2.3vw,35.5px)!important;line-height:1.2!important;max-width:none}
 .hero h1 .shim{white-space:nowrap}
 #help{padding-top:clamp(22px,3vw,40px)!important}
 #help .sh{flex-direction:column;align-items:flex-start;gap:10px;padding-right:calc(var(--av,330px) + 40px);margin-bottom:20px}
@@ -178,9 +177,9 @@ a{color:inherit}
 @media(max-width:1280px){#help .sh{padding-right:340px}}
 @media(max-width:1060px){#help .sh{padding-right:280px}#help ul{grid-template-columns:repeat(2,minmax(0,1fr))}
  #help li+li{border-left:0}#help li:nth-child(even){border-left:1px solid var(--line)}#help li:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:860px){#help .sh{padding-right:0;margin-bottom:18px}.hero h1{font-size:clamp(22px,6.3vw,30px)!important}}
-@media(min-width:701px) and (max-width:860px){.hero .lead.hl{padding-right:112px}}
-@media(max-width:700px){.hero h1{min-height:148px}}
+@media(max-width:860px){#help .sh{padding-right:0;margin-bottom:18px}
+ /* the text flows around the small photo with the name, then takes the full width */
+ .hero h1{font-size:clamp(20px,5.6vw,28px)!important;padding-right:0!important;text-wrap:wrap}.hero h1::before{content:"";float:right;width:104px;height:152px}}
 @media(max-width:620px){#help ul{grid-template-columns:minmax(0,1fr)}#help li,#help li:nth-child(even){border-left:0}#help li+li{border-top:1px solid var(--line)}
  #help li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:14px;padding:15px 16px}
  #help svg{grid-row:1/3;margin:0}#help h3{font-size:15px;margin-bottom:5px}}
@@ -307,8 +306,7 @@ nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-con
 <header class="band" id="top">
   <div class="wrap hero">
     <div>
-      <h1><span data-en="I build">Будую</span> <span class="shim" data-en="AI agents">AI-агентів</span><span data-en=" that handle your clients on their own, 24/7">, які самі ведуть ваших клієнтів 24/7</span></h1>
-      <p class="lead hl" data-en="They reply, process leads, log them in your CRM and keep everything under control">Відповідають, обробляють заявки, заносять їх у CRM і тримають усе під контролем</p>
+      <h1><span data-en="I build">Будую</span> <span class="shim" data-en="AI agents">AI-агентів</span><span data-en=" that handle your clients on their own 24/7: they reply, process leads, update your CRM and grow your sales">, які самі ведуть ваших клієнтів 24/7: відповідають, обробляють заявки, заносять у CRM і збільшують продажі</span></h1>
       <div class="cta">
         <a class="btn p" href="#cases"><span class="lb" data-en="View cases">Дивитись кейси</span><i class="ar" aria-hidden="true">↓</i></a>
         <a class="btn htg" href="https://t.me/hi_write_to_me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5zM9.4 14.6l-.4 3.5-1.2-3.9L18.5 7.6 9.4 14.6z"/></svg><span class="lb">Telegram</span></a>

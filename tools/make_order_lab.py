@@ -1,5 +1,5 @@
 """New order of the main page (25.12.2026, his ask after the headline review). Test page order-lab.html (noindex).
-- Hero: the client's pain is the big line, what he builds is the small line under it.
+- Hero (his choice 25.12): «Будую AI-агентів, які самі ведуть ваших клієнтів 24/7» is the big line, what the agents do is the small line under it.
 - New short block #help «Чим допоможу вашому бізнесу» right under the hero: 4 directions in the mentor's format
   (title + one sentence of business value, no numbers: the numbers live in the cases).
 - Then the cases; «Ключова експертиза» (#process, the 5 steps with the panel) moves under them, unchanged.
@@ -11,10 +11,10 @@ import pathlib, re, sys
 
 R = pathlib.Path(__file__).resolve().parent.parent
 
-H1 = '<h1><span data-en="Your clients no longer wait until morning for a reply">Ваші клієнти більше не чекають відповіді до ранку</span></h1>'
-LEAD = ('<p class="lead hl"><span data-en="I build">Будую</span> <span class="shim" data-en="AI agents">AI-агентів</span>'
-        '<span data-en=" that answer 24/7, log leads in your CRM and bring in a manager when a question gets complex">'
-        ', які відповідають 24/7, заносять заявки в CRM і кличуть менеджера, коли питання складне</span></p>')
+H1 = ('<h1><span data-en="I build">Будую</span> <span class="shim" data-en="AI agents">AI-агентів</span>'
+      '<span data-en=" that handle your clients on their own, 24/7">, які самі ведуть ваших клієнтів\u00a024/7</span></h1>')
+LEAD = ('<p class="lead hl" data-en="They reply, process leads, log them in your CRM and keep everything under control">'
+        'Відповідають, обробляють заявки, заносять їх у CRM і тримають усе під контролем</p>')
 
 HEAD = ('Чим допоможу вашому бізнесу', 'How I help your business')
 D = [
@@ -33,10 +33,10 @@ D = [
 ]
 
 CSS = '''
-<style>/* ===== ORDER: pain headline, short «how I help» block, cases before the expertise (25.12.2026) ===== */
+<style>/* ===== ORDER: headline + small line, short «how I help» block, cases before the expertise (25.12.2026) ===== */
 .hero h1{font-size:clamp(28px,3.15vw,48px)!important;line-height:1.14!important;max-width:17em}
-.hero .lead.hl{margin:0 0 6px!important;font-size:clamp(16px,1.25vw,18.5px);line-height:1.55;max-width:36em;color:#d3d9e2}
-.hero .lead.hl .shim{font-weight:800}
+.hero .lead.hl{margin:0 0 6px!important;font-size:clamp(16px,1.25vw,18.5px);line-height:1.55;max-width:none;text-wrap:balance;color:#d3d9e2}
+.hero h1 .shim{white-space:nowrap}
 #help{padding-top:clamp(22px,3vw,40px)!important}
 #help .sh{flex-direction:column;align-items:flex-start;gap:10px;padding-right:calc(var(--av,330px) + 40px);margin-bottom:20px}
 #help h2{font-size:clamp(24px,2.3vw,35px)}
